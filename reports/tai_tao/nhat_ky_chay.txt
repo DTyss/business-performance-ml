@@ -1,0 +1,11 @@
+OK   00_setup_check.ipynb            23.1s
+OK   01_data_audit.ipynb             19.2s
+OK   02_preprocessing.ipynb          11.6s
+OK   03_eda.ipynb                    22.8s
+OK   04_factor_analysis.ipynb        21.4s
+OK   05_problem_design.ipynb         65.4s
+OK   06_models_baseline.ipynb        59.9s
+OK   07_models_boosting.ipynb       246.4s
+OK   08_shap_explain.ipynb           30.6s
+OK   09_forecasting.ipynb            31.3s
+OK   10_models_classification.ipynb    88.8s

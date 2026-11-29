@@ -1,0 +1,210 @@
+----- o lenh #2 -----
+Mô hình: XGBoost (đã tinh chỉnh)
+Biến mục tiêu: Profit Margin
+Số đặc trưng: 39
+
+Kiểm tra khớp với kết quả đã báo cáo ở notebook 07:
+  R2    = 0.9829   (đã báo cáo: 0.9829)
+  MAE   = 0.0225   (đã báo cáo: 0.0225)
+  RMSE  = 0.0613   (đã báo cáo: 0.0613)
+
+Cột đặc trưng khớp: True
+----- o lenh #4 -----
+Thời gian tính: <thoi_gian> giay cho 10,258 đơn hàng
+Kích thước bảng SHAP: (10258, 39)  (đúng bằng kích thước dữ liệu test)
+
+Giá trị cơ sở        : 0.047892
+Biên LN TB tập train : 0.047892
+Hai số này khớp nhau : True
+
+>>> Gia tri co so chinh la bien loi nhuan trung binh - dung nhu ly thuyet.
+----- o lenh #6 -----
+Công thức: giá trị cơ sở + tổng SHAP = dự đoán của mô hình
+
+  Sai lệch lớn nhất   : 0.0000038147
+  Sai lệch trung bình : 0.0000002022
+  Số dòng lệch > 1e-4 : 0 / 10,258
+
+Ví dụ với đơn hàng đầu tiên:
+  Giá trị cơ sở     :  0.047892
+  Tổng đóng góp SHAP: -0.122399
+  Cộng lại          : -0.074507
+  Mô hình dự đoán   : -0.074508
+
+>>> Tinh cong DUOC XAC NHAN - SHAP phan bo tron ven ket qua du doan.
+----- o lenh #8 -----
+ Hạng            Theo SHAP  Giá trị SHAP Theo feature_importances_  Giá trị
+    1             Discount       0.28646                  Discount  0.83644
+    2          Bien_goc_SP       0.14943               Bien_goc_SP  0.11095
+    3            Market_US       0.00627      Sub-Category_Binders  0.00802
+    4 Sub-Category_Binders       0.00292            Region_Central  0.00695
+    5   Sub-Category_Paper       0.00157               Region_East  0.00618
+    6             Quantity       0.00078   Sub-Category_Appliances  0.00532
+    7         Market_LATAM       0.00077                 Market_US  0.00343
+
+Đặc trưng nằm trong top 5 của feature_importances_ nhưng KHÔNG có trong top 5 SHAP:
+  Region_Central: hạng 4 theo mô hình, hạng 23 theo SHAP
+  Region_East: hạng 5 theo mô hình, hạng 25 theo SHAP
+
+>>> HAI CACH DO GIONG NHAU O HAI VI TRI DAU, khac nhau o cac vi tri sau.
+>>> Nen tin SHAP hon: no do dong gop THUC TE vao du doan,
+>>> con feature_importances_ chi dem so lan dac trung duoc dung de chia nhanh.
+----- o lenh #10 -----
+[LUU BIEU DO] 08_01_shap_vs_feature_importance.png
+<Figure size 1485x528 with 2 Axes>
+----- o lenh #12 -----
+[LUU BIEU DO] 08_02_shap_tong_hop.png
+<Figure size 1100x660 with 2 Axes>
+----- o lenh #14 -----
+  Đặc trưng  Tương quan (giá trị ↔ SHAP)                   Nghĩa là  SHAP TB khi giá trị cao  SHAP TB khi giá trị thấp
+   Discount                      -0.9409 càng cao càng GIẢM biên LN                  -0.2803                    0.2204
+   Quantity                       0.2088 càng cao càng TĂNG biên LN                   0.0002                   -0.0002
+Bien_goc_SP                       0.9768 càng cao càng TĂNG biên LN                   0.1496                   -0.1484
+
+>>> Discount co tuong quan -0.94: chiet khau cang cao thi dong gop cang am.
+>>> Bien goc co tuong quan 0.98: bien goc cang cao thi dong gop cang duong.
+----- o lenh #16 -----
+        Số đơn  SHAP trung bình  Độ lệch chuẩn
+nhom
+0%        5754           0.2204         0.0190
+0–10%      960           0.1477         0.0288
+10–20%    1251           0.0495         0.0175
+20–30%     199          -0.0691         0.0492
+30–40%     705          -0.2714         0.0301
+40–50%     575          -0.4736         0.0798
+>50%       814          -1.2149         0.3848
+
+SHAP đổi dấu từ DƯƠNG sang ÂM ở nhóm: 20–30%
+
+Biên gốc trung bình trên tập test: 26.7%
+
+>>> SHAP doi dau quanh muc bien goc trung binh: mo hinh hoc lai dung phep tinh ke toan.
+>>> Day khong phai bang chung doc lap, ma la cung mot quan he nhin bang cach khac.
+----- o lenh #18 -----
+[LUU BIEU DO] 08_03_shap_xac_nhan_nguong.png
+<Figure size 1430x484 with 2 Axes>
+----- o lenh #20 -----
+[LUU BIEU DO] 08_04_shap_phu_thuoc_chiet_khau.png
+<Figure size 1045x506 with 2 Axes>
+----- o lenh #22 -----
+Đơn hàng thứ 7541 trong tập test - đơn lỗ nặng nhất:
+  Biên lợi nhuận thực tế : -4.7335
+  Mô hình dự đoán        : -2.8423
+  Giá trị cơ sở          : 0.0479
+
+5 yếu tố ảnh hưởng mạnh nhất đến dự đoán này:
+           Đặc trưng   Giá trị  Đóng góp SHAP
+            Discount      0.85        -2.4287
+         Bien_goc_SP  0.139969        -0.2603
+Sub-Category_Binders     False        -0.2010
+            Quantity         6         0.0142
+           Market_EU      True        -0.0127
+
+Riêng chiết khấu đóng góp -2.4287 / tổng -2.8902 = 84.0%
+
+Kiểm chứng: 0.0479 + -2.8902 = -2.8423 = dự đoán -2.8423
+
+>>> DIEN GIAI: don hang nay duoc du bao lo chu yeu VI CHIET KHAU 85%,
+>>> khong phai vi loai san pham hay khu vuc.
+----- o lenh #24 -----
+[LUU BIEU DO] 08_05_boc_tach_don_lo.png
+<Figure size 880x715 with 3 Axes>
+----- o lenh #26 -----
+Đơn hàng thứ 162 - biên lợi nhuận cao nhất:
+  Biên thực tế : 0.5000
+  Dự đoán      : 0.3521
+  Mức chiết khấu: 0.00
+
+            Đặc trưng Giá trị  Đóng góp SHAP
+             Discount     0.0         0.2092
+          Bien_goc_SP    0.36         0.0997
+            Market_US   False        -0.0027
+         Market_LATAM    True        -0.0013
+Sub-Category_Supplies    True        -0.0008
+
+So sánh vai trò của chiết khấu ở hai đơn hàng:
+  Đơn LỖ  (chiết khấu 0.85): SHAP = -2.4287
+  Đơn LÃI (chiết khấu 0.00): SHAP = +0.2092
+[LUU BIEU DO] 08_06_boc_tach_don_lai.png
+<Figure size 880x715 with 3 Axes>
+----- o lenh #28 -----
+Notebook 03 - Phân tích mô tả
+   Phương pháp: Đếm tỷ lệ đơn không có lãi theo nhóm chiết khấu
+   Kết luận   : Biên trung bình đổi dấu ở nhóm 20–30%; trên 50% thì không dòng nào có lãi
+
+Notebook 04 - Kiểm định thống kê
+   Phương pháp: ANOVA, eta bình phương
+   Kết luận   : Chiết khấu η² = 0,759 - giải thích 75,9% biến động
+
+Notebook 07 - Mô hình học máy
+   Phương pháp: feature_importances_ của XGBoost
+   Kết luận   : Chiết khấu chiếm 83.6% mức độ quan trọng
+
+Notebook 08 - SHAP
+   Phương pháp: Lý thuyết trò chơi hợp tác
+   Kết luận   : Chiết khấu chiếm 62.8% tổng đóng góp; SHAP đổi dấu ở nhóm 20–30%
+
+==========================================================================
+BON CACH NHIN CUNG MOT QUAN HE, KHONG PHAI BON BANG CHUNG DOC LAP.
+==========================================================================
+----- o lenh #30 -----
+Tỷ trọng đóng góp theo nhóm yếu tố:
+  Chiết khấu          62.83%
+  Biên gốc sản phẩm   32.77%
+  Nhóm sản phẩm        1.86%
+  Thị trường           1.73%
+  Khu vực              0.54%
+  Số lượng             0.17%
+  Danh mục             0.11%
+[LUU BIEU DO] 08_07_ty_trong_theo_nhom.png
+<Figure size 1100x484 with 1 Axes>
+----- o lenh #32 -----
+============================================================================================
+============================ RA SOAT CUOI - Notebook 08 - SHAP =============================
+============================================================================================
+        Nhom                                                                    Noi dung kiem tra Ket qua                                    Chi tiet
+ C1 Bat bien                                         Kích thước SHAP khớp kích thước dữ liệu test     DAT                                         dat
+ C1 Bat bien                                                       Không có giá trị SHAP bị thiếu     DAT                                         dat
+ C1 Bat bien                                                  Tính cộng: sai lệch lớn nhất < 1e-4     DAT                                         dat
+ C1 Bat bien                                         Giá trị cơ sở = biên LN trung bình tập train     DAT                                         dat
+C3 Doi chieu                                          R² mô hình nạp lại khớp kết quả notebook 07     DAT cach 1 = 0.98 | cach 2 = 0.98 | lech 0.0000
+ C1 Bat bien                                                Danh sách cột khớp với lúc huấn luyện     DAT                                         dat
+C3 Doi chieu                                          Độ quan trọng SHAP của Discount tính 2 cách     DAT cach 1 = 0.29 | cach 2 = 0.29 | lech 0.0000
+ C1 Bat bien                                       Thứ hạng đặc trưng theo 2 cách tính giống nhau     DAT                                         dat
+C3 Doi chieu                                                 Dự đoán TB = giá trị cơ sở + SHAP TB     DAT cach 1 = 0.05 | cach 2 = 0.05 | lech 0.0000
+ C1 Bat bien Discount là đặc trưng quan trọng nhất theo SHAP (nhất quán notebook 04, notebook 07)     DAT                                         dat
+ C1 Bat bien                                 SHAP của Discount tương quan ÂM với giá trị Discount     DAT                                         dat
+ C1 Bat bien                                         SHAP của Discount DƯƠNG ở nhóm 0% chiết khấu     DAT                                         dat
+ C1 Bat bien                                          SHAP của Discount ÂM ở nhóm >50% chiết khấu     DAT                                         dat
+ C1 Bat bien                                           SHAP giảm dần đơn điệu theo mức chiết khấu     DAT                                         dat
+ C1 Bat bien                                    Đơn lỗ nặng nhất có SHAP của Discount mang dấu âm     DAT                                         dat
+--------------------------------------------------------------------------------------------
+KET LUAN: 15/15 muc DAT - du lieu dat yeu cau.
+============================================================================================
+            Nhom                                  Noi dung kiem tra Ket qua                                     Chi tiet
+0    C1 Bat bien       Kích thước SHAP khớp kích thước dữ liệu test     DAT                                          dat
+1    C1 Bat bien                     Không có giá trị SHAP bị thiếu     DAT                                          dat
+2    C1 Bat bien                Tính cộng: sai lệch lớn nhất < 1e-4     DAT                                          dat
+3    C1 Bat bien       Giá trị cơ sở = biên LN trung bình tập train     DAT                                          dat
+4   C3 Doi chieu        R² mô hình nạp lại khớp kết quả notebook 07     DAT  cach 1 = 0.98 | cach 2 = 0.98 | lech 0.0000
+5    C1 Bat bien              Danh sách cột khớp với lúc huấn luyện     DAT                                          dat
+6   C3 Doi chieu        Độ quan trọng SHAP của Discount tính 2 cách     DAT  cach 1 = 0.29 | cach 2 = 0.29 | lech 0.0000
+7    C1 Bat bien     Thứ hạng đặc trưng theo 2 cách tính giống nhau     DAT                                          dat
+8   C3 Doi chieu               Dự đoán TB = giá trị cơ sở + SHAP TB     DAT  cach 1 = 0.05 | cach 2 = 0.05 | lech 0.0000
+9    C1 Bat bien  Discount là đặc trưng quan trọng nhất theo SHA...     DAT                                          dat
+10   C1 Bat bien  SHAP của Discount tương quan ÂM với giá trị Di...     DAT                                          dat
+11   C1 Bat bien       SHAP của Discount DƯƠNG ở nhóm 0% chiết khấu     DAT                                          dat
+12   C1 Bat bien        SHAP của Discount ÂM ở nhóm >50% chiết khấu     DAT                                          dat
+13   C1 Bat bien         SHAP giảm dần đơn điệu theo mức chiết khấu     DAT                                          dat
+14   C1 Bat bien  Đơn lỗ nặng nhất có SHAP của Discount mang dấu âm     DAT                                          dat
+----- o lenh #34 -----
+Số biểu đồ SHAP đã lưu: 7
+  08_01_shap_vs_feature_importance.png         113.0 KB
+  08_02_shap_tong_hop.png                      122.4 KB
+  08_03_shap_xac_nhan_nguong.png               103.6 KB
+  08_04_shap_phu_thuoc_chiet_khau.png           63.8 KB
+  08_05_boc_tach_don_lo.png                    107.3 KB
+  08_06_boc_tach_don_lai.png                   108.1 KB
+  08_07_ty_trong_theo_nhom.png                  62.0 KB
+
+=> Dat yeu cau toi thieu 5 bieu do SHAP cua notebook 08.

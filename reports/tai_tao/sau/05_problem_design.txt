@@ -1,0 +1,260 @@
+----- o lenh #2 -----
+Du lieu: 51,290 dong x 32 cot
+Seed co dinh: 42
+----- o lenh #4 -----
+     Ứng viên  Nhỏ nhất  Trung vị  Lớn nhất  Độ lệch  Độ nhọn  % ngoại lai
+       Profit -6599.978     9.240  8399.976     4.16   291.41        19.02
+Profit Margin    -4.734     0.169     0.500    -2.37     6.99        11.11
+
+Ty le lai/lo: 74.24% lai / 25.76% lo
+  -> Kha can bang, phu hop lam bai toan phan loai (khong bi lech lop nghiem trong)
+
+>>> Do nhon cua Profit la 291.4 - RAT CAO, nghia la co nhung gia tri cuc doan
+>>> keo lech toan bo mo hinh. Profit Margin chi 6.99 - de kiem soat hon nhieu.
+----- o lenh #6 -----
+        Biến mục tiêu  R² có Sales  R² không Sales  Chênh lệch (mức rò rỉ)
+   Profit (tuyệt đối)       0.6375          0.2535                  0.3841
+Profit Margin (tỷ lệ)       0.8347          0.8008                  0.0339
+
+>>> Muc ro ri khi dung Profit cao gap 11.3 LAN so voi Profit Margin.
+>>> Chon Profit Margin lam bien muc tieu tu no da xu ly duoc phan lon van de ro ri.
+----- o lenh #9 -----
+  ax3.set_xticklabels(["Profit\n(tuyệt đối)", "Profit Margin\n(tỷ lệ)"], fontsize=9)
+[LUU BIEU DO] 05_01_chon_bien_muc_tieu.png
+<Figure size 1485x429 with 3 Axes>
+C:\Users\acer\AppData\Local\Temp\ipykernel_<tien_trinh>\1756659469.py:17: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator.
+----- o lenh #12 -----
+Tuong quan Shipping Cost <-> Sales : 0.7681
+Dung Shipping Cost du doan Sales   : R2 = 0.5899
+
+>>> Shipping Cost mang 59.0% thong tin cua Sales.
+>>> Giu no lai = de Sales lot vao mo hinh qua cua sau -> phai LOAI.
+----- o lenh #14 -----
+                               Phương án     R²
+A. Có Sales + Shipping Cost (rò rỉ nặng) 0.8293
+          B. Bỏ Sales, còn Shipping Cost 0.8153
+    C. Bỏ cả hai (SẠCH - phương án chọn) 0.8008
+       D. Như C + tỷ lệ phí VC/doanh thu 0.8133
+      E. Bỏ luôn Discount (để đối chiếu) 0.0174
+
+Dong gop rieng cua Sales        : +0.0140
+Dong gop rieng cua Shipping Cost: +0.0145
+Dong gop rieng cua Discount     : +0.7834
+
+>>> Bo Sales va Shipping Cost chi mat 0.029 R2 (0.8293 -> 0.8008).
+>>> Cai gia rat re de doi lay mot mo hinh SACH, bao ve duoc truoc Hoi dong.
+>>> Nguoc lai, Discount dong gop toi 0.78 - bo no thi mo hinh sup do hoan toan.
+----- o lenh #16 -----
+               Tập đặc trưng  Số cột     R²
+1. Giữ cả 4 yếu tố có η² ≈ 0      47 0.8049
+    2. BỎ 4 yếu tố có η² ≈ 0      39 0.8077
+ 3. Thêm đặc trưng thời gian      41 0.7934
+
+Bo 4 yeu to eta^2~0 : R2 +0.0028  (TOT HON)
+Them thoi gian      : R2 -0.0143  (TE HON)
+
+>>> Bo bot dac trung khong dong gop lam mo hinh TOT HON, khong phai te di.
+>>> Dac trung thoi gian lam TE DI: mua vu anh huong den SAN LUONG ban,
+>>> khong anh huong den BIEN LOI NHUAN tren moi don hang.
+----- o lenh #18 -----
+So quoc gia: 147
+Quoc gia it don nhat co: 2 don
+So quoc gia co duoi 100 don: 82
+
+               Cách mã hóa  Số cột     R²
+     0. Không dùng Country      38 0.8138
+         1. One-hot đầy đủ     185 0.8072
+ 2. Gộp quốc gia < 100 đơn     104 0.8080
+3. Mã hóa tần suất (1 cột)      39 0.8077
+
+>>> Ba cach ma hoa gan nhu bang nhau (0.8072 - 0.8080), tan suat chi them 1 cot; bo han Country cho R2 0.8138 nen cot nay gan nhu khong dong gop -> LOAI Country.
+----- o lenh #20 -----
+Chiet khau trung binh o 10 quoc gia nhieu don nhat:
+  United States        0.1562   (9,994 don)
+  Australia            0.1435   (2,837 don)
+  France               0.0723   (2,827 don)
+  Mexico               0.0616   (2,644 don)
+  Germany              0.0570   (2,065 don)
+  China                0.0143   (1,880 don)
+  United Kingdom       0.0657   (1,633 don)
+  Brazil               0.1456   (1,599 don)
+  India                0.0177   (1,555 don)
+  Indonesia            0.2973   (1,390 don)
+
+Do lech chuan cua chiet khau giua cac quoc gia: 0.2111
+Chiet khau thap nhat: 0.0000 (Afghanistan)
+Chiet khau cao nhat : 0.7000 (Lithuania)
+
+>>> Cac quoc gia ap muc chiet khau RAT KHAC NHAU.
+>>> Nen thong tin 'quoc gia nao' phan lon da nam san trong 'chiet khau bao nhieu'.
+----- o lenh #22 -----
+                                 Tập đặc trưng  Số cột     R²
+              1. Không Country, không biên gốc      38 0.8138
+2. Thay Country bằng biên gốc (phương án chọn)      39 0.9799
+Chi cong thuc ke toan, khong hoc may: R2 = 0.9830
+
+>>> Biên gốc nang R2 tu 0.8138 len 0.9799, van giu dung 39 cot.
+>>> Cong thuc khong can hoc may da dat muc tuong duong: bai toan nay gan nhu la phep tinh.
+----- o lenh #24 -----
+Chia ngau nhien 80/20          : R2 = 0.9799
+  train 41,032 / test 10,258
+
+Chia theo thoi gian (test = 2014): R2 = 0.9735
+  train 33,759 (2011-2013) / test 17,531 (2014)
+
+Chenh lech: +0.0063
+
+>>> Chenh lech nho (0.0063) -> quan he on dinh theo thoi gian.
+>>> Ket luan: chia ngau nhien la an toan, va mo hinh van dung duoc cho du lieu tuong lai.
+----- o lenh #26 -----
+R²   = 0.9799   -> giai thich duoc 98.0% bien dong bien loi nhuan
+MAE  = 0.0212  -> trung binh doan lech 2.12 diem phan tram bien
+RMSE = 0.0665  -> 3.14 lan MAE
+
+>>> RMSE gap 3.14 lan MAE -> co mot so truong hop doan sai RAT XA.
+>>> Can luu y khi dien giai ket qua o cac giai doan sau.
+----- o lenh #28 -----
+
+THIET KE BAI TOAN MACHINE LEARNING (chot o notebook 05)
+======================================================================
+Bien muc tieu chinh : Profit Margin  (hoi quy)
+Bien muc tieu phu   : Is Profitable  (phan loai lai/lo)
+
+Dac trung so        : Discount, Quantity
+Dac trung phan loai : Category, Sub-Category, Region, Market  (one-hot)
+Bien goc san pham   : Bien_goc_SP, tinh tu lich su tap train
+
+LOAI vi ro ri       : Profit, Profit Margin, Is Profitable, Sales, Shipping Cost
+LOAI vi khong dong gop: Segment, Ship Mode, Order Priority, Country, Month, Quarter, DayOfWeek
+
+Chia du lieu        : ngau nhien 80/20, seed = 42
+Chi so danh gia     : R2, MAE, RMSE
+======================================================================
+----- o lenh #30 -----
+Tap train: 41,032 dong x 39 cot
+Tap test : 10,258 dong x 39 cot
+
+Hai tap co cung cot va cung thu tu: True
+Cot ro ri lot vao tap dac trung  : KHONG CO
+
+Danh sach dac trung:
+   1. Discount
+   2. Quantity
+   3. Category_Office Supplies
+   4. Category_Technology
+   5. Sub-Category_Appliances
+   6. Sub-Category_Art
+   7. Sub-Category_Binders
+   8. Sub-Category_Bookcases
+   9. Sub-Category_Chairs
+  10. Sub-Category_Copiers
+  11. Sub-Category_Envelopes
+  12. Sub-Category_Fasteners
+  13. Sub-Category_Furnishings
+  14. Sub-Category_Labels
+  15. Sub-Category_Machines
+  16. Sub-Category_Paper
+  17. Sub-Category_Phones
+  18. Sub-Category_Storage
+  19. Sub-Category_Supplies
+  20. Sub-Category_Tables
+  21. Region_Canada
+  22. Region_Caribbean
+  23. Region_Central
+  24. Region_Central Asia
+  25. Region_EMEA
+  26. Region_East
+  27. Region_North
+  28. Region_North Asia
+  29. Region_Oceania
+  30. Region_South
+  31. Region_Southeast Asia
+  32. Region_West
+  33. Market_Africa
+  34. Market_Canada
+  35. Market_EMEA
+  36. Market_EU
+  37. Market_LATAM
+  38. Market_US
+  39. Bien_goc_SP
+----- o lenh #32 -----
+MOC THAM CHIEU (Random Forest 100 cay, tham so mac dinh):
+  R2    = 0.9798
+  MAE   = 0.0210
+  RMSE  = 0.0666
+
+Mo hinh 'ngo ngan' (luon doan trung binh): MAE = 0.3100
+  -> Mo hinh cua chung ta tot hon 93.2%
+----- o lenh #34 -----
+Accuracy = 0.9896
+F1       = 0.9930
+ROC-AUC  = 0.9953
+
+Muc nen (luon doan lop da so): 0.7424
+  -> Mo hinh vuot muc nen 24.7 diem phan tram
+----- o lenh #36 -----
+============================================================================================
+====================== RA SOAT CUOI - Notebook 05 - Thiet ke bai toan ======================
+============================================================================================
+        Nhom                               Noi dung kiem tra Ket qua                                              Chi tiet
+ C1 Bat bien          Khong co cot ro ri trong tap dac trung     DAT                                                   dat
+ C1 Bat bien            Khong co cot 'Sales' trong dac trung     DAT                                                   dat
+ C1 Bat bien           Khong co cot 'Profit' trong dac trung     DAT                                                   dat
+ C1 Bat bien         Khong co cot 'Shipping' trong dac trung     DAT                                                   dat
+ C1 Bat bien                       Train va test cung so cot     DAT                                                   dat
+ C1 Bat bien                   Train va test cung thu tu cot     DAT                                                   dat
+ C1 Bat bien          Khong co gia tri thieu trong tap train     DAT                                                   dat
+ C1 Bat bien           Khong co gia tri thieu trong tap test     DAT                                                   dat
+ C1 Bat bien            Bien goc san pham nam trong [0; 0.5]     DAT                                                   dat
+C3 Doi chieu        Tong so dong train + test = tong du lieu     DAT cach 1 = 51,290.00 | cach 2 = 51,290.00 | lech 0.0000
+ C1 Bat bien                             Ty le test dung 20%     DAT                                                   dat
+C3 Doi chieu                                  R2 tinh 2 cach     DAT           cach 1 = 0.98 | cach 2 = 0.98 | lech 0.0000
+ C1 Bat bien          Mo hinh tot hon 'luon doan trung binh'     DAT                                                   dat
+ C1 Bat bien               R2 nam trong khoang hop ly (0, 1)     DAT                                                   dat
+ C1 Bat bien                  RMSE >= MAE (dung ve toan hoc)     DAT                                                   dat
+ C1 Bat bien Chia theo thoi gian khong te hon nhieu (< 0.05)     DAT                                                   dat
+--------------------------------------------------------------------------------------------
+KET LUAN: 16/16 muc DAT - du lieu dat yeu cau.
+============================================================================================
+            Nhom                                Noi dung kiem tra Ket qua                                           Chi tiet
+0    C1 Bat bien           Khong co cot ro ri trong tap dac trung     DAT                                                dat
+1    C1 Bat bien             Khong co cot 'Sales' trong dac trung     DAT                                                dat
+2    C1 Bat bien            Khong co cot 'Profit' trong dac trung     DAT                                                dat
+3    C1 Bat bien          Khong co cot 'Shipping' trong dac trung     DAT                                                dat
+4    C1 Bat bien                        Train va test cung so cot     DAT                                                dat
+5    C1 Bat bien                    Train va test cung thu tu cot     DAT                                                dat
+6    C1 Bat bien           Khong co gia tri thieu trong tap train     DAT                                                dat
+7    C1 Bat bien            Khong co gia tri thieu trong tap test     DAT                                                dat
+8    C1 Bat bien             Bien goc san pham nam trong [0; 0.5]     DAT                                                dat
+9   C3 Doi chieu         Tong so dong train + test = tong du lieu     DAT  cach 1 = 51,290.00 | cach 2 = 51,290.00 | lech...
+10   C1 Bat bien                              Ty le test dung 20%     DAT                                                dat
+11  C3 Doi chieu                                   R2 tinh 2 cach     DAT        cach 1 = 0.98 | cach 2 = 0.98 | lech 0.0000
+12   C1 Bat bien           Mo hinh tot hon 'luon doan trung binh'     DAT                                                dat
+13   C1 Bat bien                R2 nam trong khoang hop ly (0, 1)     DAT                                                dat
+14   C1 Bat bien                   RMSE >= MAE (dung ve toan hoc)     DAT                                                dat
+15   C1 Bat bien  Chia theo thoi gian khong te hon nhieu (< 0.05)     DAT                                                dat
+----- o lenh #38 -----
+1. Biến mục tiêu
+   Chốt : Profit Margin (hồi quy) + Is Profitable (phân loại, phụ)
+   Vì   : Giảm rò rỉ 11 lần (0,3841 → 0,0339); đúng nghĩa 'hiệu quả'; độ nhọn 6,99 thay vì 291,41
+
+2. Tập đặc trưng
+   Chốt : 39 cột: Discount, Quantity + one-hot 4 nhóm + biên gốc sản phẩm
+   Vì   : Loại Sales & Shipping Cost (rò rỉ) chỉ mất 0,029 R²; loại 4 yếu tố η²≈0 còn TĂNG 0,003 R²
+
+3. Cột quốc gia và biên gốc sản phẩm
+   Chốt : Bỏ Country, thêm biên gốc lịch sử của sản phẩm
+   Vì   : Country gần như không đóng góp; biên gốc nâng R² từ 0.8138 lên 0.9799
+
+4. Chia train/test
+   Chốt : Ngẫu nhiên 80/20, seed = 42
+   Vì   : Chia theo thời gian chỉ chênh 0.0063 R² → quan hệ ổn định theo thời gian
+
+5. Chỉ số đánh giá
+   Chốt : R², MAE, RMSE (hồi quy); Accuracy, F1, ROC-AUC (phân loại)
+   Vì   : R² đo mức giải thích; MAE đo sai số trung bình; RMSE phát hiện sai số cực đoan
+
+6. Thử nghiệm rò rỉ
+   Chốt : Đã chạy 5 phương án đối chứng
+   Vì   : Sales +0,0140; Shipping Cost +0,0145; Discount +0,7834
+

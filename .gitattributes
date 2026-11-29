@@ -1,0 +1,4 @@
+# Giu nguyen tung byte cua du lieu (du lieu goc duoc kiem bang ma MD5) va mo hinh
+*.csv -text
+*.joblib binary
+*.png binary

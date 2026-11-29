@@ -1,0 +1,320 @@
+----- o lenh #2 -----
+Từ 51,290 đơn hàng → 48 điểm dữ liệu theo tháng
+Khoảng thời gian: 2011-01-01 đến 2014-12-01
+
+Doanh thu trung bình/tháng:      263,385
+Thấp nhất :       91,152  (2011-02)
+Cao nhất  :      555,279  (2014-11)
+Hệ số biến thiên: 0.432
+
+Tổng doanh thu khớp dữ liệu gốc: True
+----- o lenh #4 -----
+Biên độ xu hướng :      164,427
+Biên độ mùa vụ   :      218,378
+Độ lệch phần dư  :       17,426
+
+>>> Bien do MUA VU (218,378) LON HON bien do xu huong (164,427).
+>>> Nghia la mua vu chi phoi manh hon xu huong -> mo hinh BAT BUOC phai xu ly mua vu.
+
+>>> Phan du chi 17,426, rat nho so voi do lech chuan chuoi goc (113,883).
+>>> Chuoi nay CO QUY LUAT RO -> co the du bao duoc.
+
+Chỉ số mùa vụ theo tháng (lệch so với mức trung bình):
+  T 1:      -61,776  ▼
+  T 2:     -108,440  ▼
+  T 3:      -57,156  ▼
+  T 4:      -77,290  ▼
+  T 5:      -25,424  ▼
+  T 6:      +67,741  ▲
+  T 7:      -67,853  ▼
+  T 8:      +44,381  ▲
+  T 9:      +81,120  ▲
+  T10:       +7,473  ▲
+  T11:      +87,285  ▲
+  T12:     +109,938  ▲
+----- o lenh #6 -----
+[LUU BIEU DO] 09_01_phan_tich_thanh_phan.png
+<Figure size 1320x990 with 4 Axes>
+----- o lenh #8 -----
+Tập huấn luyện: 36 tháng  (2011-01 → 2013-12)
+Tập kiểm tra  : 12 tháng  (2014-01 → 2014-12)
+
+Số chu kỳ mùa vụ trong tập huấn luyện: 3.0
+
+>>> CANH BAO: 3 chu ky la RAT IT. Thong thuong can it nhat 4-5 chu ky.
+>>> Ket qua du bao phai duoc dien giai than trong.
+----- o lenh #10 -----
+  Holt-Winters (cộng trên log)     MAPE tren 2013 = 11.47%
+  Holt-Winters (mùa vụ cộng)       MAPE tren 2013 = 12.91%
+  Holt-Winters (mùa vụ nhân)       MAPE tren 2013 = 14.53%
+
+  De doi chieu - cung thang nhan tang truong: 11.38%
+
+>>> Dang duoc chon: Holt-Winters (cộng trên log)
+>>> Tren nam 2013 cach don gian cung dat muc tuong duong, nen chua the coi mo hinh la hon han.
+  warnings.warn(
+  warnings.warn(
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+----- o lenh #12 -----
+                             Mô hình      MAE     RMSE  MAPE
+        Holt-Winters (cộng trên log)  23692.0  28756.0  6.15
+          Holt-Winters (mùa vụ cộng)  42092.0  58000.0  9.95
+Mốc sàn: cùng tháng nhân tăng trưởng  35956.0  46070.0 10.20
+          Holt-Winters (mùa vụ nhân)  40870.0  50774.0 11.66
+        SARIMA(0, 1, 1)(0, 1, 1, 12)  42940.0  50714.0 11.92
+        SARIMA(1, 1, 1)(1, 1, 1, 12)  75420.0  89384.0 19.39
+Mốc sàn mùa vụ: cùng tháng năm trước  74510.0  90876.0 19.44
+         Mốc sàn: trung bình toàn bộ 134399.0 174133.0 31.39
+                 Xu hướng tuyến tính  95478.0 102787.0 31.47
+        Mốc sàn: lấy tháng cuối cùng 112415.0 128533.0 40.35
+
+>>> Mo hinh chinh (chon bang nam 2013): Holt-Winters (cộng trên log) - MAPE 6.15%
+>>> So voi cung thang nam truoc (19.44%): giam 68% sai so.
+>>> So voi cung thang nhan tang truong (10.20%): giam 40% sai so.
+>>> Chi co 12 diem kiem tra, va tren nam 2013 hai cach gan nhu ngang nhau, nen chua du can cu noi mo hinh hon han.
+
+>>> Chu y: moc san MUA VU (19.44%) tot hon han XU HUONG TUYEN TINH (31.47%).
+>>> Xac nhan lai: mua vu quan trong hon xu huong o chuoi nay.
+  warnings.warn(
+  warnings.warn(
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+----- o lenh #14 -----
+[LUU BIEU DO] 09_02_so_sanh_mo_hinh_du_bao.png
+<Figure size 1155x506 with 1 Axes>
+----- o lenh #16 -----
+  Tháng  Thực tế   Dự báo     Lệch  Lệch %
+2014-01 241269.0 218251.0  23018.0     9.5
+2014-02 184837.0 181259.0   3578.0     1.9
+2014-03 263101.0 263732.0   -631.0    -0.2
+2014-04 242772.0 235216.0   7556.0     3.1
+2014-05 288401.0 313998.0 -25597.0    -8.9
+2014-06 401814.0 439618.0 -37804.0    -9.4
+2014-07 258706.0 246579.0  12127.0     4.7
+2014-08 456620.0 430615.0  26005.0     5.7
+2014-09 481157.0 497237.0 -16079.0    -3.3
+2014-10 422767.0 385802.0  36965.0     8.7
+2014-11 555279.0 519709.0  35570.0     6.4
+2014-12 503144.0 562516.0 -59372.0   -11.8
+
+Sai số trung bình :         +445
+Độ lệch chuẩn     :       28,753
+Số tháng dự báo THIẾU (thực tế > dự báo): 7/12
+
+Sai số trung bình 6 tháng đầu năm :       -4,980
+Sai số trung bình 6 tháng cuối năm:       +5,869
+
+>>> Mo hinh chinh du bao thieu 7/12 thang, khong lech ro ve mot phia.
+>>> Dang mua vu cong du bao thieu 10/12 thang: dang mua vu co doi ket luan nay.
+>>> Vi vay khong the rut ra ket luan chac chan ve sai lech theo mua tu mot nam kiem tra.
+----- o lenh #18 -----
+[LUU BIEU DO] 09_03_du_bao_vs_thuc_te.png
+<Figure size 1320x770 with 2 Axes>
+----- o lenh #20 -----
+MAPE đo được          : 6.15%
+Khoảng tin cậy 95%    : [4.15%, 7.97%]
+Độ rộng khoảng        : 3.82 điểm phần trăm
+
+>>> Khoang tin cay rong 3.8 diem phan tram.
+>>> Nghia la MAPE thuc te co the la 4.2% ma cung co the la 8.0%.
+>>> Chi 12 diem kiem tra thi khong the ket luan chinh xac hon.
+[LUU BIEU DO] 09_04_do_khong_chac_chan.png
+<Figure size 1045x418 with 1 Axes>
+----- o lenh #22 -----
+          Mức chi tiết  Số chuỗi  MAPE trung bình  MAPE tệ nhất  Đơn hàng TB/chuỗi
+         Toàn hệ thống         1             9.95          9.95              51290
+         Theo Category         3            13.50         14.52              17096
+     Theo Sub-Category        17            25.59         46.55               3017
+           Theo Market         7            91.78        516.83               7327
+Theo Category × Market        21            66.84        665.97               2442
+
+>>> Toan he thong: MAPE 9.95%
+>>> Chi tiet nhat: MAPE trung binh len toi 91.78%, te nhat 665.97%
+
+>>> NGUYEN TAC DU BAO TONG HOP DUOC XAC NHAN BANG SO LIEU: du bao chi tiet KHONG DUNG DUOC.
+>>> MAPE 666% nghia la du bao lech gap 7 lan gia tri thuc te.
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+----- o lenh #24 -----
+[LUU BIEU DO] 09_05_kiem_chung_quy_tac_r6.png
+<Figure size 1430x484 with 2 Axes>
+----- o lenh #26 -----
+Dạng chọn cho lợi nhuận: Holt-Winters (mùa vụ cộng) (MAPE trên 2013 = 20.62%)
+Dự báo DOANH THU : MAPE = 6.15%
+Dự báo LỢI NHUẬN : MAPE = 17.61%
+
+Hệ số biến thiên doanh thu : 0.432
+Hệ số biến thiên lợi nhuận : 0.471
+
+>>> Loi nhuan kho du bao hon doanh thu (17.6% so voi 6.1%).
+>>> Nguyen nhan: loi nhuan phu thuoc them vao chinh sach chiet khau,
+>>> ma chiet khau la quyet dinh kinh doanh co the thay doi dot ngot.
+[LUU BIEU DO] 09_06_du_bao_loi_nhuan.png
+<Figure size 1210x462 with 1 Axes>
+  warnings.warn(
+  warnings.warn(
+  warnings.warn(
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:918: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+----- o lenh #28 -----
+============================================================================================
+=========================== RA SOAT CUOI - Notebook 09 - Du bao ============================
+============================================================================================
+        Nhom                                               Noi dung kiem tra Ket qua                                                      Chi tiet
+ C1 Bat bien                                          Chuỗi có đúng 48 tháng     DAT                                                           dat
+ C1 Bat bien                                Không tháng nào bị thiếu dữ liệu     DAT                                                           dat
+ C1 Bat bien                           Mọi giá trị doanh thu tháng đều dương     DAT                                                           dat
+ C1 Bat bien                                    Train + test = toàn bộ chuỗi     DAT                                                           dat
+ C1 Bat bien              Tập test nằm SAU tập train (không rò rỉ tương lai)     DAT                                                           dat
+ C1 Bat bien                                  MAPE của mọi mô hình đều dương     DAT                                                           dat
+ C1 Bat bien     Dạng Holt-Winters được chọn chỉ dựa trên dữ liệu trước 2014     DAT                                                           dat
+C3 Doi chieu                    Tổng doanh thu theo tháng = tổng dữ liệu gốc     DAT cach 1 = 12,642,501.91 | cach 2 = 12,642,501.91 | lech 0.0000
+C3 Doi chieu                    Tổng lợi nhuận theo tháng = tổng dữ liệu gốc     DAT   cach 1 = 1,467,457.29 | cach 2 = 1,467,457.29 | lech 0.0000
+C3 Doi chieu                                                MAPE tính 2 cách     DAT                   cach 1 = 6.15 | cach 2 = 6.15 | lech 0.0000
+C3 Doi chieu                       Phân tích thành phần cộng lại = chuỗi gốc     DAT   cach 1 = 9,150,178.70 | cach 2 = 9,150,178.70 | lech 0.0000
+ C1 Bat bien                     Mô hình chính hơn mọi mốc sàn trên năm 2014     DAT                                                           dat
+ C1 Bat bien    Mốc sàn mùa vụ tốt hơn xu hướng tuyến tính (mùa vụ chi phối)     DAT                                                           dat
+ C1 Bat bien Biên độ mùa vụ lớn hơn biên độ xu hướng (nhất quán notebook 03)     DAT                                                           dat
+ C1 Bat bien         Tháng 12 có chỉ số mùa vụ dương (nhất quán notebook 03)     DAT                                                           dat
+ C1 Bat bien             Tháng 2 có chỉ số mùa vụ âm (nhất quán notebook 03)     DAT                                                           dat
+ C1 Bat bien                          Dự báo chi tiết tệ hơn dự báo tổng hợp     DAT                                                           dat
+ C1 Bat bien                       Dự báo lợi nhuận khó hơn dự báo doanh thu     DAT                                                           dat
+--------------------------------------------------------------------------------------------
+KET LUAN: 18/18 muc DAT - du lieu dat yeu cau.
+============================================================================================
+            Nhom                                  Noi dung kiem tra Ket qua                                           Chi tiet
+0    C1 Bat bien                             Chuỗi có đúng 48 tháng     DAT                                                dat
+1    C1 Bat bien                   Không tháng nào bị thiếu dữ liệu     DAT                                                dat
+2    C1 Bat bien              Mọi giá trị doanh thu tháng đều dương     DAT                                                dat
+3    C1 Bat bien                       Train + test = toàn bộ chuỗi     DAT                                                dat
+4    C1 Bat bien  Tập test nằm SAU tập train (không rò rỉ tương ...     DAT                                                dat
+5    C1 Bat bien                     MAPE của mọi mô hình đều dương     DAT                                                dat
+6    C1 Bat bien  Dạng Holt-Winters được chọn chỉ dựa trên dữ li...     DAT                                                dat
+7   C3 Doi chieu       Tổng doanh thu theo tháng = tổng dữ liệu gốc     DAT  cach 1 = 12,642,501.91 | cach 2 = 12,642,501.9...
+8   C3 Doi chieu       Tổng lợi nhuận theo tháng = tổng dữ liệu gốc     DAT  cach 1 = 1,467,457.29 | cach 2 = 1,467,457.29 ...
+9   C3 Doi chieu                                   MAPE tính 2 cách     DAT        cach 1 = 6.15 | cach 2 = 6.15 | lech 0.0000
+10  C3 Doi chieu          Phân tích thành phần cộng lại = chuỗi gốc     DAT  cach 1 = 9,150,178.70 | cach 2 = 9,150,178.70 ...
+11   C1 Bat bien        Mô hình chính hơn mọi mốc sàn trên năm 2014     DAT                                                dat
+12   C1 Bat bien  Mốc sàn mùa vụ tốt hơn xu hướng tuyến tính (mù...     DAT                                                dat
+13   C1 Bat bien  Biên độ mùa vụ lớn hơn biên độ xu hướng (nhất ...     DAT                                                dat
+14   C1 Bat bien  Tháng 12 có chỉ số mùa vụ dương (nhất quán not...     DAT                                                dat
+15   C1 Bat bien  Tháng 2 có chỉ số mùa vụ âm (nhất quán noteboo...     DAT                                                dat
+16   C1 Bat bien             Dự báo chi tiết tệ hơn dự báo tổng hợp     DAT                                                dat
+17   C1 Bat bien          Dự báo lợi nhuận khó hơn dự báo doanh thu     DAT                                                dat
+----- o lenh #30 -----
+Số biểu đồ đã lưu: 6
+  09_01_phan_tich_thanh_phan.png                 175.4 KB
+  09_02_so_sanh_mo_hinh_du_bao.png               103.9 KB
+  09_03_du_bao_vs_thuc_te.png                    145.3 KB
+  09_04_do_khong_chac_chan.png                    45.9 KB
+  09_05_kiem_chung_quy_tac_r6.png                109.4 KB
+  09_06_du_bao_loi_nhuan.png                      96.4 KB
+
+=> Da co bieu do du bao so voi thuc te.
+----- o lenh #32 -----
+1. Dữ liệu quá ít
+   Chỉ 48 tháng, tập huấn luyện 36 tháng = 3 chu kỳ mùa vụ. Thông thường cần ít nhất 4–5 chu kỳ để học quy luật mùa vụ đáng tin cậy.
+
+2. Kết luận phụ thuộc dạng mô hình
+   Mô hình chính dự báo thiếu ở 7/12 tháng, dạng cộng thiếu ở 10/12 tháng. Một năm kiểm tra chưa đủ để kết luận về sai lệch theo mùa.
+
+3. Chưa phân định được mô hình
+   Trên 2013 cách đơn giản đạt 11.38% so với 11.47% của dạng được chọn.
+
+4. Độ không chắc chắn lớn
+   MAPE 6.15% nhưng khoảng tin cậy 95% là [4.15%, 7.97%] - rộng 3.8 điểm phần trăm, do chỉ có 12 điểm kiểm tra.
+
+5. Không dự báo được ở mức chi tiết
+   Ở mức chi tiết nhất, MAPE trung bình lên tới 91.8%, tệ nhất 666% - hoàn toàn không dùng được.
+
+6. Lợi nhuận khó dự báo hơn doanh thu
+   MAPE 17.61% so với 6.15% của doanh thu, vì lợi nhuận còn phụ thuộc chính sách chiết khấu - yếu tố có thể thay đổi đột ngột.
+
+7. Không có yếu tố bên ngoài
+   Mô hình chỉ dựa vào quá khứ của chính chuỗi doanh thu. Không tính đến khuyến mãi, đối thủ, biến động kinh tế - những yếu tố dữ liệu không có.
+
+8. Chỉ dự báo được ngắn hạn
+   Đánh giá trên 12 tháng tiếp theo. Dự báo càng xa thì sai số càng lớn, đồ án không kiểm chứng được điều này vì không còn dữ liệu.
+

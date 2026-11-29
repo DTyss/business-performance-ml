@@ -1,0 +1,294 @@
+----- o lenh #2 -----
+Du lieu: 51,290 dong x 32 cot
+Thoi gian: 2011-01-01 -> 2014-12-31
+Tong doanh thu: 12,642,502
+Tong loi nhuan: 1,467,457
+Bien loi nhuan tong the: 11.61%
+----- o lenh #4 -----
+      Doanh_thu  Loi_nhuan  So_dong  Bien_LN_%  Tang_truong_%
+Year
+2011  2259451.0   248941.0     8998      11.02            NaN
+2012  2677439.0   307415.0    10962      11.48          18.50
+2013  3405746.0   406935.0    13799      11.95          27.20
+2014  4299866.0   504166.0    17531      11.73          26.25
+
+Tang truong ca giai doan 2011->2014: 90.3%
+----- o lenh #6 -----
+[LUU BIEU DO] 03_01_tang_truong_theo_nam.png
+<Figure size 1320x462 with 2 Axes>
+----- o lenh #8 -----
+       Doanh_thu  Loi_nhuan  Ty_trong_%
+Month
+1       675134.0    73535.0        5.34
+2       543739.0    70932.0        4.30
+3       770501.0    94088.0        6.09
+4       698561.0    73514.0        5.53
+5       904012.0   104510.0        7.15
+6      1269717.0   147079.0       10.04
+7       749382.0    78070.0        5.93
+8      1293833.0   151854.0       10.23
+9      1437380.0   170438.0       11.37
+10     1168184.0   157269.0        9.24
+11     1551277.0   175449.0       12.27
+12     1580781.0   170718.0       12.50
+
+Thang cao nhat : T12 (1,580,781)
+Thang thap nhat: T2 (543,739)
+Chenh lech     : 2.91 lan
+4 thang T9-T12 chiem: 45.38% doanh thu ca nam
+----- o lenh #10 -----
+[LUU BIEU DO] 03_02_mua_vu_theo_thang.png
+<Figure size 1210x484 with 1 Axes>
+----- o lenh #12 -----
+[LUU BIEU DO] 03_03_chuoi_thoi_gian_48_thang.png
+<Figure size 1375x462 with 1 Axes>
+----- o lenh #14 -----
+                 Doanh_thu  Loi_nhuan  So_dong  Bien_LN_%  Ty_le_lo_%
+Category
+Technology       4744557.0   663779.0    10141      13.99       24.91
+Furniture        4110874.0   285205.0     9876       6.94       32.72
+Office Supplies  3787070.0   518474.0    31273      13.69       23.84
+----- o lenh #16 -----
+[LUU BIEU DO] 03_04_theo_danh_muc.png
+<Figure size 1375x484 with 2 Axes>
+----- o lenh #18 -----
+So nhom bi LO: 1/17
+              Doanh_thu  Loi_nhuan  Bien_LN_%
+Sub-Category
+Tables         757042.0   -64083.0      -8.46
+[LUU BIEU DO] 03_05_loi_nhuan_theo_nhom_san_pham.png
+<Figure size 1155x704 with 1 Axes>
+----- o lenh #20 -----
+                               Nhom Tables  Toan bo du lieu
+Chiet khau trung binh               0.2907           0.1429
+Ty le don chiet khau >20% (%)      54.2393          22.0862
+Ty le khong co lai (%)             58.1882          25.7594
+Bien loi nhuan trung binh          -0.2420           0.0474
+
+=> Tables bi chiet khau cao gap 2.03 lan muc chung.
+----- o lenh #22 -----
+Tong so san pham (theo ten)   : 3,788
+So san pham tao ra 80% doanh thu: 1,066 (28.1% so san pham)
+
+So san pham bi LO             : 678 (17.9%)
+Tong lo tu nhung san pham nay : -247,843
+  -> bang 16.9% tong loi nhuan toan he thong
+
+10 san pham lo nang nhat:
+                                                          Doanh_thu  Loi_nhuan  Bien_LN_%  So_dong
+Product Name
+Cubify CubeX 3D Printer Double Head Print                  11099.96   -8879.97     -80.00        3
+Lexmark MX611dhe Monochrome Laser Printer                  16829.90   -4589.97     -27.27        4
+Motorola Smart Phone, Cordless                             38931.04   -4447.04     -11.42       23
+Cubify CubeX 3D Printer Triple Head Print                   7999.98   -3839.99     -48.00        1
+Bevis Round Table, Adjustable Height                        5654.80   -3649.89     -64.55        5
+Bevis Computer Table, Fully Assembled                      11177.90   -3509.56     -31.40       13
+Rogers Lockers, Blue                                       28214.59   -2893.49     -10.26       42
+Chromcraft Bull-Nose Wood Oval Conference Tables & Bases    9917.64   -2876.12     -29.00        5
+Bevis Wood Table, with Bottom Storage                      11134.66   -2782.59     -24.99       10
+Lesro Training Table, Rectangular                           2711.65   -2581.28     -95.19        5
+[LUU BIEU DO] 03_06_top_san_pham.png
+<Figure size 1485x572 with 2 Axes>
+----- o lenh #25 -----
+        Doanh_thu  Loi_nhuan  So_dong  Bien_LN_%
+Market
+APAC    3585744.0   436000.0    11002      12.16
+EU      2938089.0   372830.0    10000      12.69
+US      2297201.0   286397.0     9994      12.47
+LATAM   2164605.0   221643.0    10294      10.24
+EMEA     806161.0    43898.0     5029       5.45
+Africa   783773.0    88872.0     4587      11.34
+Canada    66928.0    17817.0      384      26.62
+----- o lenh #27 -----
+[LUU BIEU DO] 03_07_theo_thi_truong.png
+<Figure size 1375x484 with 2 Axes>
+----- o lenh #29 -----
+So quoc gia bi lo: 29/147 (19.7%)
+
+             Doanh_thu  Loi_nhuan  Bien_LN_%
+Country
+Turkey        108508.0   -98447.0     -90.73
+Nigeria        54350.0   -80751.0    -148.58
+Netherlands    77515.0   -41070.0     -52.98
+Honduras       90126.0   -29482.0     -32.71
+Pakistan       58873.0   -22447.0     -38.13
+Argentina      57512.0   -18694.0     -32.50
+Panama         51540.0   -17723.0     -34.39
+Sweden         30491.0   -17519.0     -57.46
+Philippines   183420.0   -16128.0      -8.79
+South Korea    33125.0   -12793.0     -38.62
+[LUU BIEU DO] 03_08_quoc_gia_lo_nang.png
+<Figure size 1155x528 with 1 Axes>
+----- o lenh #31 -----
+25/147 quoc gia (17.0%) tao ra 80% doanh thu
+[LUU BIEU DO] 03_09_pareto_quoc_gia.png
+<Figure size 1155x462 with 1 Axes>
+----- o lenh #33 -----
+             Ty_trong_DT_%  Bien_LN_%  Bien_LN_TB  Ty_le_lo_%  Chiet_khau_TB  So_don
+Segment
+Consumer             51.48      11.51      0.0464       25.90         0.1436   26518
+Corporate            30.25      11.54      0.0458       25.78         0.1429   15429
+Home Office          18.27      11.99      0.0529       25.32         0.1409    9343
+
+Chenh lech bien loi nhuan cao nhat - thap nhat: 0.48 diem %
+Chenh lech ty le don lo                       : 0.58 diem %
+Chenh lech muc chiet khau trung binh          : 0.0027
+
+>>> Ba phan khuc gan nhu KHONG khac nhau ve hieu qua kinh doanh.
+>>> Ho khac nhau ve QUY MO (ty trong doanh thu), khong khac ve HIEU QUA.
+>>> Khop voi ket qua kiem dinh o notebook 04: eta^2 = 0.000031, p = 0.455.
+[LUU BIEU DO] 03_10_theo_phan_khuc_khach_hang.png
+<Figure size 1375x484 with 2 Axes>
+----- o lenh #36 -----
+          So_don  Loi_nhuan_TB  Bien_LN_TB  Ty_le_lo  Ty_le_lo_thuc
+Discount
+0%         29009         61.04        0.26      2.00           0.00
+0–10%       4679         72.28        0.17     19.49          19.26
+10–20%      6274         27.61        0.14     23.91          23.32
+20–30%       967        -21.88       -0.04     63.50          62.15
+30–40%      3400        -48.86       -0.25     80.53          80.21
+40–50%      2789        -77.03       -0.45     96.70          96.09
+>50%        4172        -98.89       -1.15    100.00         100.00
+
+Ty_le_lo      = ty le dong KHONG CO LAI (Profit <= 0, gom ca dong hoa von)
+Ty_le_lo_thuc = ty le dong THUC SU LO (Profit < 0)
+
+Tuong quan Discount <-> Profit Margin: -0.8474
+----- o lenh #38 -----
+[LUU BIEU DO] 03_11_chiet_khau_va_loi_nhuan.png
+<Figure size 1375x484 with 2 Axes>
+----- o lenh #40 -----
+Do bang so TUYET DOI:
+  Tuong quan Chi phi VC <-> Loi nhuan : +0.3544  (co ve co anh huong)
+  Tuong quan Chi phi VC <-> Doanh thu : +0.7681  <- day la nguyen nhan gay nhieu
+
+Sau khi CHUAN HOA theo quy mo don hang:
+  Tuong quan (VC/Doanh thu) <-> Bien LN: +0.0041  (gan nhu bang 0)
+
+            Ty_le_VC_TB  Bien_LN_TB  Ty_le_lo
+Ty_le_VC
+Rất thấp         0.0403      0.0466   25.8140
+Thấp             0.0683      0.0473   25.9992
+Trung bình       0.0907      0.0419   25.6580
+Cao              0.1253      0.0496   25.8822
+Rất cao          0.2216      0.0518   25.4436
+----- o lenh #42 -----
+[LUU BIEU DO] 03_12_bay_yeu_to_gay_nhieu.png
+<Figure size 1375x484 with 2 Axes>
+----- o lenh #44 -----
+Chiết khấu           -0.8474
+Số ngày giao hàng     0.0003
+Tỷ lệ chi phí VC      0.0041
+Số lượng              0.0501
+Doanh thu đơn hàng    0.0745
+[LUU BIEU DO] 03_13_so_sanh_muc_do_anh_huong.png
+<Figure size 1100x440 with 1 Axes>
+----- o lenh #46 -----
+============================================================================================
+============================= RA SOAT CUOI - Notebook 03 - EDA =============================
+============================================================================================
+        Nhom                                          Noi dung kiem tra Ket qua                                                      Chi tiet
+ C1 Bat bien              Bien LN tong the trong khoang hop ly (0-100%)     DAT                                                           dat
+ C1 Bat bien                                Chuoi thoi gian du 48 thang     DAT                                                           dat
+ C1 Bat bien                           Khong co thang nao trong du lieu     DAT                                                           dat
+C3 Doi chieu                  Tong doanh thu bao toan khi nhom theo Nam     DAT cach 1 = 12,642,501.91 | cach 2 = 12,642,501.91 | lech 0.0000
+C3 Doi chieu                Tong doanh thu bao toan khi nhom theo Thang     DAT cach 1 = 12,642,501.91 | cach 2 = 12,642,501.91 | lech 0.0000
+C3 Doi chieu             Tong doanh thu bao toan khi nhom theo Danh muc     DAT cach 1 = 12,642,501.91 | cach 2 = 12,642,501.91 | lech 0.0000
+C3 Doi chieu              Tong doanh thu bao toan khi nhom theo Nhom SP     DAT cach 1 = 12,642,501.91 | cach 2 = 12,642,501.91 | lech 0.0000
+C3 Doi chieu           Tong doanh thu bao toan khi nhom theo Thi truong     DAT cach 1 = 12,642,501.91 | cach 2 = 12,642,501.91 | lech 0.0000
+C3 Doi chieu             Tong doanh thu bao toan khi nhom theo Quoc gia     DAT cach 1 = 12,642,501.91 | cach 2 = 12,642,501.91 | lech 0.0000
+C3 Doi chieu            Tong doanh thu bao toan khi nhom theo Phan khuc     DAT cach 1 = 12,642,501.91 | cach 2 = 12,642,501.91 | lech 0.0000
+C3 Doi chieu              Tong loi nhuan bao toan khi nhom theo nhom SP     DAT   cach 1 = 1,467,457.29 | cach 2 = 1,467,457.29 | lech 0.0000
+C3 Doi chieu              Tong doanh thu khop voi chuoi thoi gian thang     DAT cach 1 = 12,642,501.91 | cach 2 = 12,642,501.91 | lech 0.0000
+ C1 Bat bien                  Ty le don lo tang dan theo muc chiet khau     DAT                                                           dat
+ C1 Bat bien                   Nhom chiet khau 0% co ty le lo thap nhat     DAT                                                           dat
+ C1 Bat bien                                        Du 17 nhom san pham     DAT                                                           dat
+ C1 Bat bien                                            Du 7 thi truong     DAT                                                           dat
+ C1 Bat bien                                            Du 147 quoc gia     DAT                                                           dat
+C3 Doi chieu             Tong doanh thu bao toan khi nhom theo San pham     DAT cach 1 = 12,642,501.91 | cach 2 = 12,642,501.91 | lech 0.0000
+ C1 Bat bien      So san pham tao 80% doanh thu it hon tong so san pham     DAT                                                           dat
+ C1 Bat bien       Co san pham bi lo (neu khong thi phan tich vo nghia)     DAT                                                           dat
+ C1 Bat bien                 San pham lo nang nhat co bien loi nhuan AM     DAT                                                           dat
+C3 Doi chieu                    Tong lo cua cac san pham lo tinh 2 cach     DAT       cach 1 = 247,843.40 | cach 2 = 247,843.40 | lech 0.0000
+C3 Doi chieu          Ty trong doanh thu 3 phan khuc cong lai bang 100%     DAT               cach 1 = 100.00 | cach 2 = 100.00 | lech 0.0000
+ C1 Bat bien                                  Du 3 phan khuc khach hang     DAT                                                           dat
+ C1 Bat bien Chenh lech bien loi nhuan giua cac phan khuc duoi 1 diem %     DAT                                                           dat
+ C1 Bat bien   Chenh lech ty le don lo giua cac phan khuc duoi 3 diem %     DAT                                                           dat
+--------------------------------------------------------------------------------------------
+KET LUAN: 26/26 muc DAT - du lieu dat yeu cau.
+============================================================================================
+            Nhom                                  Noi dung kiem tra Ket qua                                           Chi tiet
+0    C1 Bat bien      Bien LN tong the trong khoang hop ly (0-100%)     DAT                                                dat
+1    C1 Bat bien                        Chuoi thoi gian du 48 thang     DAT                                                dat
+2    C1 Bat bien                   Khong co thang nao trong du lieu     DAT                                                dat
+3   C3 Doi chieu          Tong doanh thu bao toan khi nhom theo Nam     DAT  cach 1 = 12,642,501.91 | cach 2 = 12,642,501.9...
+4   C3 Doi chieu        Tong doanh thu bao toan khi nhom theo Thang     DAT  cach 1 = 12,642,501.91 | cach 2 = 12,642,501.9...
+5   C3 Doi chieu     Tong doanh thu bao toan khi nhom theo Danh muc     DAT  cach 1 = 12,642,501.91 | cach 2 = 12,642,501.9...
+6   C3 Doi chieu      Tong doanh thu bao toan khi nhom theo Nhom SP     DAT  cach 1 = 12,642,501.91 | cach 2 = 12,642,501.9...
+7   C3 Doi chieu   Tong doanh thu bao toan khi nhom theo Thi truong     DAT  cach 1 = 12,642,501.91 | cach 2 = 12,642,501.9...
+8   C3 Doi chieu     Tong doanh thu bao toan khi nhom theo Quoc gia     DAT  cach 1 = 12,642,501.91 | cach 2 = 12,642,501.9...
+9   C3 Doi chieu    Tong doanh thu bao toan khi nhom theo Phan khuc     DAT  cach 1 = 12,642,501.91 | cach 2 = 12,642,501.9...
+10  C3 Doi chieu      Tong loi nhuan bao toan khi nhom theo nhom SP     DAT  cach 1 = 1,467,457.29 | cach 2 = 1,467,457.29 ...
+11  C3 Doi chieu      Tong doanh thu khop voi chuoi thoi gian thang     DAT  cach 1 = 12,642,501.91 | cach 2 = 12,642,501.9...
+12   C1 Bat bien          Ty le don lo tang dan theo muc chiet khau     DAT                                                dat
+13   C1 Bat bien           Nhom chiet khau 0% co ty le lo thap nhat     DAT                                                dat
+14   C1 Bat bien                                Du 17 nhom san pham     DAT                                                dat
+15   C1 Bat bien                                    Du 7 thi truong     DAT                                                dat
+16   C1 Bat bien                                    Du 147 quoc gia     DAT                                                dat
+17  C3 Doi chieu     Tong doanh thu bao toan khi nhom theo San pham     DAT  cach 1 = 12,642,501.91 | cach 2 = 12,642,501.9...
+18   C1 Bat bien  So san pham tao 80% doanh thu it hon tong so s...     DAT                                                dat
+19   C1 Bat bien  Co san pham bi lo (neu khong thi phan tich vo ...     DAT                                                dat
+20   C1 Bat bien         San pham lo nang nhat co bien loi nhuan AM     DAT                                                dat
+21  C3 Doi chieu            Tong lo cua cac san pham lo tinh 2 cach     DAT  cach 1 = 247,843.40 | cach 2 = 247,843.40 | le...
+22  C3 Doi chieu  Ty trong doanh thu 3 phan khuc cong lai bang 100%     DAT    cach 1 = 100.00 | cach 2 = 100.00 | lech 0.0000
+23   C1 Bat bien                          Du 3 phan khuc khach hang     DAT                                                dat
+24   C1 Bat bien  Chenh lech bien loi nhuan giua cac phan khuc d...     DAT                                                dat
+25   C1 Bat bien  Chenh lech ty le don lo giua cac phan khuc duo...     DAT                                                dat
+----- o lenh #48 -----
+So bieu do da luu: 13
+  03_01_tang_truong_theo_nam.png                   68.0 KB
+  03_02_mua_vu_theo_thang.png                      68.9 KB
+  03_03_chuoi_thoi_gian_48_thang.png               98.3 KB
+  03_04_theo_danh_muc.png                          79.3 KB
+  03_05_loi_nhuan_theo_nhom_san_pham.png           93.1 KB
+  03_06_top_san_pham.png                          168.6 KB
+  03_07_theo_thi_truong.png                        86.6 KB
+  03_08_quoc_gia_lo_nang.png                       66.7 KB
+  03_09_pareto_quoc_gia.png                        63.0 KB
+  03_10_theo_phan_khuc_khach_hang.png              90.3 KB
+  03_11_chiet_khau_va_loi_nhuan.png                77.5 KB
+  03_12_bay_yeu_to_gay_nhieu.png                   82.1 KB
+  03_13_so_sanh_muc_do_anh_huong.png               57.7 KB
+
+=> Dat yeu cau toi thieu 13 bieu do cua notebook 03.
+----- o lenh #50 -----
+- Tăng trưởng:
+    Doanh thu tăng 90.3% trong 4 năm; biên lợi nhuận ổn định 11.02–11.95%
+
+- Mùa vụ:
+    T12 cao gấp 2.91 lần T2; T9–T12 chiếm 45.4% doanh thu năm
+
+- Danh mục kém hiệu quả:
+    Furniture doanh thu 4,110,874 (gần bằng Technology) nhưng biên chỉ 6.94% so với 13.99%
+
+- Nhóm sản phẩm lỗ:
+    Chỉ 1/17 nhóm bị lỗ: Tables (-64,083, biên -8.46%)
+
+- Nguyên nhân Tables lỗ:
+    Chiết khấu trung bình 0.2907 - cao gấp 2.03 lần mức chung
+
+- Thị trường:
+    EMEA biên thấp nhất 5.45%; Canada cao nhất 26.62% nhưng quy mô rất nhỏ
+
+- Quốc gia lỗ:
+    29/147 quốc gia bị lỗ; nặng nhất là Turkey (-98,447, biên -90.73%)
+
+- Tập trung doanh thu:
+    25/147 quốc gia (17.0%) tạo ra 80% doanh thu
+
+- Chiết khấu (phát hiện chính):
+    Tương quan với biên lợi nhuận -0.8474; trên 50% chiết khấu thì 100% đơn hàng đều lỗ
+
+- Chi phí vận chuyển (bẫy nhiễu):
+    Tương quan thô +0.3544 nhưng sau chuẩn hóa chỉ còn +0.0041 - thực chất gần như không ảnh hưởng
+

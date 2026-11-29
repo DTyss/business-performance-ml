@@ -1,0 +1,155 @@
+----- o lenh #2 -----
+Thu muc du lieu goc: E:\DDisk\DATN\business-performance-ml\data\raw
+----- o lenh #4 -----
+Doc thanh cong: Global_Superstore2.csv
+Kich thuoc bang: 51,290 dong x 24 cot
+----- o lenh #6 -----
+MD5 mong doi : 62CA5333AC0D45318433C72C2469C783
+MD5 thuc te  : 62CA5333AC0D45318433C72C2469C783
+Kich thuoc   : 12,089,916 bytes
+
+=> File dung phien ban da chot.
+----- o lenh #8 -----
+   Row ID         Order ID  Order Date   Ship Date     Ship Mode Customer ID     Customer Name      Segment           City            State        Country  Postal Code  Market   Region  \
+0   32298   CA-2012-124891  31-07-2012  31-07-2012      Same Day    RH-19495       Rick Hansen     Consumer  New York City         New York  United States      10024.0      US     East
+1   26341    IN-2013-77878  05-02-2013  07-02-2013  Second Class    JR-16210     Justin Ritter    Corporate     Wollongong  New South Wales      Australia          NaN    APAC  Oceania
+2   25330    IN-2013-71249  17-10-2013  18-10-2013   First Class    CR-12730      Craig Reiter     Consumer       Brisbane       Queensland      Australia          NaN    APAC  Oceania
+3   13524  ES-2013-1579342  28-01-2013  30-01-2013   First Class    KM-16375  Katherine Murray  Home Office         Berlin           Berlin        Germany          NaN      EU  Central
+4   47221     SG-2013-4320  05-11-2013  06-11-2013      Same Day     RH-9495       Rick Hansen     Consumer          Dakar            Dakar        Senegal          NaN  Africa   Africa
+
+         Product ID    Category Sub-Category                                       Product Name     Sales  Quantity  Discount    Profit  Shipping Cost Order Priority
+0   TEC-AC-10003033  Technology  Accessories  Plantronics CS510 - Over-the-Head monaural Wir...  2309.650         7       0.0  762.1845         933.57       Critical
+1   FUR-CH-10003950   Furniture       Chairs          Novimex Executive Leather Armchair, Black  3709.395         9       0.1 -288.7650         923.63       Critical
+2   TEC-PH-10004664  Technology       Phones                  Nokia Smart Phone, with Caller ID  5175.171         9       0.1  919.9710         915.49         Medium
+3   TEC-PH-10004583  Technology       Phones                     Motorola Smart Phone, Cordless  2892.510         5       0.1  -96.5400         910.16         Medium
+4  TEC-SHA-10000501  Technology      Copiers                     Sharp Wireless Fax, High-Speed  2832.960         8       0.0  311.5200         903.04       Critical
+----- o lenh #10 -----
+               Kieu du lieu  So gia tri thieu  Ty le thieu (%)  So gia tri khac nhau
+Ten cot
+Row ID                int64                 0             0.00                 51290
+Order ID             object                 0             0.00                 25035
+Order Date           object                 0             0.00                  1430
+Ship Date            object                 0             0.00                  1464
+Ship Mode            object                 0             0.00                     4
+Customer ID          object                 0             0.00                  1590
+Customer Name        object                 0             0.00                   795
+Segment              object                 0             0.00                     3
+City                 object                 0             0.00                  3636
+State                object                 0             0.00                  1094
+Country              object                 0             0.00                   147
+Postal Code         float64             41296            80.51                   631
+Market               object                 0             0.00                     7
+Region               object                 0             0.00                    13
+Product ID           object                 0             0.00                 10292
+Category             object                 0             0.00                     3
+Sub-Category         object                 0             0.00                    17
+Product Name         object                 0             0.00                  3788
+Sales               float64                 0             0.00                 22995
+Quantity              int64                 0             0.00                    14
+Discount            float64                 0             0.00                    27
+Profit              float64                 0             0.00                 24575
+Shipping Cost       float64                 0             0.00                 10037
+Order Priority       object                 0             0.00                     4
+----- o lenh #12 -----
+   Cot yeu cau Co trong du lieu
+    Order Date               CO
+     Ship Date               CO
+   Customer ID               CO
+       Segment               CO
+    Product ID               CO
+      Category               CO
+  Sub-Category               CO
+       Country               CO
+        Market               CO
+        Region               CO
+         Sales               CO
+        Profit               CO
+      Quantity               CO
+      Discount               CO
+ Shipping Cost               CO
+     Ship Mode               CO
+Order Priority               CO
+
+Ket qua: 17/17 cot
+=> Du toan bo cot de cuong yeu cau.
+----- o lenh #14 -----
+Loi khi chuyen doi ngay : 0
+Ngay som nhat           : 2011-01-01
+Ngay muon nhat          : 2014-12-31
+So nam                  : [np.int32(2011), np.int32(2012), np.int32(2013), np.int32(2014)]
+So thang co du lieu     : 48
+Thang bi thieu du lieu  : 0
+
+=> Chuoi thoi gian lien tuc, khong dut quang.
+----- o lenh #16 -----
+So dong co thoi gian giao AM (vo ly): 0
+Thoi gian giao: tu 0 den 7 ngay (trung binh 3.97)
+
+                min  mean  max  count
+Ship Mode
+Same Day          0  0.04    1   2701
+First Class       1  2.18    3   7505
+Second Class      2  3.23    5  10309
+Standard Class    4  5.00    7  30775
+
+=> Thu tu dung logic va khong co gia tri am -> cach doc ngay CHINH XAC.
+----- o lenh #18 -----
+So dong trung lap hoan toan          : 0
+So dong trung lap (bo qua cot Row ID): 0
+
+=> Khong co trung lap, du lieu sach.
+----- o lenh #20 -----
+Market             7 nhom | US, APAC, EU, Africa, EMEA, LATAM...
+Region            13 nhom | East, Oceania, Central, Africa, West, South...
+Country          147 nhom | United States, Australia, Germany, Senegal, New Zealand, Afghanistan...
+Category           3 nhom | Technology, Furniture, Office Supplies
+Sub-Category      17 nhom | Accessories, Chairs, Phones, Copiers, Tables, Binders...
+Segment            3 nhom | Consumer, Corporate, Home Office
+Ship Mode          4 nhom | Same Day, Second Class, First Class, Standard Class
+Order Priority     4 nhom | Critical, Medium, High, Low
+
+Customer ID     1590 khach hang
+Product ID      10292 san pham
+Order ID        25035 don hang
+
+Trung binh moi don hang co 2.05 dong san pham.
+----- o lenh #22 -----
+Tong doanh thu (Sales)   :   12,642,501.91
+Tong loi nhuan (Profit)  :    1,467,457.29
+Bien loi nhuan tong the  :          11.61 %
+Ty le dong bi LO         :          24.46 %
+
+Discount: tu 0.0 den 0.85, co 27 muc khac nhau
+Quantity: tu 1 den 14
+----- o lenh #24 -----
+Tuong quan Pearson Sales <-> Profit : 0.4849
+Bien loi nhuan - trung binh         : 0.0474
+Bien loi nhuan - do lech chuan      : 0.4657
+Bien loi nhuan - so gia tri khac nhau: 5,945
+
+=> Tuong quan TRUNG BINH: co lien he nhung khong phai cong thuc co dinh.
+----- o lenh #26 -----
+Dac trung phan loai chung: Category, Sub-Category, Region, Market, Segment, Ship Mode, Order Priority
+
+CO 'Sales'  (bi ro ri)                        R2 = 0.6428
+KHONG 'Sales' (chong ro ri)                   R2 = 0.4654
+
+Chenh lech R2 do ro ri gay ra: 0.1774
+----- o lenh #28 -----
+                     Chi tieu                    Gia tri
+0                     So dong                     51,290
+1                      So cot                         24
+2            Khoang thoi gian  2011-01-01 den 2014-12-31
+3           So thang lien tuc                         48
+4                 So quoc gia                        147
+5      So thi truong (Market)                          7
+6               So khach hang                      1,590
+7                 So san pham                     10,292
+8                 So don hang                     25,035
+9           Ban ghi trung lap                          0
+10          Cot thieu du lieu       Postal Code (80.51%)
+11             Tong doanh thu              12,642,501.91
+12             Tong loi nhuan               1,467,457.29
+13           Ty le dong bi lo                     24.46%
+14    Tuong quan Sales-Profit                     0.4849
+15  R2 co Sales / khong Sales            0.6428 / 0.4654

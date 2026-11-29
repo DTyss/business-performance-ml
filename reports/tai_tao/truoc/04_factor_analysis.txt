@@ -1,0 +1,249 @@
+----- o lenh #2 -----
+Du lieu: 51,290 dong
+Tuong quan can kiem chung: -0.8474
+----- o lenh #4 -----
+So don hang chiet khau 0%: 29,009
+
+Bien loi nhuan nho nhat  : 0.0000
+Bien loi nhuan lon nhat  : 0.5000
+Trung binh               : 0.2649
+Do lech chuan            : 0.1488
+So gia tri KHAC NHAU     : 1,034
+
+Phan vi:
+count    29009.0000
+mean         0.2649
+std          0.1488
+min          0.0000
+5%           0.0199
+25%          0.1396
+50%          0.2700
+75%          0.3992
+95%          0.4800
+max          0.5000
+
+>>> Bien goc trai tu 0.00 den 0.50, 1,034 gia tri khac nhau.
+>>> Moi san pham co bien goc rieng, chua lien quan gi den chiet khau.
+----- o lenh #6 -----
+[LUU BIEU DO] 04_01_phan_bo_bien_khi_khong_chiet_khau.png
+<Figure size 1155x462 with 1 Axes>
+----- o lenh #8 -----
+Nhom san pham  So don  Bien TB  Do lech chuan  Nho nhat  Lon nhat
+      Copiers     888   0.2553         0.1595       0.0       0.5
+        Paper    2269   0.3371         0.1582       0.0       0.5
+    Envelopes    1582   0.2870         0.1551       0.0       0.5
+    Fasteners    1518   0.2664         0.1551       0.0       0.5
+       Labels    1715   0.2959         0.1537       0.0       0.5
+      Binders    3578   0.2788         0.1518       0.0       0.5
+     Machines     754   0.2415         0.1509       0.0       0.5
+      Storage    2611   0.2231         0.1466       0.0       0.5
+  Accessories    1973   0.2565         0.1440       0.0       0.5
+    Bookcases    1127   0.2494         0.1417       0.0       0.5
+     Supplies    1584   0.2421         0.1412       0.0       0.5
+  Furnishings    1825   0.2744         0.1395       0.0       0.5
+       Chairs    1336   0.2409         0.1391       0.0       0.5
+          Art    3385   0.2559         0.1371       0.0       0.5
+       Phones    1689   0.2390         0.1321       0.0       0.5
+       Tables     208   0.2328         0.1284       0.0       0.5
+   Appliances     967   0.2614         0.1272       0.0       0.5
+
+Do lech chuan trung binh trong noi bo nhom: 0.1448
+Do lech chuan khi gop chung tat ca        : 0.1488
+
+>>> Hai con so gan bang nhau -> viec chia theo nhom san pham KHONG lam giam dao dong
+>>> Nghia la bien loi nhuan bien dong NGAY CA trong cung mot nhom san pham
+----- o lenh #10 -----
+Cong thuc suy ra: Bien = 0.3131 + (-1.8588) x Chiet khau
+R2 = 0.7180
+
+Chiet khau giai thich duoc : 71.8% bien dong cua bien loi nhuan
+Phan CON LAI chua giai thich: 28.2%
+
+Sai so du bao: do lech chuan 0.2473, khoang [-3.4666, 0.6172]
+
+>>> Chi dung chiet khau dat R2 = 0.72: phan con lai chu yeu la bien goc cua san pham.
+----- o lenh #12 -----
+Bien loi nhuan thap nhat       : -4.7335
+Bien goc nam trong [0; 0.5]    : 100.00% so dong
+Bien goc trung binh            : 0.2673
+
+Cung ma san pham, dong co va khong chiet khau (6,671 ma):
+  Tuong quan bien goc          : 0.9881
+  Lech tuyet doi trung binh    : 0.0038
+
+Bien goc giai thich boi Product ID: eta^2 = 0.9692
+Bien goc giai thich boi Discount  : eta^2 = 0.0256
+
+Chiet khau ~ so luong trong cung ma san pham: tuong quan 0.0003
+
+==========================================================================
+KET LUAN PHAN I: quan he chiet khau -> bien loi nhuan la PHEP TINH KE TOAN.
+Bien trung binh doi dau khi chiet khau bang bien goc trung binh (26.7%).
+Du lieu khong cho thay giam gia lam tang so luong ban.
+==========================================================================
+----- o lenh #14 -----
+[LUU BIEU DO] 04_04_cong_thuc_va_hoa_von.png
+<Figure size 1430x484 with 2 Axes>Luong ban can dat de hoa von:
+  Chiet khau   5%: gap 1.23 lan
+  Chiet khau  10%: gap 1.60 lan
+  Chiet khau  15%: gap 2.28 lan
+  Chiet khau  20%: gap 3.97 lan
+----- o lenh #16 -----
+VI DU THAT TU DU LIEU NAY:
+
+Nhom san pham: p = 8.17e-207  <- nho den muc gan nhu chac chan co khac biet
+               nhung eta^2 = 0.0197 -> chi giai thich 2.0% bien dong
+
+Danh muc     : p = 7.08e-20  <- cung 'rat co y nghia thong ke'
+               nhung eta^2 = 0.0017 -> chi giai thich 0.17% bien dong
+
+>>> Neu chi nhin p-value se ket luan ca hai deu 'rat quan trong'.
+>>> Nhin eta^2 moi thay ca hai deu anh huong RAT NHO.
+----- o lenh #18 -----
+         Yếu tố  Số nhóm  eta^2  % biến động  p-value Mức độ
+Nhóm chiết khấu        7 0.7589        75.89  0.0e+00    LỚN
+       Quốc gia      147 0.5161        51.61  0.0e+00    LỚN
+        Khu vực       13 0.0581         5.81  0.0e+00    NHỎ
+     Thị trường        7 0.0415         4.15  0.0e+00    NHỎ
+  Nhóm sản phẩm       17 0.0197         1.97 8.2e-207    NHỎ
+       Danh mục        3 0.0017         0.17  7.1e-20    NHỎ
+Hạng vận chuyển        4 0.0001         0.01  5.7e-02    NHỎ
+            Năm        4 0.0001         0.01  2.6e-01    NHỎ
+     Độ ưu tiên        4 0.0000         0.00  5.5e-01    NHỎ
+   Phân khúc KH        3 0.0000         0.00  4.6e-01    NHỎ
+
+>>> Tat ca deu co p rat nho, nhung do lon anh huong chenh nhau HANG NGHIN LAN.
+----- o lenh #20 -----
+                  Yếu tố  eta^2 thật  eta^2 khi xáo ngẫu nhiên  Phần thực sự có ý nghĩa
+     Quốc gia (147 nhóm)      0.5161                     0.002                   0.5140
+Nhóm chiết khấu (7 nhóm)      0.7589                     0.000                   0.7589
+
+>>> Muc nhieu nen cua Quoc gia chi 0.002 - rat thap.
+>>> Vay eta^2 = 0.52 cua Quoc gia la THAT, khong phai do so nhom nhieu.
+----- o lenh #22 -----
+[LUU BIEU DO] 04_02_xep_hang_muc_do_anh_huong.png
+<Figure size 1155x550 with 1 Axes>
+----- o lenh #24 -----
+            Lỗ    Lãi  Tỷ lệ lỗ %
+Discount
+0%         579  28430         2.0
+0–10%      912   3767        19.5
+10–20%    1500   4774        23.9
+20–30%     614    353        63.5
+30–40%    2738    662        80.5
+40–50%    2697     92        96.7
+>50%      4172      0       100.0
+
+Chi binh phuong = 34,090.3   p = 0.00e+00   bac tu do = 6
+Cramer's V = 0.8153  -> lien he RAT MANH
+
+Dac biet: nhom chiet khau >50% co 0 don lai tren tong 4,172 don.
+----- o lenh #26 -----
+Pearson  (tuyen tinh) : -0.8474
+Spearman (don dieu)   : -0.6691
+Chenh lech            : 0.1783  -> quan he KHONG tuyen tinh
+
+Muc GIAM bien loi nhuan giua cac bac chiet khau lien tiep:
+       0% -> 0–10%  : -0.0936
+    0–10% -> 10–20% : -0.0338
+   10–20% -> 20–30% : -0.1760
+   20–30% -> 30–40% : -0.2074
+   30–40% -> 40–50% : -0.2041
+   40–50% -> >50%   : -0.6973
+
+>>> Cac bac cao giam nhieu hon han: buoc cuoi (-0.697) gap ~7 lan buoc dau (-0.094).
+>>> Day la hinh dang cua cong thuc: mau so (1 - chiet khau) cang nho thi bien giam cang nhanh.
+----- o lenh #28 -----
+[LUU BIEU DO] 04_03_thiet_hai_tang_toc.png
+<Figure size 1375x484 with 2 Axes>
+----- o lenh #30 -----
+Chiet khau trung binh:
+  Nhom Tables : 0.2907  (n = 861)
+  Cac nhom khac: 0.1404  (n = 50,429)
+  Ty le       : 2.07 lan
+
+Kiem dinh t: t = 19.85, p = 7.51e-73
+Cohen's d  = 0.6963  -> chenh lech o muc TRUNG BINH - LON
+
+>>> Xac nhan: Tables khong phai ngau nhien bi lo,
+>>> ma vi bi ap chiet khau cao hon han cac nhom khac mot cach co he thong.
+----- o lenh #32 -----
+              Yếu tố    eta^2  % biến động  Chênh lệch cao–thấp p-value
+Phân khúc khách hàng 0.000031       0.0031               0.0070   0.455
+ Độ ưu tiên đơn hàng 0.000041       0.0041               0.0115   0.549
+     Hạng vận chuyển 0.000147       0.0147               0.0183   0.057
+                 Năm 0.000078       0.0078               0.0125   0.259
+
+Chi tiet phan khuc khach hang:
+               mean     std  count
+Segment
+Consumer     0.0464  0.4678  26518
+Corporate    0.0458  0.4671  15429
+Home Office  0.0529  0.4572   9343
+
+>>> Ba phan khuc khach hang co bien loi nhuan gan nhu Y HET NHAU (chenh <0.01).
+>>> Ket luan: phan khuc khach hang KHONG phan biet duoc hieu qua kinh doanh.
+----- o lenh #34 -----
+============================================================================================
+========================== RA SOAT CUOI - Notebook 04 - Kiem dinh ==========================
+============================================================================================
+        Nhom                                           Noi dung kiem tra Ket qua                                              Chi tiet
+ C1 Bat bien                            Tat ca eta^2 trong khoang [0, 1]     DAT                                                   dat
+ C1 Bat bien                              Cramer's V trong khoang [0, 1]     DAT                                                   dat
+ C1 Bat bien                              R2 hoi quy trong khoang [0, 1]     DAT                                                   dat
+ C1 Bat bien                       He so tuong quan trong khoang [-1, 1]     DAT                                                   dat
+C3 Doi chieu               Tong so don trong bang cheo khop tong du lieu     DAT cach 1 = 51,290.00 | cach 2 = 51,290.00 | lech 0.0000
+C3 Doi chieu                  Tong don nhom chiet khau khop tong du lieu     DAT cach 1 = 51,290.00 | cach 2 = 51,290.00 | lech 0.0000
+C3 Doi chieu                                eta^2 chiet khau tinh 2 cach     DAT           cach 1 = 0.76 | cach 2 = 0.76 | lech 0.0000
+C3 Doi chieu                                      Tuong quan tinh 2 cach     DAT         cach 1 = -0.85 | cach 2 = -0.85 | lech 0.0000
+ C1 Bat bien               Chiet khau co eta^2 cao nhat trong cac yeu to     DAT                                                   dat
+ C1 Bat bien                 Bien loi nhuan giam dan theo bac chiet khau     DAT                                                   dat
+ C1 Bat bien                   Nhom chiet khau >50% khong co don nao lai     DAT                                                   dat
+ C1 Bat bien R2 chi dung chiet khau < 0.99 (con thieu bien goc san pham)     DAT                                                   dat
+ C1 Bat bien    Bien goc phan tan giua cac san pham (khong phai hang so)     DAT                                                   dat
+ C1 Bat bien                      Bien goc nam trong [0; 0.5] o moi dong     DAT                                                   dat
+C3 Doi chieu           Bien goc khi khong chiet khau bang bien loi nhuan     DAT           cach 1 = 0.26 | cach 2 = 0.26 | lech 0.0000
+--------------------------------------------------------------------------------------------
+KET LUAN: 15/15 muc DAT - du lieu dat yeu cau.
+============================================================================================
+            Nhom                                  Noi dung kiem tra Ket qua                                           Chi tiet
+0    C1 Bat bien                   Tat ca eta^2 trong khoang [0, 1]     DAT                                                dat
+1    C1 Bat bien                     Cramer's V trong khoang [0, 1]     DAT                                                dat
+2    C1 Bat bien                     R2 hoi quy trong khoang [0, 1]     DAT                                                dat
+3    C1 Bat bien              He so tuong quan trong khoang [-1, 1]     DAT                                                dat
+4   C3 Doi chieu      Tong so don trong bang cheo khop tong du lieu     DAT  cach 1 = 51,290.00 | cach 2 = 51,290.00 | lech...
+5   C3 Doi chieu         Tong don nhom chiet khau khop tong du lieu     DAT  cach 1 = 51,290.00 | cach 2 = 51,290.00 | lech...
+6   C3 Doi chieu                       eta^2 chiet khau tinh 2 cach     DAT        cach 1 = 0.76 | cach 2 = 0.76 | lech 0.0000
+7   C3 Doi chieu                             Tuong quan tinh 2 cach     DAT      cach 1 = -0.85 | cach 2 = -0.85 | lech 0.0000
+8    C1 Bat bien      Chiet khau co eta^2 cao nhat trong cac yeu to     DAT                                                dat
+9    C1 Bat bien        Bien loi nhuan giam dan theo bac chiet khau     DAT                                                dat
+10   C1 Bat bien          Nhom chiet khau >50% khong co don nao lai     DAT                                                dat
+11   C1 Bat bien  R2 chi dung chiet khau < 0.99 (con thieu bien ...     DAT                                                dat
+12   C1 Bat bien  Bien goc phan tan giua cac san pham (khong pha...     DAT                                                dat
+13   C1 Bat bien             Bien goc nam trong [0; 0.5] o moi dong     DAT                                                dat
+14  C3 Doi chieu  Bien goc khi khong chiet khau bang bien loi nhuan     DAT        cach 1 = 0.26 | cach 2 = 0.26 | lech 0.0000
+----- o lenh #36 -----
+- Quan hệ chiết khấu và biên lợi nhuận đến từ đâu:
+    Phép tính kế toán: biên = 1 - (1 - biên gốc) / (1 - chiết khấu); biên gốc trung bình 26.7%
+
+- Yếu tố ảnh hưởng mạnh nhất:
+    Chiết khấu - η² = 0.7589 (giải thích 75.9% biến động)
+
+- Yếu tố mạnh thứ hai:
+    Quốc gia - η² = 0.5161; đã kiểm tra không bị thổi phồng do số nhóm nhiều (nhiễu nền chỉ 0,002)
+
+- Chiết khấu ↔ lãi/lỗ:
+    Cramér's V = 0.8153 (rất mạnh); trên 50% chiết khấu thì 0/4,172 đơn có lãi
+
+- Dạng quan hệ:
+    KHÔNG tuyến tính - Pearson -0.847 vs Spearman -0.669; các bậc cao giảm nhiều hơn hẳn, đúng hình dạng của công thức
+
+- Nhóm Tables:
+    Chiết khấu cao gấp 2.07 lần - Cohen's d = 0.696, khác biệt có hệ thống chứ không ngẫu nhiên
+
+- Yếu tố KHÔNG ảnh hưởng:
+    Phân khúc khách hàng, độ ưu tiên, hạng vận chuyển, năm - η² đều < 0,0002
+
+- Dự đoán cho notebook 06–07:
+    Do quan hệ phi tuyến, mô hình dạng cây (RF/XGBoost/LightGBM) sẽ tốt hơn hồi quy tuyến tính
+

@@ -1,0 +1,168 @@
+----- o lenh #3 -----
+Bien muc tieu : Is Profitable  (1 = don co lai, 0 = don bi lo)
+Tap train     : 41,032 dong x 39 cot
+Tap test      : 10,258 dong x 39 cot
+
+Ty le don LAI trong tap train : 74.37%
+Ty le don LO  trong tap train : 25.63%
+
+>>> Lech lop o muc VUA PHAI (khoang 75/25), khong can ky thuat can bang lop.
+>>> Nhung MUC NEN cua bai toan la 73.72% - moi mo hinh deu phai vuot moc nay,
+>>> vi chi can luon doan 'co lai' la da dung bang do roi.
+----- o lenh #5 -----
+Muc nen (luon doan lop da so): Accuracy = 0.7372
+  -> mo hinh nay co Recall tren lop LO = 0.0000 (khong bao gio canh bao duoc gi)
+
+So don LO trong tap test: 2,696 / 10,258
+----- o lenh #7 -----
+            Mô hình  Accuracy  Precision (lỗ)  Recall (lỗ)  F1 (lỗ)  ROC-AUC  PR-AUC  Quá khớp
+           LightGBM    0.9879          0.9756       0.9785   0.9770   0.9969  0.9934    0.0012
+            XGBoost    0.9871          0.9755       0.9755   0.9755   0.9960  0.9920    0.0007
+      Random Forest    0.9872          0.9762       0.9751   0.9757   0.9962  0.9916    0.0021
+Logistic Regression    0.9733          0.9749       0.9221   0.9478   0.9934  0.9851    0.0024
+
+>>> Tot nhat theo PR-AUC: LightGBM (0.9934)
+>>> Moi mo hinh deu vuot muc nen Accuracy 0.7372.
+----- o lenh #9 -----
+[LUU BIEU DO] 10_01_so_sanh_mo_hinh_phan_loai.png
+<Figure size 1430x506 with 2 Axes>
+----- o lenh #11 -----
+Hai mo hinh dan dau: LightGBM va XGBoost
+
+  LightGBM               PR-AUC lop LO (10 lan) = 0.9931 ± 0.0013
+  XGBoost                PR-AUC lop LO (10 lan) = 0.9917 ± 0.0015
+
+Kiem dinh t ghep cap: t = 8.679, p = 0.0000
+>>> p = 0.0000 - CO y nghia thong ke
+
+Muc qua khop (Accuracy train - Accuracy test):
+  LightGBM               +0.0012
+  XGBoost                +0.0007
+
+>>> MO HINH DUOC CHON: LightGBM
+>>> Ly do: chenh lech PR-AUC CO y nghia thong ke (p <= 0.05) nen chon theo chinh chi so nay.
+
+>>> LUU Y khi dien giai: chenh lech PR-AUC giua hai mo hinh chi la 0.0013
+>>> tren nen ~0.9931, tuc khoang 0.13%.
+>>> CO y nghia thong ke KHONG dong nghia voi CO y nghia thuc tien: voi 41.032 dong
+>>> du lieu thi mot chenh lech rat nho van du de kiem dinh bao 'co y nghia'.
+>>> Mo hinh con lai qua khop it hon mot chut (+0.0007 so voi
+>>> +0.0012) nen tren thuc te dung mo hinh nao cung duoc.
+----- o lenh #13 -----
+  LightGBM               PR-AUC lop LO (CV 10 lan, chi tap train) = 0.9931
+  XGBoost                PR-AUC lop LO (CV 10 lan, chi tap train) = 0.9917
+  Random Forest          PR-AUC lop LO (CV 10 lan, chi tap train) = 0.9914
+  Logistic Regression    PR-AUC lop LO (CV 10 lan, chi tap train) = 0.9861
+
+Hai dan dau theo tap test       : ['LightGBM', 'XGBoost']
+Hai dan dau chi theo tap train  : ['LightGBM', 'XGBoost']
+>>> Trung ca thu tu: buoc chon mo hinh KHONG phu thuoc tap kiem tra.
+----- o lenh #15 -----
+Nguong chon tren tap TRAIN (xac suat ngoai mau): 0.215
+  Recall do tren chinh tap train              : 0.9802
+
+Ket qua do tren tap TEST (du lieu mo hinh chua he nhin thay):
+  Ngưỡng  Precision   Recall       F1   Số cảnh báo
+   0.200     0.9566   0.9807   0.9685         2,764
+   0.215     0.9587   0.9807   0.9696         2,758  <- NGUONG DA CHON
+   0.300     0.9688   0.9803   0.9746         2,728
+   0.400     0.9731   0.9796   0.9763         2,714
+   0.500     0.9756   0.9785   0.9770         2,704  <- mac dinh cua thu vien
+   0.600     0.9774   0.9770   0.9772         2,695
+   0.630     0.9781   0.9770   0.9775         2,693  <- F1 cao nhat tren test
+
+>>> Ha nguong tu 0.500 xuong 0.215:
+    Bat duoc them 0.2 diem % so don lo (2,638 -> 2,644 don)
+    Doi lai: so canh bao tang tu 2,704 len 2,758 (+2%), Precision giam 1.7 diem %
+
+>>> Recall tren tap train la 0.9802, tren tap test la 0.9807.
+>>> Con so 98.1% moi la ket qua tren du lieu chua tung thay.
+
+Doi chieu mot luat khong hoc may (chiet khau >= bien goc): Recall 0.9681, Precision 0.9790
+----- o lenh #16 -----
+[LUU BIEU DO] 10_02_nguong_canh_bao.png
+<Figure size 1430x506 with 2 Axes>
+----- o lenh #18 -----
+[LUU BIEU DO] 10_03_ma_tran_nham_lan.png
+<Figure size 1320x484 with 2 Axes>Bo sot don lo: 58 (nguong 0.5) -> 52 (nguong 0.215)
+  -> giam 6 don, tuc 10%
+Bao dong gia: 66 -> 114 (+48 don)
+----- o lenh #20 -----
+Kich thuoc bang SHAP: (10258, 39)
+
+Ty trong dong gop SHAP theo nhom yeu to (mo hinh PHAN LOAI):
+  Chiết khấu        59.65%
+  Biên gốc sản phẩm  22.98%
+  Thị trường         5.82%
+  Nhóm sản phẩm      4.73%
+  Khu vực            4.52%
+  Số lượng           1.35%
+  Danh mục           0.94%
+
+>>> Chiet khau chiem 59.7% - khop voi ket qua cua mo hinh
+>>> HOI QUY o notebook 08: hai yeu to dan dau van la chiet khau va bien goc san pham.
+[LUU BIEU DO] 10_04_shap_phan_loai.png
+<Figure size 1430x484 with 2 Axes>
+  warnings.warn(
+C:\Users\acer\anaconda3\envs\ai\Lib\site-packages\shap\explainers\_tree.py:632: UserWarning: LightGBM binary classifier with TreeExplainer shap values output has changed to a list of ndarray
+----- o lenh #22 -----
+Da luu: 10_mo_hinh_phan_loai.joblib  (262 KB)
+Mo hinh   : LightGBM
+Nguong    : 0.215
+Sai lech xac suat sau khi nap lai: 0.00e+00
+Nap lai khop ban goc: True
+----- o lenh #24 -----
+Nam don co xac suat LO cao nhat trong tap test:
+ Chiết khấu  Số lượng  Xác suất lỗ  Thực tế lỗ?
+        0.5        11          1.0            1
+        0.5         4          1.0            1
+        0.5         3          1.0            1
+        0.7         1          1.0            1
+        0.6         1          1.0            1
+
+============================================================================================
+====================== RA SOAT CUOI - Notebook 10 - Phan loai lai/lo =======================
+============================================================================================
+        Nhom                                             Noi dung kiem tra Ket qua                                              Chi tiet
+ C1 Bat bien                Tap dac trung dung 39 cot nhu bai toan hoi quy     DAT                                                   dat
+ C1 Bat bien                      Khong co cot ro ri lot vao tap dac trung     DAT                                                   dat
+ C1 Bat bien                             Xac suat du doan trong [0.0, 1.0]     DAT                                                   dat
+ C1 Bat bien                                  Moi mo hinh deu vuot muc nen     DAT                                                   dat
+C2 Truoc/sau                                 So dong thay doi dung du kien     DAT               51,290 -> 51,290 (mat 0, du kien mat 0)
+C3 Doi chieu                                            Recall tinh 2 cach     DAT           cach 1 = 0.98 | cach 2 = 0.98 | lech 0.0000
+C3 Doi chieu                                         Precision tinh 2 cach     DAT           cach 1 = 0.96 | cach 2 = 0.96 | lech 0.0000
+C3 Doi chieu                  Tong 4 o ma tran nham lan = so dong tap test     DAT cach 1 = 10,258.00 | cach 2 = 10,258.00 | lech 0.0000
+ C1 Bat bien         Nguong da chon THAP hon 0.5 (uu tien bat duoc don lo)     DAT                                                   dat
+ C1 Bat bien                        Ha nguong lam GIAM so don lo bi bo sot     DAT                                                   dat
+ C1 Bat bien                                Ha nguong lam TANG so canh bao     DAT                                                   dat
+ C1 Bat bien     Recall TREN TAP TRAIN dat toi thieu 98% (noi chon nguong)     DAT                                                   dat
+ C1 Bat bien Recall tren tap TEST khong lech qua 5 diem % so voi tap train     DAT                                                   dat
+ C1 Bat bien   Chiet khau la yeu to quan trong nhat (khop mo hinh hoi quy)     DAT                                                   dat
+ C1 Bat bien     Mo hinh tot hon han doan ngau nhien (PR-AUC > 2x muc nen)     DAT                                                   dat
+--------------------------------------------------------------------------------------------
+KET LUAN: 15/15 muc DAT - du lieu dat yeu cau.
+============================================================================================
+            Nhom                                  Noi dung kiem tra Ket qua                                           Chi tiet
+0    C1 Bat bien     Tap dac trung dung 39 cot nhu bai toan hoi quy     DAT                                                dat
+1    C1 Bat bien           Khong co cot ro ri lot vao tap dac trung     DAT                                                dat
+2    C1 Bat bien                  Xac suat du doan trong [0.0, 1.0]     DAT                                                dat
+3    C1 Bat bien                       Moi mo hinh deu vuot muc nen     DAT                                                dat
+4   C2 Truoc/sau                      So dong thay doi dung du kien     DAT            51,290 -> 51,290 (mat 0, du kien mat 0)
+5   C3 Doi chieu                                 Recall tinh 2 cach     DAT        cach 1 = 0.98 | cach 2 = 0.98 | lech 0.0000
+6   C3 Doi chieu                              Precision tinh 2 cach     DAT        cach 1 = 0.96 | cach 2 = 0.96 | lech 0.0000
+7   C3 Doi chieu       Tong 4 o ma tran nham lan = so dong tap test     DAT  cach 1 = 10,258.00 | cach 2 = 10,258.00 | lech...
+8    C1 Bat bien  Nguong da chon THAP hon 0.5 (uu tien bat duoc ...     DAT                                                dat
+9    C1 Bat bien             Ha nguong lam GIAM so don lo bi bo sot     DAT                                                dat
+10   C1 Bat bien                     Ha nguong lam TANG so canh bao     DAT                                                dat
+11   C1 Bat bien  Recall TREN TAP TRAIN dat toi thieu 98% (noi c...     DAT                                                dat
+12   C1 Bat bien  Recall tren tap TEST khong lech qua 5 diem % s...     DAT                                                dat
+13   C1 Bat bien  Chiet khau la yeu to quan trong nhat (khop mo ...     DAT                                                dat
+14   C1 Bat bien  Mo hinh tot hon han doan ngau nhien (PR-AUC > ...     DAT                                                dat
+----- o lenh #25 -----
+So bieu do da luu: 4
+  10_01_so_sanh_mo_hinh_phan_loai.png              88.5 KB
+  10_02_nguong_canh_bao.png                       114.1 KB
+  10_03_ma_tran_nham_lan.png                       45.0 KB
+  10_04_shap_phan_loai.png                        115.1 KB
+
+=> Dat yeu cau bieu do cua notebook 10.

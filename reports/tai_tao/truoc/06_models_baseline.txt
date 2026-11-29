@@ -1,0 +1,178 @@
+----- o lenh #2 -----
+
+THIET KE BAI TOAN MACHINE LEARNING (chot o notebook 05)
+======================================================================
+Bien muc tieu chinh : Profit Margin  (hoi quy)
+Bien muc tieu phu   : Is Profitable  (phan loai lai/lo)
+
+Dac trung so        : Discount, Quantity
+Dac trung phan loai : Category, Sub-Category, Region, Market  (one-hot)
+Bien goc san pham   : Bien_goc_SP, tinh tu lich su tap train
+
+LOAI vi ro ri       : Profit, Profit Margin, Is Profitable, Sales, Shipping Cost
+LOAI vi khong dong gop: Segment, Ship Mode, Order Priority, Country, Month, Quarter, DayOfWeek
+
+Chia du lieu        : ngau nhien 80/20, seed = 42
+Chi so danh gia     : R2, MAE, RMSE
+======================================================================
+
+Tap train: 41,032 dong x 39 cot
+Tap test : 10,258 dong x 39 cot
+----- o lenh #4 -----
+                Mô hình  R² test    MAE   RMSE  R² train
+Dummy (đoán trung bình)  -0.0000 0.3100 0.4688    0.0000
+      Linear Regression   0.8804 0.1024 0.1621    0.8806
+          Random Forest   0.9798 0.0210 0.0666    0.9964
+
+>>> Random Forest hon Linear Regression +0.0994 R2 (+11.3%)
+>>> DU DOAN o notebook 04 da DUNG: mo hinh cay vuot troi hoi quy tuyen tinh.
+----- o lenh #6 -----
+[LUU BIEU DO] 06_01_so_sanh_hai_mo_hinh.png
+<Figure size 1485x440 with 3 Axes>
+----- o lenh #8 -----
+          Mô hình  R² train  R² test  Chênh lệch train–test
+Linear Regression    0.8806   0.8804                 0.0002
+    Random Forest    0.9964   0.9798                 0.0166
+
+  Linear Regression      chenh lech +0.0002 -> khong dang ke
+  Random Forest          chenh lech +0.0166 -> khong dang ke
+
+>>> Linear Regression gan nhu khong qua khop - vi no qua don gian de hoc thuoc long.
+>>> Random Forest chenh 0.0166 - se giam them bang tinh chinh tham so o notebook 07.
+----- o lenh #10 -----
+  Linear Regression      R² = 0.8804 ± 0.0020  [0.8775, 0.8825]
+  Random Forest          R² = 0.9735 ± 0.0012  [0.9713, 0.9748]
+
+>>> Ca hai mo hinh deu on dinh (do lech chuan < 0.01).
+>>> Random Forest tot hon o CA 5 LAN chia -> khong phai may man.
+----- o lenh #12 -----
+                                Phương án  R² test  Cải thiện
+                    Linear Regression gốc   0.8804     0.0000
+                  LR + Discount đến bậc 2   0.9443     0.0639
+                  LR + Discount đến bậc 3   0.9505     0.0700
+                  LR + Discount đến bậc 4   0.9508     0.0704
+LR + đường cong mềm (spline) cho Discount   0.9520     0.0715
+             Random Forest (để đối chiếu)   0.9798     0.0994
+
+>>> Chi can cho LR kha nang ve DUONG CONG cho DUY NHAT bien Discount,
+>>> R2 tang tu 0.8804 len 0.9520, thu hep phan lon khoang cach voi Random Forest (0.9798).
+>>> GIA THUYET DUOC XAC NHAN: phan lon chenh lech den tu QUAN HE PHI TUYEN cua chiet khau.
+----- o lenh #14 -----
+  Linear Regression gốc        R² = 0.8804 ± 0.0020  [0.8775, 0.8825]
+  LR + spline cho Discount     R² = 0.9463 ± 0.0016  [0.9441, 0.9485]
+  Random Forest                R² = 0.9735 ± 0.0012  [0.9713, 0.9748]
+
+>>> Kiem dinh cheo: LR + spline 0.9463, Random Forest 0.9735.
+>>> Phan chenh con lai la tuong tac giua chiet khau va bien goc trong cong thuc.
+----- o lenh #16 -----
+[LUU BIEU DO] 06_02_chung_minh_phi_tuyen.png
+<Figure size 1430x484 with 2 Axes>
+----- o lenh #18 -----
+RANDOM FOREST - muc do quan trong (top 8):
+Discount                   0.8052
+Bien_goc_SP                0.1810
+Quantity                   0.0022
+Sub-Category_Binders       0.0011
+Market_US                  0.0007
+Market_LATAM               0.0006
+Sub-Category_Appliances    0.0006
+Sub-Category_Tables        0.0006
+
+  Rieng Discount chiem 80.5% tong do quan trong
+  Top 3 dac trung chiem 98.8%
+
+LINEAR REGRESSION - he so (da chuan hoa, top 8):
+Discount                -0.4024
+Bien_goc_SP              0.1750
+Market_Africa           -0.0390
+Region_Southeast Asia    0.0315
+Region_Oceania           0.0182
+Region_East              0.0109
+Region_West              0.0095
+Region_EMEA             -0.0089
+
+>>> Ca hai mo hinh deu xep Discount va bien goc san pham o hai vi tri dau.
+----- o lenh #20 -----
+[LUU BIEU DO] 06_03_dac_trung_quan_trong.png
+<Figure size 1430x506 with 2 Axes>
+----- o lenh #22 -----
+Sai so trung binh    : -0.0008   (gan 0 = khong thien lech he thong)
+Do lech chuan sai so : 0.0666
+Sai so duong lon nhat: +0.7401
+Sai so am lon nhat   : -1.7209
+
+        So_don  Sai_so_TB  Sai_so_tuyet_doi_TB
+nhom
+0%        5754    -0.0012               0.0126
+0–20%     2211    -0.0006               0.0178
+20–40%     904    -0.0013               0.0470
+40–60%     962     0.0027               0.0494
+>60%       427    -0.0031               0.0316
+
+>>> PHAT HIEN CAN LUU Y: sai so o nhom chiet khau cao gap 2.51 lan nhom 0%.
+>>> Sai so tang o cac nhom chiet khau cao, la vung quan trong nhat voi doanh nghiep.
+>>> Phai neu ro han che nay trong bao cao.
+----- o lenh #24 -----
+[LUU BIEU DO] 06_04_phan_tich_sai_so.png
+<Figure size 1430x484 with 2 Axes>
+----- o lenh #26 -----
+============================================================================================
+======================== RA SOAT CUOI - Notebook 06 - Mo hinh co so ========================
+============================================================================================
+        Nhom                                                  Noi dung kiem tra Ket qua                                              Chi tiet
+ C1 Bat bien                                            R² của mọi mô hình <= 1     DAT                                                   dat
+ C1 Bat bien                            Cả 2 mô hình thật đều hơn mốc sàn Dummy     DAT                                                   dat
+ C1 Bat bien                       RMSE >= MAE ở mọi mô hình (đúng về toán học)     DAT                                                   dat
+ C1 Bat bien       Không mô hình nào có R² train < R² test nhiều (dấu hiệu lỗi)     DAT                                                   dat
+C3 Doi chieu                                Số dòng train + test = tổng dữ liệu     DAT cach 1 = 51,290.00 | cach 2 = 51,290.00 | lech 0.0000
+ C1 Bat bien                                         Train/test vẫn cùng số cột     DAT                                                   dat
+C3 Doi chieu                                   R² của Random Forest tính 2 cách     DAT           cach 1 = 0.98 | cach 2 = 0.98 | lech 0.0000
+C3 Doi chieu                                  MAE của Random Forest tính 2 cách     DAT           cach 1 = 0.02 | cach 2 = 0.02 | lech 0.0000
+ C1 Bat bien Random Forest tốt hơn Linear Regression (đúng dự đoán notebook 04)     DAT                                                   dat
+ C1 Bat bien  Discount là đặc trưng quan trọng nhất (nhất quán với notebook 04)     DAT                                                   dat
+ C1 Bat bien          Hệ số của Discount mang dấu ÂM (chiết khấu làm giảm biên)     DAT                                                   dat
+ C1 Bat bien    Thêm phi tuyến giúp LR cải thiện > 0.05 R² (xác nhận chẩn đoán)     DAT                                                   dat
+ C1 Bat bien                Sai số trung bình gần 0 (không thiên lệch hệ thống)     DAT                                                   dat
+--------------------------------------------------------------------------------------------
+KET LUAN: 13/13 muc DAT - du lieu dat yeu cau.
+============================================================================================
+            Nhom                                  Noi dung kiem tra Ket qua                                           Chi tiet
+0    C1 Bat bien                            R² của mọi mô hình <= 1     DAT                                                dat
+1    C1 Bat bien            Cả 2 mô hình thật đều hơn mốc sàn Dummy     DAT                                                dat
+2    C1 Bat bien       RMSE >= MAE ở mọi mô hình (đúng về toán học)     DAT                                                dat
+3    C1 Bat bien  Không mô hình nào có R² train < R² test nhiều ...     DAT                                                dat
+4   C3 Doi chieu                Số dòng train + test = tổng dữ liệu     DAT  cach 1 = 51,290.00 | cach 2 = 51,290.00 | lech...
+5    C1 Bat bien                         Train/test vẫn cùng số cột     DAT                                                dat
+6   C3 Doi chieu                   R² của Random Forest tính 2 cách     DAT        cach 1 = 0.98 | cach 2 = 0.98 | lech 0.0000
+7   C3 Doi chieu                  MAE của Random Forest tính 2 cách     DAT        cach 1 = 0.02 | cach 2 = 0.02 | lech 0.0000
+8    C1 Bat bien  Random Forest tốt hơn Linear Regression (đúng ...     DAT                                                dat
+9    C1 Bat bien  Discount là đặc trưng quan trọng nhất (nhất qu...     DAT                                                dat
+10   C1 Bat bien  Hệ số của Discount mang dấu ÂM (chiết khấu làm...     DAT                                                dat
+11   C1 Bat bien  Thêm phi tuyến giúp LR cải thiện > 0.05 R² (xá...     DAT                                                dat
+12   C1 Bat bien  Sai số trung bình gần 0 (không thiên lệch hệ t...     DAT                                                dat
+----- o lenh #28 -----
+Da luu: 06_random_forest_co_so.joblib (46.9 MB)
+R² sau khi nạp lại: 0.979836
+Khớp với bản gốc  : True
+----- o lenh #30 -----
+- Mô hình tốt hơn:
+    Random Forest (R² 0.9798) hơn Linear Regression (R² 0.8804) - chênh +0.0994
+
+- Dự đoán từ notebook 04:
+    ĐÚNG - mô hình cây vượt trội hồi quy tuyến tính như đã dự đoán
+
+- Nguyên nhân (đã chứng minh):
+    Quan hệ phi tuyến. Cho LR vẽ đường cong cho riêng Discount: R² 0.8804 → 0.9520
+
+- LR + spline so với Random Forest:
+    LR + spline CV 0.9463, Random Forest CV 0.9735
+
+- Quá khớp:
+    Random Forest chênh train–test 0.0166 - cần tinh chỉnh tham số ở notebook 07
+
+- Đặc trưng chi phối:
+    Discount chiếm 80.5% mức độ quan trọng; top 3 chiếm 98.8%
+
+- Hạn chế cần nêu trong báo cáo:
+    Sai số ở nhóm chiết khấu >60% gấp 2.51 lần nhóm 0% - kém chính xác nhất ở vùng quan trọng nhất
+

@@ -1,0 +1,12 @@
+# Mau chu de cua Streamlit - phai khop voi bang mau trong dashboard/giao_dien.py.
+# Neu khong dat o day thi cac dieu khien do Streamlit tu ve (thanh truot, o danh
+# dau, muc mo rong) se dung mau do mac dinh, lech han voi bo cuc bao chi.
+[theme]
+base = "light"
+primaryColor = "#12100E"
+backgroundColor = "#E3E6EA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#12100E"
+
+[server]
+headless = true

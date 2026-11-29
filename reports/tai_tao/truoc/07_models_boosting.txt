@@ -1,0 +1,229 @@
+----- o lenh #2 -----
+Tap train: 41,032 x 39
+Tap test : 10,258 x 39
+Seed: 42
+----- o lenh #4 -----
+  Linear Regression        R²=0.8804  MAE=0.1024  quá khớp=+0.0002  CV=0.8804±0.0020  <thoi_gian>s
+  LR + spline (từ notebook 06) R²=0.9520  MAE=0.0588  quá khớp=-0.0053  CV=0.9463±0.0016  <thoi_gian>s
+  Random Forest            R²=0.9798  MAE=0.0210  quá khớp=+0.0166  CV=0.9735±0.0012  <thoi_gian>s
+  XGBoost                  R²=0.9827  MAE=0.0231  quá khớp=+0.0050  CV=0.9753±0.0015  <thoi_gian>s
+  LightGBM                 R²=0.9825  MAE=0.0215  quá khớp=-0.0027  CV=0.9760±0.0016  <thoi_gian>s
+
+>>> Ca hai mo hinh boosting deu vuot Random Forest ngay voi tham so mac dinh.
+----- o lenh #6 -----
+Random Forest (<thoi_gian>s):
+    max_depth = 12
+    max_features = 0.5
+    min_samples_leaf = 1
+    n_estimators = 200
+
+XGBoost (<thoi_gian>s):
+    colsample_bytree = 1.0
+    learning_rate = 0.1
+    max_depth = 3
+    min_child_weight = 20
+    n_estimators = 600
+    reg_lambda = 5
+    subsample = 1.0
+
+LightGBM (<thoi_gian>s):
+    colsample_bytree = 1.0
+    learning_rate = 0.05
+    min_child_samples = 20
+    n_estimators = 400
+    num_leaves = 15
+    reg_lambda = 0
+    subsample = 0.8
+
+----- o lenh #8 -----
+  Random Forest (đã tinh chỉnh) R²=0.9824  quá khớp=+0.0047  CV=0.9759±0.0014
+  XGBoost (đã tinh chỉnh)      R²=0.9829  quá khớp=-0.0041  CV=0.9762±0.0015
+  LightGBM (đã tinh chỉnh)     R²=0.9827  quá khớp=-0.0030  CV=0.9763±0.0015
+
+So sanh TRUOC va SAU khi tinh chinh:
+  Random Forest    R²: 0.9798 -> 0.9824 (+0.0026)  |  quá khớp: +0.0166 -> +0.0047
+  XGBoost          R²: 0.9827 -> 0.9829 (+0.0002)  |  quá khớp: +0.0050 -> -0.0041
+  LightGBM         R²: 0.9825 -> 0.9827 (+0.0002)  |  quá khớp: -0.0027 -> -0.0030
+
+>>> Tinh chinh giam qua khop cua Random Forest: 0.0166 -> 0.0047.
+>>> Voi XGBoost va LightGBM muc tang R2 rat nho - tham so mac dinh da tot san.
+>>> Qua khop co the am vi tren tap train bien goc lay tu it du lieu hon tren tap test.
+----- o lenh #10 -----
+                      Mô hình     R²    MAE   RMSE  R² train  Quá khớp     CV  CV độ lệch
+      XGBoost (đã tinh chỉnh) 0.9829 0.0225 0.0613    0.9788   -0.0041 0.9762      0.0015
+                      XGBoost 0.9827 0.0231 0.0616    0.9877    0.0050 0.9753      0.0015
+     LightGBM (đã tinh chỉnh) 0.9827 0.0213 0.0616    0.9797   -0.0030 0.9763      0.0015
+                     LightGBM 0.9825 0.0215 0.0620    0.9799   -0.0027 0.9760      0.0016
+Random Forest (đã tinh chỉnh) 0.9824 0.0221 0.0622    0.9871    0.0047 0.9759      0.0014
+                Random Forest 0.9798 0.0210 0.0666    0.9964    0.0166 0.9735      0.0012
+ LR + spline (từ notebook 06) 0.9520 0.0588 0.1028    0.9466   -0.0053 0.9463      0.0016
+            Linear Regression 0.8804 0.1024 0.1621    0.8806    0.0002 0.8804      0.0020
+----- o lenh #12 -----
+[LUU BIEU DO] 07_01_so_sanh_toan_bo_mo_hinh.png
+<Figure size 1485x550 with 2 Axes>
+----- o lenh #14 -----
+Hồi quy tuyến tính thuần : R² = 0.8804
+LR + spline (đơn giản)   : R² = 0.9520  (<thoi_gian>s)
+XGBoost (đã tinh chỉnh)  : R² = 0.9829  (<thoi_gian>s)
+
+Lợi ích của mô hình phức tạp: +0.0309 R² (+3.2% tương đối)
+Sai số MAE giảm            : 0.0588 -> 0.0225 (61.8%)
+
+Công thức kế toán, không học máy: R² = 0.9830, MAE = 0.0151
+
+Đánh đổi:
+  - Thời gian huấn luyện gấp <ty_le> lần (vẫn rất nhanh)
+  - Không đọc trực tiếp được ảnh hưởng từng biến -> phải dùng SHAP ở notebook 08
+  + Không cần biết trước biến nào phi tuyến (LR + spline phải biết trước)
+
+>>> KET LUAN: khi da biet bien goc, cong thuc ke toan gan nhu bang mo hinh tot nhat.
+>>> Mo hinh hoc may chi them gia tri o cho tu tim ra quan he, khong can biet truoc cong thuc.
+----- o lenh #16 -----
+Hai mô hình dẫn đầu: XGBoost (đã tinh chỉnh) và LightGBM (đã tinh chỉnh)
+Chênh lệch R²: 0.0002
+
+Kết quả từng lần chia:
+  Lần  1: XGBoost (đã tinh c=0.9749   LightGBM (đã tinh =0.9754   chênh=-0.0005
+  Lần  2: XGBoost (đã tinh c=0.9787   LightGBM (đã tinh =0.9784   chênh=+0.0003
+  Lần  3: XGBoost (đã tinh c=0.9724   LightGBM (đã tinh =0.9739   chênh=-0.0015
+  Lần  4: XGBoost (đã tinh c=0.9802   LightGBM (đã tinh =0.9798   chênh=+0.0004
+  Lần  5: XGBoost (đã tinh c=0.9779   LightGBM (đã tinh =0.9781   chênh=-0.0001
+  Lần  6: XGBoost (đã tinh c=0.9751   LightGBM (đã tinh =0.9754   chênh=-0.0003
+  Lần  7: XGBoost (đã tinh c=0.9756   LightGBM (đã tinh =0.9754   chênh=+0.0002
+  Lần  8: XGBoost (đã tinh c=0.9719   LightGBM (đã tinh =0.9725   chênh=-0.0006
+  Lần  9: XGBoost (đã tinh c=0.9774   LightGBM (đã tinh =0.9781   chênh=-0.0007
+  Lần 10: XGBoost (đã tinh c=0.9776   LightGBM (đã tinh =0.9771   chênh=+0.0005
+
+  Trung bình : 0.9762 vs 0.9764
+  Kiểm định t ghép cặp: t = -1.142, p = 0.2830
+  XGBoost (đã tinh chỉnh) thắng ở 4/10 lần chia
+
+>>> p > 0.05: chenh lech KHONG co y nghia thong ke.
+>>> Hai mo hinh TUONG DUONG ve do chinh xac -> phai chon bang tieu chi KHAC.
+----- o lenh #18 -----
+                 Mô hình  R² test  CV (10 lần)  Độ lệch CV  Quá khớp
+ XGBoost (đã tinh chỉnh)   0.9829       0.9762      0.0026   -0.0041
+LightGBM (đã tinh chỉnh)   0.9827       0.9764      0.0022   -0.0030
+
+Ít quá khớp nhất: XGBoost (đã tinh chỉnh) (-0.0041 so với -0.0030)
+
+>>> MO HINH DUOC CHON: XGBoost (đã tinh chỉnh)
+>>> Ly do: do chinh xac TUONG DUONG (p > 0.05), nen chon theo muc qua khop.
+----- o lenh #20 -----
+Mô hình                     quá khớp (dùng test)   quá khớp (không dùng test)
+XGBoost (đã tinh chỉnh)                  -0.0041                       0.0026
+LightGBM (đã tinh chỉnh)                 -0.0030                       0.0034
+
+Mo hinh chon theo cach DANG DUNG (co tap test) : XGBoost (đã tinh chỉnh)
+Mo hinh chon theo cach SACH (khong tap test)   : XGBoost (đã tinh chỉnh)
+
+>>> HAI CACH CHO CUNG MOT KET QUA -> quyet dinh chon mo hinh KHONG phu thuoc
+>>> vao tap kiem tra. Con so R2 bao cao van la uoc luong tren du lieu chua thay.
+----- o lenh #22 -----
+[LUU BIEU DO] 07_02_co_so_chon_mo_hinh.png
+<Figure size 1430x484 with 2 Axes>
+----- o lenh #24 -----
+XGBoost (đã tinh chỉnh) - mức độ quan trọng (top 10):
+Discount                   0.8364
+Bien_goc_SP                0.1110
+Sub-Category_Binders       0.0080
+Region_Central             0.0069
+Region_East                0.0062
+Sub-Category_Appliances    0.0053
+Market_US                  0.0034
+Market_Africa              0.0031
+Region_EMEA                0.0030
+Market_LATAM               0.0021
+
+  Discount chiếm 83.6%
+  Top 3 chiếm    95.5%
+
+Đối chiếu với Random Forest (đã tinh chỉnh):
+  Đặc trưng quan trọng nhất: Discount (78.6%)
+
+>>> Hai yeu to dan dau la chiet khau va bien goc san pham, dung hai thanh phan cua cong thuc.
+----- o lenh #26 -----
+        Số đơn  Sai số tuyệt đối TB
+nhom
+0%        5754               0.0142
+0–20%     2211               0.0194
+20–40%     904               0.0469
+40–60%     962               0.0457
+>60%       427               0.0458
+
+Tỷ lệ nhóm >60% / nhóm 0%: 3.23 lần
+  (Random Forest mặc định: 2.51 lần)
+
+Sai số tuyệt đối ở nhóm 0%  : 0.0126 (Random Forest mặc định) -> 0.0142
+Sai số tuyệt đối ở nhóm >60%: 0.0316 (Random Forest mặc định) -> 0.0458
+
+>>> Sai so o nhom chiet khau cao van lon hon nhieu.
+>>> Nguyen nhan: cong thuc chia cho (1 - chiet khau), nen sai mot chut o bien goc se bi phong dai.
+----- o lenh #28 -----
+[LUU BIEU DO] 07_03_mo_hinh_cuoi_cung.png
+<Figure size 1430x506 with 2 Axes>
+----- o lenh #30 -----
+Đã lưu: 07_mo_hinh_cuoi_cung.joblib  (0.1 MB)
+Mô hình : XGBoost (đã tinh chỉnh)
+Đặc trưng: 39 cột
+R² sau khi nạp lại: 0.982889
+Khớp với bản gốc  : True
+----- o lenh #32 -----
+============================================================================================
+================== RA SOAT CUOI - Notebook 07 - Boosting va chon mo hinh ===================
+============================================================================================
+        Nhom                                                              Noi dung kiem tra Ket qua                                              Chi tiet
+ C1 Bat bien                                         R² của mọi mô hình trong khoảng (0, 1)     DAT                                                   dat
+ C1 Bat bien                                                      RMSE >= MAE ở mọi mô hình     DAT                                                   dat
+ C1 Bat bien                                     Mọi mô hình đều tốt hơn mốc sàn (R² > 0,7)     DAT                                                   dat
+ C1 Bat bien                                         p-value của kiểm định nằm trong [0, 1]     DAT                                                   dat
+C3 Doi chieu                                            Số dòng train + test = tổng dữ liệu     DAT cach 1 = 51,290.00 | cach 2 = 51,290.00 | lech 0.0000
+ C1 Bat bien                                       Số đặc trưng vẫn là 39 (như notebook 05)     DAT                                                   dat
+C3 Doi chieu                                                    R² mô hình cuối tính 2 cách     DAT           cach 1 = 0.98 | cach 2 = 0.98 | lech 0.0000
+C3 Doi chieu                                             R² mô hình đã nạp lại khớp bản gốc     DAT           cach 1 = 0.98 | cach 2 = 0.98 | lech 0.0000
+C3 Doi chieu                                           Tổng mức độ quan trọng đặc trưng = 1     DAT           cach 1 = 1.00 | cach 2 = 1.00 | lech 0.0000
+ C1 Bat bien                         Boosting tốt hơn Random Forest mặc định (đúng kỳ vọng)     DAT                                                   dat
+ C1 Bat bien                                Tinh chỉnh chữa được quá khớp của Random Forest     DAT                                                   dat
+ C1 Bat bien Discount vẫn là đặc trưng quan trọng nhất (nhất quán notebook 04, notebook 06)     DAT                                                   dat
+ C1 Bat bien            Mô hình được chọn có mức quá khớp thấp nhất trong 2 mô hình dẫn đầu     DAT                                                   dat
+ C1 Bat bien                           Mọi mô hình cây đều tốt hơn hồi quy tuyến tính thuần     DAT                                                   dat
+--------------------------------------------------------------------------------------------
+KET LUAN: 14/14 muc DAT - du lieu dat yeu cau.
+============================================================================================
+            Nhom                                  Noi dung kiem tra Ket qua                                           Chi tiet
+0    C1 Bat bien             R² của mọi mô hình trong khoảng (0, 1)     DAT                                                dat
+1    C1 Bat bien                          RMSE >= MAE ở mọi mô hình     DAT                                                dat
+2    C1 Bat bien         Mọi mô hình đều tốt hơn mốc sàn (R² > 0,7)     DAT                                                dat
+3    C1 Bat bien             p-value của kiểm định nằm trong [0, 1]     DAT                                                dat
+4   C3 Doi chieu                Số dòng train + test = tổng dữ liệu     DAT  cach 1 = 51,290.00 | cach 2 = 51,290.00 | lech...
+5    C1 Bat bien           Số đặc trưng vẫn là 39 (như notebook 05)     DAT                                                dat
+6   C3 Doi chieu                        R² mô hình cuối tính 2 cách     DAT        cach 1 = 0.98 | cach 2 = 0.98 | lech 0.0000
+7   C3 Doi chieu                 R² mô hình đã nạp lại khớp bản gốc     DAT        cach 1 = 0.98 | cach 2 = 0.98 | lech 0.0000
+8   C3 Doi chieu               Tổng mức độ quan trọng đặc trưng = 1     DAT        cach 1 = 1.00 | cach 2 = 1.00 | lech 0.0000
+9    C1 Bat bien  Boosting tốt hơn Random Forest mặc định (đúng ...     DAT                                                dat
+10   C1 Bat bien    Tinh chỉnh chữa được quá khớp của Random Forest     DAT                                                dat
+11   C1 Bat bien  Discount vẫn là đặc trưng quan trọng nhất (nhấ...     DAT                                                dat
+12   C1 Bat bien  Mô hình được chọn có mức quá khớp thấp nhất tr...     DAT                                                dat
+13   C1 Bat bien  Mọi mô hình cây đều tốt hơn hồi quy tuyến tính...     DAT                                                dat
+----- o lenh #34 -----
+- Mô hình được chọn:
+    XGBoost (đã tinh chỉnh) - R² = 0.9829
+
+- Lý do chọn:
+    Kiểm định hai mô hình dẫn đầu cho p = 0.2830; quá khớp -0.0041
+
+- Xếp hạng cuối cùng:
+    XGBoost (đã tinh chỉnh) > XGBoost > LightGBM (đã tinh chỉnh) > LightGBM
+
+- Tinh chỉnh giúp được gì:
+    Quá khớp Random Forest 0.0166 → 0.0047
+
+- So với mốc đơn giản:
+    Hơn LR+spline +0.0309 R²; công thức kế toán đạt R² 0.9830
+
+- Đặc trưng chi phối:
+    Discount 83.6%, biên gốc 11.1%
+
+- Hạn chế còn lại:
+    Sai số nhóm chiết khấu >60% vẫn gấp 3.23 lần nhóm 0% - do công thức chia cho (1 - chiết khấu)
+

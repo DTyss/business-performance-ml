@@ -1,0 +1,55 @@
+----- o lenh #2 -----
+Python     : 3.12.9
+Executable : C:\Users\acer\anaconda3\envs\ai\python.exe
+Nen tang   : Windows 11
+
+[OK] Dang chay dung moi truong.
+----- o lenh #4 -----
+  OK   numpy        2.1.3      Tinh toan so
+  OK   pandas       2.2.3      Xu ly du lieu bang
+  OK   sklearn      1.6.1      Machine Learning
+  OK   xgboost      3.4.1      Gradient Boosting
+  OK   lightgbm     4.7.0      Gradient Boosting
+  OK   shap         0.52.0     Explainable AI
+  OK   matplotlib   3.10.0     Bieu do
+  OK   seaborn      0.13.2     Bieu do thong ke
+  OK   plotly       5.24.1     Bieu do tuong tac
+  OK   statsmodels  0.14.4     Thong ke / chuoi thoi gian
+  OK   streamlit    1.41.1     Dashboard
+
+Tat ca thu vien da san sang.
+----- o lenh #6 -----
+PROJECT_ROOT   : E:\DDisk\DATN\business-performance-ml
+DATA_RAW       : E:\DDisk\DATN\business-performance-ml\data\raw
+DATA_PROCESSED : E:\DDisk\DATN\business-performance-ml\data\processed
+RANDOM_STATE   : 42
+
+Cot khong duoc dung khi target la Profit (ro ri du lieu):
+   - Sales
+   - Profit
+   - Profit Margin
+
+Da tao day du thu muc dau ra.
+----- o lenh #8 -----
+            Mo hinh      R2     MAE
+0  LinearRegression  0.9960   8.301
+1      RandomForest  0.8776  39.117
+2           XGBoost  0.9097  38.304
+3          LightGBM  0.9195  34.877
+----- o lenh #10 -----
+Kich thuoc SHAP values: (120, 5)
+Kich thuoc du lieu test: (120, 5)
+
+SHAP hoat dong binh thuong.
+----- o lenh #12 -----
+<Figure size 600x320 with 1 Axes>Da luu bieu do: E:\DDisk\DATN\business-performance-ml\reports\figures\00_setup_check_shap.png
+----- o lenh #14 -----
+=======================================================
+MOI TRUONG SAN SANG
+=======================================================
+
+Buoc tiep theo:
+  1. Tai dataset Global Superstore tu Kaggle
+  2. Dat file vao thu muc data/raw/
+  3. Dien day du data/raw/DATASET.md
+  4. Tao va chay notebooks/01_data_audit.ipynb

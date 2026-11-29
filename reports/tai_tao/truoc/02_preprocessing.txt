@@ -1,0 +1,162 @@
+----- o lenh #2 -----
+San sang.
+----- o lenh #4 -----
+Du lieu tho: 51,290 dong x 24 cot
+----- o lenh #6 -----
+Order Date: 2011-01-01 -> 2014-12-31
+Ship Date : 2011-01-03 -> 2015-01-07
+Gia tri loi sau chuyen doi: 0
+[GHI NHAN] Chuyen doi kieu ngay thang (%d-%m-%Y) | anh huong: 51290 | Dinh dang goc la DD-MM-YYYY; neu de tu doan se sai 35,91% so dong
+----- o lenh #8 -----
+So dong co thoi gian giao AM: 0
+Thoi gian giao: 0 -> 7 ngay (trung binh 3.97)
+
+                min  mean  max  count
+Ship Mode
+Same Day          0  0.04    1   2701
+First Class       1  2.18    3   7505
+Second Class      2  3.23    5  10309
+Standard Class    4  5.00    7  30775
+
+=> Khong co gia tri am + thu tu dung logic -> cach doc ngay CHINH XAC.
+----- o lenh #10 -----
+[GHI NHAN] Loai bo cot 'Postal Code' | anh huong: 41296 | Thieu 80.51% gia tri, chi ap dung cho don hang tai My
+
+Con lai: 23 cot
+----- o lenh #12 -----
+So dong trung lap hoan toan: 0
+[GHI NHAN] Kiem tra trung lap | anh huong: 0 | Khong phat hien trung lap - khong can xu ly
+----- o lenh #14 -----
+  Product Name: sua 16 gia tri
+[GHI NHAN] Cat khoang trang thua trong cot chu | anh huong: 16 | Tranh cung mot gia tri bi tach thanh nhieu nhom khi thong ke
+----- o lenh #16 -----
+[GHI NHAN] Tao 6 dac trung thoi gian | anh huong: 51290 | Mo hinh khong doc duoc kieu ngay; can tach thanh so de hoc quy luat mua vu
+Order Date  Year  Month  Quarter  DayOfWeek YearMonth
+2012-07-31  2012      7        3          1   2012-07
+2013-02-05  2013      2        1          1   2013-02
+2013-10-17  2013     10        4          3   2013-10
+
+So thang khac nhau: 48
+----- o lenh #18 -----
+[GHI NHAN] Tao 3 dac trung nghiep vu | anh huong: 51290 | Delivery Days, Profit Margin, Is Profitable - phuc vu phan tich hieu qua kinh doanh
+           Sales     Profit  Profit Margin  Delivery Days  Is Profitable
+count  51290.000  51290.000      51290.000      51290.000      51290.000
+mean     246.491     28.611          0.047          3.969          0.742
+std      487.565    174.341          0.466          1.729          0.437
+min        0.444  -6599.978         -4.734          0.000          0.000
+25%       30.759      0.000          0.000          3.000          0.000
+50%       85.053      9.240          0.169          4.000          1.000
+75%      251.053     36.810          0.333          5.000          1.000
+max    22638.480   8399.976          0.500          7.000          1.000
+----- o lenh #20 -----
+          Cot  Nho nhat  Trung vi  Lon nhat  So ngoai lai  Ty le (%)
+        Sales     0.444    85.053 22638.480          5655      11.03
+       Profit -6599.978     9.240  8399.976          9755      19.02
+Shipping Cost     0.000     7.790   933.570          5909      11.52
+     Quantity     1.000     3.000    14.000           877       1.71
+     Discount     0.000     0.000     0.850          4172       8.13
+[GHI NHAN] Phan tich ngoai lai | anh huong: 0 | Ghi nhan nhung GIU NGUYEN - day la gia tri kinh doanh that, khong phai loi nhap lieu
+----- o lenh #22 -----
+Order ID ung voi nhieu ngay dat hang : 659
+Product ID ung voi nhieu ten san pham: 457
+
+So don hang neu chi dem Order ID          : 25,035
+So don hang neu dem (ID + Khach + Ngay)   : 25,754
+Chenh lech                                : 719
+[GHI NHAN] Ghi nhan ma dinh danh khong duy nhat | anh huong: 1116 | Order ID/Product ID bi dung lai; khi dem don hang phai dung to hop 3 cot
+----- o lenh #24 -----
+Cot con gia tri thieu:
+  (khong co)
+
+  DAT  Sales > 0
+  DAT  Quantity > 0
+  DAT  Shipping Cost >= 0
+  DAT  Discount trong [0, 1]
+  DAT  Delivery Days >= 0
+  DAT  Khong con gia tri thieu
+
+=> Du lieu dat yeu cau chat luong.
+----- o lenh #26 -----
+Da luu: E:\DDisk\DATN\business-performance-ml\data\processed\superstore_clean.csv
+Kich thuoc: 14,312,764 bytes (14.31 MB)
+Kich thuoc bang: 51,290 dong x 32 cot
+[GHI NHAN] Luu du lieu sach | anh huong: 51290 | Ghi ra superstore_clean.csv bang UTF-8, giu nguyen file goc
+----- o lenh #28 -----
+============================================================================================
+========================= RA SOAT CUOI - Notebook 02 - Tien xu ly ==========================
+============================================================================================
+              Nhom                                    Noi dung kiem tra Ket qua                                                                   Chi tiet
+       C1 Bat bien                       Ngay giao khong truoc ngay dat     DAT                                                                        dat
+       C1 Bat bien                            Thoi gian giao <= 30 ngay     DAT                                                                        dat
+C4 Logic nghiep vu         Thoi gian giao tang dan theo hang van chuyen     DAT Same Day=0.04 < First Class=2.18 < Second Class=3.23 < Standard Class=5.00
+       C1 Bat bien                                            Sales > 0     DAT                                                                        dat
+       C1 Bat bien                                         Quantity > 0     DAT                                                                        dat
+       C1 Bat bien                                   Shipping Cost >= 0     DAT                                                                        dat
+       C1 Bat bien                                Discount trong [0, 1]     DAT                                                                        dat
+       C1 Bat bien                                   Delivery Days >= 0     DAT                                                                        dat
+       C1 Bat bien                              Khong con gia tri thieu     DAT                                                            khong con thieu
+      C2 Truoc/sau                        So dong thay doi dung du kien     DAT                                    51,290 -> 51,290 (mat 0, du kien mat 0)
+      C2 Truoc/sau                                Tong Sales giu nguyen     DAT                               12,642,501.91 -> 12,642,501.91 (lech 0.0000)
+      C2 Truoc/sau                               Tong Profit giu nguyen     DAT                                 1,467,457.29 -> 1,467,457.29 (lech 0.0000)
+      C3 Doi chieu          Tong Sales (truc tiep vs cong don theo nam)     DAT              cach 1 = 12,642,501.91 | cach 2 = 12,642,501.91 | lech 0.0000
+      C3 Doi chieu  So don lai (dem truc tiep vs qua cot Is Profitable)     DAT                      cach 1 = 38,078.00 | cach 2 = 38,078.00 | lech 0.0000
+      C3 Doi chieu Tong Profit (truc tiep vs tinh lai tu Profit Margin)     DAT                cach 1 = 1,467,457.29 | cach 2 = 1,467,457.29 | lech 0.0000
+--------------------------------------------------------------------------------------------
+KET LUAN: 15/15 muc DAT - du lieu dat yeu cau.
+============================================================================================
+                  Nhom                                  Noi dung kiem tra Ket qua                                           Chi tiet
+0          C1 Bat bien                     Ngay giao khong truoc ngay dat     DAT                                                dat
+1          C1 Bat bien                          Thoi gian giao <= 30 ngay     DAT                                                dat
+2   C4 Logic nghiep vu       Thoi gian giao tang dan theo hang van chuyen     DAT  Same Day=0.04 < First Class=2.18 < Second Clas...
+3          C1 Bat bien                                          Sales > 0     DAT                                                dat
+4          C1 Bat bien                                       Quantity > 0     DAT                                                dat
+5          C1 Bat bien                                 Shipping Cost >= 0     DAT                                                dat
+6          C1 Bat bien                              Discount trong [0, 1]     DAT                                                dat
+7          C1 Bat bien                                 Delivery Days >= 0     DAT                                                dat
+8          C1 Bat bien                            Khong con gia tri thieu     DAT                                    khong con thieu
+9         C2 Truoc/sau                      So dong thay doi dung du kien     DAT            51,290 -> 51,290 (mat 0, du kien mat 0)
+10        C2 Truoc/sau                              Tong Sales giu nguyen     DAT       12,642,501.91 -> 12,642,501.91 (lech 0.0000)
+11        C2 Truoc/sau                             Tong Profit giu nguyen     DAT         1,467,457.29 -> 1,467,457.29 (lech 0.0000)
+12        C3 Doi chieu        Tong Sales (truc tiep vs cong don theo nam)     DAT  cach 1 = 12,642,501.91 | cach 2 = 12,642,501.9...
+13        C3 Doi chieu  So don lai (dem truc tiep vs qua cot Is Profit...     DAT  cach 1 = 38,078.00 | cach 2 = 38,078.00 | lech...
+14        C3 Doi chieu  Tong Profit (truc tiep vs tinh lai tu Profit M...     DAT  cach 1 = 1,467,457.29 | cach 2 = 1,467,457.29 ...
+----- o lenh #30 -----
+Order Date  Ship Date  Delivery Days      Ship Mode        Category   Sales  Quantity  Discount   Profit  Profit Margin  Is Profitable
+2012-11-12 2012-11-18              6 Standard Class Office Supplies   5.868         3       0.4  -1.2720      -0.216769              0
+2014-12-12 2014-12-12              0       Same Day Office Supplies  10.368         2       0.2   3.6288       0.350000              1
+2013-06-24 2013-07-01              7 Standard Class Office Supplies 269.220         2       0.0 126.4800       0.469802              1
+2011-11-01 2011-11-07              6 Standard Class Office Supplies  43.176         3       0.2   4.3176       0.100000              1
+2014-04-02 2014-04-07              5 Standard Class Office Supplies   5.712         1       0.4  -0.7680      -0.134454              0
+
+Tu kiem tra thu cong tren cac dong nay:
+  Dong 49728: Profit Margin khop = True | Delivery Days hop ly = True
+  Dong 45547: Profit Margin khop = True | Delivery Days hop ly = True
+  Dong 15664: Profit Margin khop = True | Delivery Days hop ly = True
+  Dong 40561: Profit Margin khop = True | Delivery Days hop ly = True
+  Dong 49426: Profit Margin khop = True | Delivery Days hop ly = True
+----- o lenh #32 -----
+                             Thao tac  So dong anh huong                                                                                Ly do
+Chuyen doi kieu ngay thang (%d-%m-%Y)              51290                    Dinh dang goc la DD-MM-YYYY; neu de tu doan se sai 35,91% so dong
+            Loai bo cot 'Postal Code'              41296                                Thieu 80.51% gia tri, chi ap dung cho don hang tai My
+                   Kiem tra trung lap                  0                                          Khong phat hien trung lap - khong can xu ly
+  Cat khoang trang thua trong cot chu                 16                         Tranh cung mot gia tri bi tach thanh nhieu nhom khi thong ke
+            Tao 6 dac trung thoi gian              51290           Mo hinh khong doc duoc kieu ngay; can tach thanh so de hoc quy luat mua vu
+            Tao 3 dac trung nghiep vu              51290  Delivery Days, Profit Margin, Is Profitable - phuc vu phan tich hieu qua kinh doanh
+                  Phan tich ngoai lai                  0 Ghi nhan nhung GIU NGUYEN - day la gia tri kinh doanh that, khong phai loi nhap lieu
+ Ghi nhan ma dinh danh khong duy nhat               1116             Order ID/Product ID bi dung lai; khi dem don hang phai dung to hop 3 cot
+                     Luu du lieu sach              51290                          Ghi ra superstore_clean.csv bang UTF-8, giu nguyen file goc
+
+==============================================================================
+So dong ban dau : 51,290
+So dong con lai : 51,290
+So dong bi mat  : 0  (0.00%)
+So cot ban dau  : 24  ->  sau xu ly: 32  (bo 1 cot, them 9 cot moi)
+==============================================================================
+----- o lenh #34 -----
+          So_don  Loi_nhuan_TB  Bien_LN_TB  Ty_le_lo_pct
+Discount
+0%         29009         61.04        0.26          2.00
+0-20%      10953         46.69        0.15         22.02
+20-40%      4367        -42.88       -0.20         76.76
+40-60%      4817        -80.60       -0.63         98.09
+>60%        2144       -111.55       -1.41        100.00
