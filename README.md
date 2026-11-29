@@ -6,6 +6,9 @@ cho học tập. Project gồm phân tích khám phá và kiểm định các y�
 nhuận, mô hình cảnh báo dòng hàng có nguy cơ không có lãi, giải thích mô hình bằng SHAP, dự báo doanh thu
 theo tháng và một dashboard Streamlit.
 
+Dashboard chạy trực tuyến tại https://business-performance-ml.streamlit.app (lần mở đầu có thể mất khoảng
+một phút để máy chủ khởi động lại).
+
 | Bài toán | Biến mục tiêu | Mô hình chọn | Kết quả trên tập kiểm tra | Notebook |
 |---|---|---|---|---|
 | Hồi quy | `Profit Margin` | XGBoost | R² = 0,9829 | `06`, `07` |
