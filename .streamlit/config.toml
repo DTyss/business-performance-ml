@@ -10,3 +10,6 @@ textColor = "#12100E"
 
 [server]
 headless = true
+# Khong theo doi thay doi tep: tren Streamlit Community Cloud viec theo doi tep co the het suat inotify
+# lam ung dung khong khoi dong duoc ("inotify instance limit reached").
+fileWatcherType = "none"
