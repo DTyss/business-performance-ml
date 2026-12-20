@@ -2,6 +2,9 @@
 data/interim/*
 !data/interim/.gitkeep
 
+# Kết quả chạy lại notebook, do tools/tai_tao.py tạo ra trên từng máy
+reports/tai_tao/
+
 # Python
 __pycache__/
 *.py[cod]

@@ -95,7 +95,7 @@ business-performance-ml/
 │   └── kiem_tra_toan_bo.py   # Gộp các bước kiểm tra vào một lệnh
 ├── reports/
 │   ├── figures/          # Biểu đồ do notebook tạo
-│   └── tai_tao/          # Kết quả các lần chạy lại và so sánh
+│   └── tai_tao/          # Tạo ra khi chạy tools/tai_tao.py (không đưa lên GitHub)
 └── .streamlit/
     └── config.toml       # Màu chủ đề Streamlit
 ```
@@ -109,5 +109,5 @@ python tools/tai_tao.py chay          # chạy lại từng notebook bằng kern
 python tools/tai_tao.py sau           # so từng dòng kết quả và mã băm tệp với bản đã lưu
 ```
 
-Các notebook dùng hạt giống ngẫu nhiên cố định, nên chạy lại cho kết quả giống hệt; kết quả so sánh nằm
-ở `reports/tai_tao/so_sanh.md`.
+Các notebook dùng hạt giống ngẫu nhiên cố định, nên chạy lại cho kết quả giống hệt; kết quả so sánh được
+ghi vào `reports/tai_tao/so_sanh.md`.
