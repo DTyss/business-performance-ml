@@ -16,7 +16,7 @@
 | Mục | Giá trị |
 |---|---|
 | Tên bộ dữ liệu | Global Superstore |
-| Nguồn chính thức (trích dẫn trong báo cáo) | Kaggle - *Global Super Store Dataset*, tác giả Apoorva Mahalingappa |
+| Nguồn chính thức (dùng khi trích dẫn) | Kaggle - *Global Super Store Dataset*, tác giả Apoorva Mahalingappa |
 | URL | https://www.kaggle.com/datasets/apoorvaappz/global-super-store-dataset |
 | Tên file | `Global_Superstore2.csv` |
 | Định dạng | CSV, encoding `latin-1` (không phải UTF-8) |
@@ -153,7 +153,7 @@ df["Order Date"] = pd.to_datetime(df["Order Date"], format="mixed")
 Kết luận sơ bộ (notebook 01): rò rỉ dữ liệu là có thật nhưng ở mức vừa phải.
 `Profit` không suy ra được chỉ từ `Sales`, vì biên lợi nhuận còn phụ thuộc biên gốc của sản phẩm và chiết khấu.
 
-> ### ĐÍNH CHÍNH (notebook 05) - không dùng con số 0,1774 trong báo cáo
+> ### ĐÍNH CHÍNH (notebook 05) - không dùng con số 0,1774
 >
 > Phép đo ở trên thấp hơn thực tế. Nguyên nhân: tập đặc trưng "không có `Sales`" khi đó
 > vẫn giữ `Shipping Cost`, mà `Shipping Cost` dự đoán được `Sales` với R² = 0,5899 -
@@ -171,7 +171,7 @@ Kết luận sơ bộ (notebook 01): rò rỉ dữ liệu là có thật nhưng 
 > Bài học: khi kiểm tra rò rỉ phải loại cả cột thay thế gián tiếp, không chỉ cột nghi ngờ
 > trực tiếp. Một cột tương quan mạnh với biến bị cấm cũng chính là rò rỉ.
 
-Vẫn giữ nguyên nguyên tắc loại `Sales` khỏi đặc trưng và vẫn trình bày toàn bộ quá trình này trong báo cáo - cả phép đo sai
+Vẫn giữ nguyên nguyên tắc loại `Sales` khỏi đặc trưng và vẫn ghi lại toàn bộ quá trình này ở đây - cả phép đo sai
 lẫn cách phát hiện ra nó - vì đó là một phần của phương pháp luận.
 
 ---

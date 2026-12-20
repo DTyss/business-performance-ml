@@ -113,8 +113,8 @@ def nap_css() -> None:
 /* ---------- Nen va khung chung ---------- */
 [data-testid="stAppViewContainer"] {{ background: {GIAY}; }}
 [data-testid="stHeader"] {{ background: transparent; height: 0; }}
-/* An thanh cong cu "Deploy" - dashboard nay chay noi bo, khong trien khai len
-   dam may, va no lam ban anh chup dua vao bao cao. */
+/* An thanh cong cu "Deploy" cua Streamlit: nguoi xem khong can, va no lam ban
+   anh chup man hinh. */
 [data-testid="stToolbar"] {{ display: none; }}
 /* Dai mau cau vong mac dinh cua Streamlit o mep tren - khong hop voi bo cuc bao chi */
 [data-testid="stDecoration"] {{ display: none; }}
@@ -866,9 +866,10 @@ def tieu_de_phu(chu: str, giai_thich: str = "") -> None:
 def de_trang(nhan_tren: str, tieu_de: str, dan_de: str, neo: str, goi_y: str = "") -> None:
     """Dau trang: dong nhan nho, tieu de H1 duy nhat, cau tom tat va dong goi y cach doc."""
     dong_goi_y = f'<p class="mo-dau-goi-y">{goi_y}</p>' if goi_y else ""
+    dong_nhan = f'<div class="mo-dau-nhan">{nhan_tren}</div>' if nhan_tren else ""
     st.markdown(
         f'<div class="neo" id="{neo}"></div>'
-        f'<div class="mo-dau" lang="vi"><div class="mo-dau-nhan">{nhan_tren}</div>'
+        f'<div class="mo-dau" lang="vi">{dong_nhan}'
         f'<h1 class="tieu-de-trang">{tieu_de}</h1>'
         f'<p class="mo-dau-dan">{dan_de}</p>{dong_goi_y}</div>',
         unsafe_allow_html=True)

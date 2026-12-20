@@ -3,8 +3,8 @@
 Chay bang:
     streamlit run dashboard/app.py
 
-Giao dien la mot trang cuon: phan mo dau giai thich do an lam gi, roi 6 muc, moi
-muc bat dau bang mot cau hoi. Mau va cac khoi dung chung nam o giao_dien.py.
+Giao dien la mot trang cuon: phan mo dau neu muc tieu va ket qua chinh, roi 6 muc, moi
+muc mo bang mot cau ket qua. Mau va cac khoi dung chung nam o giao_dien.py.
 """
 
 from __future__ import annotations
@@ -365,11 +365,10 @@ with than:
         st.toggle("Giao diện tối", key="giao_dien_toi", on_change=_doi_giao_dien)
 
     # =======================================================================
-    # MO DAU: do an lam gi, hoc may nam o dau, bon dieu rut ra, cach doc trang
+    # MO DAU: muc tieu, du lieu, hoc may nam o dau, bon dieu rut ra
     # =======================================================================
     gd.de_trang(
-        "Đồ án tốt nghiệp · Khoa Công nghệ thông tin, Trường Đại học Tài nguyên và Môi trường "
-        "TP.HCM",
+        "",
         "Ứng dụng Machine Learning trong đánh giá và dự báo hiệu quả kinh doanh doanh nghiệp",
         '<span class="nhan-muc-tieu">Mục tiêu</span>Tìm yếu tố quyết định lãi lỗ của từng dòng '
         'hàng, dự đoán biên lợi nhuận, cảnh báo dòng hàng có nguy cơ không có lãi, giải thích '
@@ -927,8 +926,8 @@ with than:
     with st.expander("Vì sao chọn XGBoost mà không phải LightGBM?"):
         gd.doan("Hai mô hình gần như ngang nhau. Khi chia dữ liệu theo 10 cách khác nhau rồi so "
                 "từng cặp, chênh lệch không có ý nghĩa thống kê "
-                f"(p = {so_viet(SO_CO_DINH['p_xgb_lgbm'], 4)}, lớn hơn mức 0,05). Vì vậy đồ án "
-                "chọn mô hình ít quá khớp hơn.")
+                f"(p = {so_viet(SO_CO_DINH['p_xgb_lgbm'], 4)}, lớn hơn mức 0,05). Vì vậy mô hình "
+                "được chọn là mô hình ít quá khớp hơn.")
         qk_rf, qk_sach = SO_CO_DINH["qua_khop_rf"], SO_CO_DINH["qua_khop_sach"]
         gd.nhan("Mức quá khớp: R² lúc học trừ R² lúc kiểm tra",
                 cach_doc="số dương lớn nghĩa là mô hình thuộc lòng dữ liệu học nhưng kém hơn trên "

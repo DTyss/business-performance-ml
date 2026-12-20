@@ -60,7 +60,7 @@ LEAKAGE_COLS_FOR_PROFIT = [
 # Thuộc tính đã biết trước khi có kết quả kinh doanh
 SAFE_FEATURES = CATEGORICAL_COLS + NUMERIC_COLS
 
-# --- Chỉ số đánh giá dùng thống nhất trong báo cáo ---
+# --- Chỉ số đánh giá dùng thống nhất trong mọi notebook ---
 REGRESSION_METRICS = ["R2", "MAE", "RMSE"]
 
 
