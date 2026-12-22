@@ -49,7 +49,10 @@ Mở trình duyệt tại `http://localhost:8501`. Dashboard là một trang cu�
 liệu, quy trình, kết quả chính) và sáu mục: tổng quan, lãi lỗ theo từng nhóm, chiết khấu và biên gốc, mô
 hình học máy, dự đoán một dòng hàng, dự báo doanh thu. Ở mục dự đoán, chọn sản phẩm, nơi bán, số lượng và
 chiết khấu để xem biên lợi nhuận dự đoán, con số theo công thức kế toán, xác suất không có lãi và phần
-giải thích SHAP. Công tắc "Giao diện tối" ở đầu trang đổi sang nền tối (địa chỉ `?giao_dien=toi`).
+giải thích SHAP. Công tắc "Giao diện tối" ở đầu trang đổi sang nền tối (địa chỉ `?giao_dien=toi`). Nút
+chọn "Tiếng Việt / English" ở đầu trang đổi toàn bộ chữ, nhãn và biểu đồ sang tiếng Anh (địa chỉ
+`?lang=en`); số được viết theo kiểu Anh (dấu chấm thập phân). Các lựa chọn đang có được giữ nguyên khi
+đổi ngôn ngữ.
 
 ## 4. Notebook
 

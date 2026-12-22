@@ -320,21 +320,22 @@ def kiem_tra_giao_dien_moi(rs, df, ma_app, gd, tuong_phan, goi, goi_pl, bang_goc
     rs.bat_bien("Không có gạch dài trong mã dashboard",
                 all(gach_dai not in (GOC / "dashboard" / f).read_text(encoding="utf-8")
                     for f in ("app.py", "giao_dien.py", "kiem_tra_app.py")))
-    # cong cu chup anh tim o dieu khien theo chu dau nhan, nen nhan phai giu nguyen
-    # va chi mot thanh truot co nhan bat dau bang "Mức chiết khấu"
+    # cong cu chup anh tim o dieu khien theo chu dau nhan (ban tieng Viet, mac dinh), nen nhan
+    # phai giu nguyen va chi mot thanh truot co nhan bat dau bang "Mức chiết khấu". Nhan co the
+    # boc trong T("tieng Viet", "English").
     nhan_can = ["Chiều phân tích", "Danh mục", "Nhóm sản phẩm", "Thị trường", "Khu vực",
                 "Mức chiết khấu (%)"]
     rs.bat_bien("Nhãn điều khiển giữ nguyên cho công cụ chụp ảnh",
-                all(re.search(r'st\.(selectbox|slider)\(\s*"' + re.escape(n) + '"', ma_app)
+                all(re.search(r'st\.(selectbox|slider)\(\s*(T\()?"' + re.escape(n) + '"', ma_app)
                     for n in nhan_can)
-                and len(re.findall(r'st\.slider\(\s*"Mức chiết khấu', ma_app)) == 1)
+                and len(re.findall(r'st\.slider\(\s*(?:T\()?"Mức chiết khấu', ma_app)) == 1)
     rs.bat_bien("Màu đường dự báo đủ tương phản (≥ 3:1), cả giao diện sáng và tối",
                 min(tuong_phan(b["DU_BAO"], b[nen]) for b in (gd.BANG_MAU_SANG, gd.BANG_MAU_TOI)
                     for nen in ("NEN", "GIAY", "RANH")) >= 3)
     # o so cua Streamlit sinh hai nut +/- khong co ten (loi tiep can nghiem trong)
     rs.bat_bien("Trang không dùng ô nhập số có nút +/- không tên (số lượng là thanh trượt)",
                 "st.number_input(" not in ma_app
-                and re.search(r'st\.slider\(\s*"Số lượng"', ma_app) is not None)
+                and re.search(r'st\.slider\(\s*(T\()?"Số lượng"', ma_app) is not None)
     css = (GOC / "dashboard" / "giao_dien.py").read_text(encoding="utf-8")
     rs.bat_bien("CSS dùng đúng khung nội dung của Streamlit 1.41 và thanh trượt có viền tiêu điểm",
                 "stMainBlockContainer" in css and "stAppViewBlockContainer" not in css
@@ -546,6 +547,8 @@ def kiem_tra_giao_dien_moi(rs, df, ma_app, gd, tuong_phan, goi, goi_pl, bang_goc
                     and f"background: {gd.BANG_MAU_TOI['NEN']}" in css_toi
                     and len(at_toi.get("plotly_chart")) == len(at.get("plotly_chart")) > 0)
         md = [m.value for m in at.markdown]
+        # so khoi chu va bieu do o trang thai ban dau, de so voi ban tieng Anh
+        so_khoi_viet = (len(at.markdown), len(at.get("plotly_chart")))
         toan_bo = "\n".join(md)
         thu_tu = [toan_bo.find(f'id="m{i}"') for i in range(7)]
         rs.bat_bien("Neo m0 đến m6 hiện ra đúng thứ tự trên trang",
@@ -641,8 +644,61 @@ def kiem_tra_giao_dien_moi(rs, df, ma_app, gd, tuong_phan, goi, goi_pl, bang_goc
                     and hien[tt_thap][0] == f"{gd.so_viet(bg_sp[tt_thap] * 100, 1)}%"
                     and hien[tt_cao][0] != hien[tt_thap][0]
                     and hien[tt_chua_ban][1] and not hien[tt_cao][1])
+        kiem_tra_tieng_anh(rs, gd, so_khoi_viet)
     except Exception as e:
         rs.bat_bien(f"Chạy được trang bằng AppTest ({type(e).__name__}: {str(e)[:60]})", False)
+
+
+def kiem_tra_tieng_anh(rs, gd, so_khoi_viet: tuple) -> None:
+    """Chay trang o ban tieng Anh: khong loi, du bieu do, khong sot chu tieng Viet, so viet kieu Anh.
+
+    so_khoi_viet: (so khoi chu, so bieu do) cua ban tieng Viet o trang thai ban dau.
+    """
+    import html
+    import re
+    from streamlit.testing.v1 import AppTest
+
+    # chu cai co dau cua tieng Viet; chu tieng Anh va ten san pham trong du lieu khong co
+    chu_viet = re.compile("[àáảãạăằắẳẵặâầấẩẫậđèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ]",
+                          re.IGNORECASE)
+
+    def chu_hien(s: str) -> str:
+        s = re.sub(r"<style>.*?</style>", " ", s, flags=re.S)
+        return html.unescape(re.sub(r"<[^>]+>", " ", s))
+
+    at = AppTest.from_file(str(GOC / "dashboard" / "app.py"), default_timeout=240)
+    at.session_state["ngon_ngu"] = "English"
+    at.run()
+    md = [m.value for m in at.markdown]
+    nhan = [w.label for loai in ("selectbox", "slider", "multiselect", "button", "expander",
+                                 "toggle", "radio") for w in at.get(loai)]
+    lua_chon = [str(o) for w in at.selectbox for o in w.options]
+    bieu_do = [e.proto.spec for e in at.get("plotly_chart")]
+    sot = [t for t in [chu_hien(x) for x in md] + nhan + lua_chon + bieu_do if chu_viet.search(t)]
+    toan_bo = "\n".join(md)
+    rs.bat_bien("Bản tiếng Anh chạy không lỗi, đủ biểu đồ và khối chữ như bản tiếng Việt",
+                not at.exception
+                and len(bieu_do) == so_khoi_viet[1] > 0
+                and len(md) == so_khoi_viet[0]
+                and toan_bo.count('class="muc-dande"') == 6
+                and 'lang="en"' in toan_bo and 'lang="vi"' not in toan_bo)
+    rs.bat_bien(f"Bản tiếng Anh không sót chữ tiếng Việt (chữ, nhãn, biểu đồ; {len(sot)} chỗ sót)",
+                not sot)
+    # so viet kieu Anh: dau cham thap phan, dau phay hang nghin, va dinh dang truc bieu do
+    so_dong = f"{len(pd.read_csv(DATA_PROCESSED / 'superstore_clean.csv', usecols=[0])):,}"
+    rs.bat_bien("Bản tiếng Anh viết số kiểu Anh (51,290 và 0.9829), trục biểu đồ dùng dấu chấm thập "
+                "phân",
+                f"{so_dong} line items" in toan_bo and "R²\u00a0=\u00a00.9829" in toan_bo
+                and all('"separators":".,"' in b.replace(" ", "") for b in bieu_do))
+    # bam Vi du 3 o ban tieng Anh: canh bao bang tieng Anh
+    at.button(key="vd_3").click().run()
+    rs.bat_bien("Bản tiếng Anh: bấm Ví dụ 3 thì trang báo NEEDS REVIEW",
+                not at.exception and any("NEEDS REVIEW" in m.value for m in at.markdown))
+    # doi lai tieng Viet trong cung phien: chu tieng Viet tro lai
+    at.radio(key="ngon_ngu").set_value("Tiếng Việt").run()
+    rs.bat_bien("Đổi lại Tiếng Việt trong cùng phiên thì trang hiện lại tiếng Việt",
+                not at.exception and any("CẦN XEM LẠI" in m.value for m in at.markdown))
+    gd.dat_ngon_ngu(False)
 
 
 if __name__ == "__main__":

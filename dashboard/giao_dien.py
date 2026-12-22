@@ -85,6 +85,27 @@ def che_do_toi() -> bool:
     return bang_mau() is BANG_MAU_TOI
 
 
+# Ngon ngu hien thi: tieng Viet (mac dinh) hoac tieng Anh. Luu theo luong chay cua phien giong
+# bang mau, nen hai tab mo hai ngon ngu khac nhau khong lan chu cua nhau.
+def dat_ngon_ngu(tieng_anh: bool) -> None:
+    """Chon ngon ngu cho phien dang chay. Goi o dau app, truoc moi dong chu."""
+    _luong.anh = bool(tieng_anh)
+
+
+def tieng_anh() -> bool:
+    return getattr(_luong, "anh", False)
+
+
+def T(vi: str, en: str) -> str:
+    """Chon chu theo ngon ngu dang dung: T("Doanh thu", "Revenue")."""
+    return en if tieng_anh() else vi
+
+
+def ma_ngon_ngu() -> str:
+    """Gia tri thuoc tinh lang cua HTML."""
+    return "en" if tieng_anh() else "vi"
+
+
 def __getattr__(ten: str):
     # gd.MUC, from giao_dien import MUC... deu tra ve mau cua che do dang dung
     bang = bang_mau()
@@ -563,6 +584,22 @@ table.bang-so th:first-child, table.bang-so td:first-child {{ padding-left: .8re
 [data-testid="stCheckbox"] label[data-baseweb="checkbox"] > div:first-child > div {{
     background: #FFFFFF !important;
 }}
+/* Nut chon ngon ngu (radio ngang): vong tron theo bang mau dang dung, ca giao dien toi;
+   o dang chon to mau xanh giong cong tac giao dien toi khi bat */
+[data-testid="stRadio"] label[data-baseweb="radio"] > div:first-child {{
+    background: {GIAY} !important; border: 1.5px solid {MUC_NHAN} !important;
+}}
+/* o chua chon: cham ben trong mac dinh to toi kin vong tron, doi sang mau nen de thanh vong rong */
+[data-testid="stRadio"] label[data-baseweb="radio"] > div:first-child > div {{
+    background: {GIAY} !important;
+}}
+[data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) > div:first-child {{
+    background: {LAI} !important; border-color: {LAI} !important;
+}}
+[data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) > div:first-child > div {{
+    background: #FFFFFF !important;
+}}
+[data-testid="stRadio"] label[data-baseweb="radio"] p {{ font-size: 14px; color: {MUC} !important; }}
 
 /* ---------- Bang du lieu ---------- */
 [data-testid="stDataFrame"] {{ border: 1px solid {KE}; }}
@@ -595,6 +632,9 @@ a:focus-visible, button:focus-visible,
     font-family: {CHU_THAN}; font-size: 13.5px; font-weight: 400; line-height: 1.55;
     letter-spacing: normal; text-transform: none; text-align: left; white-space: normal;
     opacity: 0; visibility: hidden; transition: opacity .12s ease; pointer-events: none;
+    /* an han khoi bo cuc khi chua mo: bong dang an nam sat mep phai van lam trang rong ra, man
+       hinh hep (khoang 1024px, may chieu) bi cuon ngang khi bam nut o goc tren */
+    display: none;
 }}
 .bong-hoi::before {{
     content: ""; position: absolute; top: -6px; left: 15px;
@@ -602,7 +642,7 @@ a:focus-visible, button:focus-visible,
 }}
 .hoi-bao.phai .bong-hoi {{ left: auto; right: -12px; }}
 .hoi-bao.phai .bong-hoi::before {{ left: auto; right: 15px; }}
-.hoi-bao:hover .bong-hoi, .hoi:focus + .bong-hoi {{ opacity: 1; visibility: visible; }}
+.hoi-bao:hover .bong-hoi, .hoi:focus + .bong-hoi {{ opacity: 1; visibility: visible; display: block; }}
 [data-testid="stAppViewContainer"] .bong-hoi,
 [data-testid="stAppViewContainer"] .bong-hoi * {{ color: {CHU_GIAI_THICH} !important; }}
 [data-testid="stAppViewContainer"] .bong-hoi b {{
@@ -704,7 +744,7 @@ def hoi(noi_dung: str, phai: bool = False) -> str:
     """
     i = next(_so_hoi)
     return (f'<span class="hoi-bao{" phai" if phai else ""}">'
-            f'<span class="hoi" tabindex="0" role="button" aria-label="Giải thích" '
+            f'<span class="hoi" tabindex="0" role="button" aria-label="{T("Giải thích", "Explanation")}" '
             f'aria-describedby="bh{i}">?</span>'
             f'<span class="bong-hoi" role="tooltip" id="bh{i}">{noi_dung}</span></span>')
 
@@ -712,10 +752,10 @@ def hoi(noi_dung: str, phai: bool = False) -> str:
 def giai_thich(chung: str = "", cach_doc: str = "", them: str = "") -> str:
     """Gop noi dung mot bong giai thich: y chung, cach doc bieu do, dieu dang chu y."""
     phan = [f'<span class="bh-khoi">{chung}</span>' if chung else "",
-            f'<span class="bh-khoi"><span class="bh-de">Cách đọc</span>{cach_doc}</span>'
-            if cach_doc else "",
-            f'<span class="bh-khoi"><span class="bh-de">Đáng chú ý</span>{them}</span>'
-            if them else ""]
+            f'<span class="bh-khoi"><span class="bh-de">{T("Cách đọc", "How to read")}</span>'
+            f'{cach_doc}</span>' if cach_doc else "",
+            f'<span class="bh-khoi"><span class="bh-de">{T("Đáng chú ý", "Worth noting")}</span>'
+            f'{them}</span>' if them else ""]
     return "".join(phan)
 
 
@@ -736,8 +776,8 @@ def ranh_muc_luc(cac_muc: list[tuple[str, str, str]], chu_thich: str,
         f'<span class="ranh-ten">{ten}</span></a>'
         for so, ten, neo in cac_muc)
     st.markdown(
-        f'<nav class="ranh" aria-label="Mục lục" lang="vi">'
-        f'<div class="ranh-de">Nội dung</div>{lien_ket}'
+        f'<nav class="ranh" aria-label="{T("Mục lục", "Table of contents")}" lang="{ma_ngon_ngu()}">'
+        f'<div class="ranh-de">{T("Nội dung", "Contents")}</div>{lien_ket}'
         f'<div class="ranh-tt">{chu_thich}</div></nav>',
         unsafe_allow_html=True)
 
@@ -745,12 +785,12 @@ def ranh_muc_luc(cac_muc: list[tuple[str, str, str]], chu_thich: str,
 def tieu_de_muc(so: str, ten: str, dan_de: str, neo: str, cau_hoi: str = "",
                 giai_thich: str = "") -> None:
     """Tieu de mot muc: so muc, ten, cau hoi dan va doan tra loi ngan (kem nut ? neu co)."""
-    dong_hoi = (f'<p class="muc-cau-hoi"><span class="nhan-cau-hoi">Câu hỏi</span>'
-                f'{cau_hoi}</p>' if cau_hoi else "")
+    dong_hoi = (f'<p class="muc-cau-hoi"><span class="nhan-cau-hoi">{T("Câu hỏi", "Question")}'
+                f'</span>{cau_hoi}</p>' if cau_hoi else "")
     st.markdown(
         f'<div class="neo" id="{neo}"></div>'
         f'<h2 class="muc-ten"><span class="muc-so so" aria-hidden="true">{so}</span>'
-        f'<span class="an-di">Mục {so}. </span>{ten}</h2>'
+        f'<span class="an-di">{T("Mục", "Section")} {so}. </span>{ten}</h2>'
         f'{dong_hoi}'
         f'<p class="muc-dande">{dan_de}{_nut(giai_thich)}</p>',
         unsafe_allow_html=True)
@@ -813,7 +853,8 @@ def the_mo_hinh(tieu_de: str, cac_cot: list[str], cac_hang: list[tuple[str, list
         + "".join(f'<td data-cot="{c}">{v}</td>' for c, v in zip(cac_cot, gt)) + "</tr>"
         for h, gt in cac_hang)
     st.markdown(
-        f'<div class="the-mo-hinh" lang="vi"><div class="tmh-de">{tieu_de}{_nut(giai_thich)}</div>'
+        f'<div class="the-mo-hinh" lang="{ma_ngon_ngu()}"><div class="tmh-de">{tieu_de}'
+        f'{_nut(giai_thich)}</div>'
         f'<table><thead><tr><td></td>{dau}</tr></thead><tbody>{than}</tbody></table></div>',
         unsafe_allow_html=True)
 
@@ -822,17 +863,20 @@ def cau_shap(cac_yt: list[tuple[str, float]], don_vi: str, nguong: float = 0.05)
     """Cau ket luan cho bieu do SHAP: yeu to day len va keo xuong nhieu nhat.
 
     cac_yt: danh sach (ten yeu to, dong gop tinh bang diem %). Dong gop nho hon nguong coi
-    nhu bang 0. Tra ve mot cau tieng Viet, chu dau viet hoa.
+    nhu bang 0. Tra ve mot cau theo ngon ngu dang dung, chu dau viet hoa.
     """
     len_ = max(cac_yt, key=lambda t: t[1])
     xuong = min(cac_yt, key=lambda t: t[1])
     phan = []
     if len_[1] >= nguong:
-        phan.append(f"{len_[0]} đẩy biên lên nhiều nhất ({so_dau(len_[1])} {don_vi})")
+        phan.append(T(f"{len_[0]} đẩy biên lên nhiều nhất ({so_dau(len_[1])} {don_vi})",
+                      f"{len_[0]} pushes the margin up the most ({so_dau(len_[1])} {don_vi})"))
     if xuong[1] <= -nguong:
-        phan.append(f"{xuong[0]} kéo xuống nhiều nhất ({so_dau(xuong[1])} {don_vi})")
+        phan.append(T(f"{xuong[0]} kéo xuống nhiều nhất ({so_dau(xuong[1])} {don_vi})",
+                      f"{xuong[0]} pulls it down the most ({so_dau(xuong[1])} {don_vi})"))
     if not phan:
-        return "Không yếu tố nào làm dự đoán lệch đáng kể so với dòng hàng trung bình"
+        return T("Không yếu tố nào làm dự đoán lệch đáng kể so với dòng hàng trung bình",
+                 "No factor moves the prediction much away from the average line item")
     cau = ", ".join(phan)
     return cau[0].upper() + cau[1:]
 
@@ -847,8 +891,8 @@ def ke(dam: bool = False) -> None:
 
 def cach_doc(chu: str) -> None:
     """Huong dan cach doc bieu do dat duoi bieu do, gon lai thanh nut ? kem chu "Cách đọc"."""
-    st.markdown(f'<div class="cach-doc-gon">{hoi(giai_thich(cach_doc=chu))}Cách đọc</div>',
-                unsafe_allow_html=True)
+    st.markdown(f'<div class="cach-doc-gon">{hoi(giai_thich(cach_doc=chu))}'
+                f'{T("Cách đọc", "How to read")}</div>', unsafe_allow_html=True)
 
 
 def doan(chu: str, giai_thich: str = "") -> None:
@@ -869,7 +913,7 @@ def de_trang(nhan_tren: str, tieu_de: str, dan_de: str, neo: str, goi_y: str = "
     dong_nhan = f'<div class="mo-dau-nhan">{nhan_tren}</div>' if nhan_tren else ""
     st.markdown(
         f'<div class="neo" id="{neo}"></div>'
-        f'<div class="mo-dau" lang="vi">{dong_nhan}'
+        f'<div class="mo-dau" lang="{ma_ngon_ngu()}">{dong_nhan}'
         f'<h1 class="tieu-de-trang">{tieu_de}</h1>'
         f'<p class="mo-dau-dan">{dan_de}</p>{dong_goi_y}</div>',
         unsafe_allow_html=True)
@@ -879,26 +923,27 @@ def khoi_chu(cac_khoi: list[tuple[str, str]]) -> None:
     """Cac khoi chu dat canh nhau. cac_khoi: danh sach (nhan, noi_dung_html)."""
     khoi = "".join(f'<div class="khoi"><div class="o-nhan">{n}</div><p>{c}</p></div>'
                    for n, c in cac_khoi)
-    st.markdown(f'<div class="luoi-khoi" lang="vi">{khoi}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="luoi-khoi" lang="{ma_ngon_ngu()}">{khoi}</div>',
+                unsafe_allow_html=True)
 
 
 def quy_trinh(tieu_de: str, cac_buoc: list[tuple[str, str, str]]) -> None:
     """So do cac buoc lam viec. cac_buoc: danh sach (ten, mo_ta, vi_du); mo_ta nam trong nut ?."""
     buoc = "".join(
-        f'<li><span class="qt-so">Bước {i}</span>'
+        f'<li><span class="qt-so">{T("Bước", "Step")} {i}</span>'
         f'<span class="qt-ten">{ten}{hoi(mo_ta, phai=i > len(cac_buoc) - 2)}</span>'
         f'<span class="qt-vi-du">{vi_du}</span></li>'
         for i, (ten, mo_ta, vi_du) in enumerate(cac_buoc, start=1))
-    st.markdown(f'<h2 class="mo-dau-de">{tieu_de}</h2><ol class="quy-trinh" lang="vi">{buoc}</ol>',
-                unsafe_allow_html=True)
+    st.markdown(f'<h2 class="mo-dau-de">{tieu_de}</h2><ol class="quy-trinh" '
+                f'lang="{ma_ngon_ngu()}">{buoc}</ol>', unsafe_allow_html=True)
 
 
 def diem_rut_ra(tieu_de: str, cac_y: list[tuple[str, str, str]]) -> None:
     """Cac ket luan chinh. cac_y: danh sach (noi_dung_html, nhan_lien_ket, ma_neo)."""
     y = "".join(f'<li><span>{nd} <a class="rr-lk" href="#{neo}">{nhan_lk}</a></span></li>'
                 for nd, nhan_lk, neo in cac_y)
-    st.markdown(f'<h2 class="mo-dau-de">{tieu_de}</h2><ol class="rut-ra" lang="vi">{y}</ol>',
-                unsafe_allow_html=True)
+    st.markdown(f'<h2 class="mo-dau-de">{tieu_de}</h2><ol class="rut-ra" '
+                f'lang="{ma_ngon_ngu()}">{y}</ol>', unsafe_allow_html=True)
 
 
 def ban_do_va_thuat_ngu(tieu_de_bd: str, cac_nhom: list, tieu_de_tn: str,
@@ -916,8 +961,9 @@ def ban_do_va_thuat_ngu(tieu_de_bd: str, cac_nhom: list, tieu_de_tn: str,
         for ten_nhom, cac_muc in cac_nhom)
     tu = "".join(f'<li><span class="tn-ten">{t}</span>{hoi(g, phai=True)}</li>' for t, g in cac_tu)
     st.markdown(
-        f'<div class="luoi-ban-do" lang="vi">'
-        f'<nav id="ban-do" aria-label="Các mục của trang"><h2 class="mo-dau-de">{tieu_de_bd}</h2>'
+        f'<div class="luoi-ban-do" lang="{ma_ngon_ngu()}">'
+        f'<nav id="ban-do" aria-label="{T("Các mục của trang", "Page sections")}">'
+        f'<h2 class="mo-dau-de">{tieu_de_bd}</h2>'
         f'{ban_do}</nav>'
         f'<div><h2 class="mo-dau-de">{tieu_de_tn}</h2><ul class="thuat-ngu">{tu}</ul></div></div>',
         unsafe_allow_html=True)
@@ -930,7 +976,7 @@ def bang_so(tieu_de: str, cac_cot: list[str], cac_hang: list[tuple], giai_thich:
         f'<tr><th scope="row">{h[0]}</th>' + "".join(f'<td>{v}</td>' for v in h[1:]) + '</tr>'
         for h in cac_hang)
     st.markdown(
-        f'<table class="bang-so" lang="vi">'
+        f'<table class="bang-so" lang="{ma_ngon_ngu()}">'
         + (f'<caption>{tieu_de}{_nut(giai_thich)}</caption>' if tieu_de else "")
         + f'<thead><tr>{dau}</tr></thead><tbody>{than}</tbody></table>',
         unsafe_allow_html=True)
@@ -962,7 +1008,8 @@ def dinh_dang_bieu_do(fig, cao: int = 320, hien_luoi_doc: bool = False):
                         font_color=GIAY, bgcolor=MUC, bordercolor=MUC),
         legend=dict(orientation="h", y=1.08, x=0, bgcolor="rgba(0,0,0,0)",
                     font=dict(size=12.5, color=MUC_PHU)),
-        separators=",.",
+        # dau thap phan va dau nghin: kieu Viet "1.234,5", kieu Anh "1,234.5"
+        separators=".," if tieng_anh() else ",.",
     )
     fig.update_xaxes(showgrid=hien_luoi_doc, gridcolor=KE, gridwidth=1,
                      zeroline=False, showline=True, linecolor=KE, linewidth=1,
@@ -990,17 +1037,20 @@ def khoang_dem(gia_tri, ty_le: float = 0.22) -> list[float]:
 
 
 def so_tien(x: float) -> str:
-    """Rut gon so tien, dinh dang kieu Viet Nam."""
+    """Rut gon so tien theo ngon ngu dang dung: '12,64 tr' hoac '12.64M'."""
     if abs(x) >= 1_000_000:
-        return f"{x/1_000_000:,.2f}".replace(",", "@").replace(".", ",").replace("@", ".") + " tr"
+        return so_viet(x / 1_000_000, 2) + T(" tr", "M")
     if abs(x) >= 1_000:
-        return f"{x/1_000:,.1f}".replace(",", "@").replace(".", ",").replace("@", ".") + "K"
-    return f"{x:,.0f}".replace(",", ".")
+        return so_viet(x / 1_000, 1) + "K"
+    return so_viet(x, 0)
 
 
 def so_viet(x: float, chu_so: int = 2) -> str:
-    """12345.678 -> '12.345,68' (dinh dang so kieu Viet Nam)."""
-    return f"{x:,.{chu_so}f}".replace(",", "@").replace(".", ",").replace("@", ".")
+    """12345.678 -> '12.345,68' (kieu Viet Nam) hoac '12,345.68' (kieu Anh)."""
+    chu = f"{x:,.{chu_so}f}"
+    if tieng_anh():
+        return chu
+    return chu.replace(",", "@").replace(".", ",").replace("@", ".")
 
 
 def so_dau(x: float, chu_so: int = 2) -> str:
