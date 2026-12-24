@@ -254,6 +254,9 @@ def main() -> None:
     cac_neo = re.findall(r'"(m\d)"\)', ma_app)
     rs.bat_bien("Mỗi mục trong rãnh mục lục đều có neo tương ứng",
                 {f"m{i}" for i in range(1, 7)} <= set(cac_neo))
+    rs.bat_bien("Rãnh mục lục tô sáng mục đang xem khi cuộn trang",
+                "gd.theo_doi_muc_dang_xem()" in ma_app and ".ranh a.dang-xem" in css
+                and "aria-current" in css)
 
     kiem_tra_giao_dien_moi(rs, df, ma_app, gd, tuong_phan, goi, goi_pl, bang_goc,
                            idx_tr, idx_te, X_tr, X_te, y_tr, tra, bang_tt, ham,

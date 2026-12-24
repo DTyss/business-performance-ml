@@ -12,9 +12,11 @@ theo luong chay cua phien, nen hai tab mo hai che do khac nhau khong lan mau cua
 from __future__ import annotations
 
 import itertools
+import json
 import threading
 
 import streamlit as st
+import streamlit.components.v1 as components
 
 # Hai bang mau. So trong ngoac la ty le tuong phan thap nhat tren moi nen cua cung bang mau
 # (WCAG AA can >= 4,5:1 cho chu, >= 3:1 cho duong ve); kiem_tra_app.py do lai ca hai bang.
@@ -454,6 +456,18 @@ table.bang-so tbody th {{ font-weight: 400; color: {MUC}; }}
 .ranh {{ border-right: 1px solid {KE_XAM}; }}
 .ranh a {{ border-bottom-color: {KE}; }}
 .ranh a:hover, .ban-do a:hover {{ background: {RE_CHUOT}; }}
+/* Muc dang xem (lop dang-xem do theo_doi_muc_dang_xem them vao): khoi trang lan sang trai mot
+   chut, co vach dam ben trai; chu giu nguyen cho nen khong bi xo dong khi doi muc */
+.ranh a {{ transition: background .15s; }}
+.ranh a.dang-xem, .ranh a.dang-xem:hover {{
+    background: {GIAY}; box-shadow: inset 3px 0 0 {MUC};
+    margin-left: -.75rem; padding-left: .75rem; border-bottom-color: transparent;
+}}
+.ranh a.dang-xem .ranh-so {{ color: {MUC}; }}
+/* Iframe cao 0 chua script theo doi muc: dua ra khoi dong chay de khong tao khoang trong */
+[data-testid="stElementContainer"]:has(> iframe[height="0"]) {{
+    position: absolute; width: 0; height: 0; overflow: hidden;
+}}
 ol.quy-trinh li + li::before {{ background: {NEN}; }}
 .ke-dam {{ border-top: 1px solid {KE_XAM}; margin: 2.6rem 0 1.4rem 0; }}
 /* So muc: chu so don cach mau nhat dung ngay truoc ten muc, khong lam nhan rieng */
@@ -780,6 +794,55 @@ def ranh_muc_luc(cac_muc: list[tuple[str, str, str]], chu_thich: str,
         f'<div class="ranh-de">{T("Nội dung", "Contents")}</div>{lien_ket}'
         f'<div class="ranh-tt">{chu_thich}</div></nav>',
         unsafe_allow_html=True)
+
+
+# Doan script chay tren chinh trang: muc nao co tieu de da cuon qua 35% chieu cao man hinh thi la
+# muc dang xem; lien ket cua muc do trong ranh muc luc duoc them lop dang-xem va aria-current.
+# Kiem tra lai moi 0,5 giay vi moi lan Streamlit chay lai (doi ngon ngu, doi giao dien) ranh muc
+# luc duoc ve lai va mat lop cu.
+_MA_THEO_DOI_MUC = """
+(function () {
+  if (window.__theoDoiMuc) return;
+  window.__theoDoiMuc = true;
+  var d = document;
+  function capNhat() {
+    var lk = d.querySelectorAll("nav.ranh a[href^='#']");
+    if (!lk.length) return;
+    var nguong = window.innerHeight * 0.35, dang = lk[0];
+    for (var i = 0; i < lk.length; i++) {
+      var neo = d.getElementById(lk[i].getAttribute("href").slice(1));
+      if (neo && neo.getBoundingClientRect().top <= nguong) dang = lk[i];
+    }
+    for (var j = 0; j < lk.length; j++) {
+      var bat = lk[j] === dang;
+      if (lk[j].classList.contains("dang-xem") === bat) continue;
+      lk[j].classList.toggle("dang-xem", bat);
+      if (bat) lk[j].setAttribute("aria-current", "location");
+      else lk[j].removeAttribute("aria-current");
+    }
+  }
+  // trinh duyet chi phat su kien cuon toi da mot lan moi khung hinh, nen goi thang capNhat
+  d.addEventListener("scroll", capNhat, true);
+  window.addEventListener("resize", capNhat);
+  setInterval(capNhat, 500);
+  capNhat();
+})();
+"""
+
+
+def theo_doi_muc_dang_xem() -> None:
+    """To sang muc dang xem trong ranh muc luc khi cuon trang.
+
+    st.markdown khong chay <script>, nen dung components.html: mot iframe cao 0, cung nguon goc
+    voi trang. Iframe chi gan doan script tren vao chinh trang roi thoi, nen script van chay khi
+    Streamlit thay iframe sau mot lan chay lai; bien __theoDoiMuc giu cho script chi gan mot lan.
+    """
+    components.html(
+        "<script>var P = window.parent;"
+        "if (P && !P.__theoDoiMuc) { var s = P.document.createElement('script');"
+        f"s.textContent = {json.dumps(_MA_THEO_DOI_MUC)}; P.document.head.appendChild(s); }}"
+        "</script>",
+        height=0)
 
 
 def tieu_de_muc(so: str, ten: str, dan_de: str, neo: str, cau_hoi: str = "",

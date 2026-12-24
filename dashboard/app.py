@@ -413,6 +413,7 @@ with ranh:
           f"{so_dong} line items<br>{thang_dau} – {thang_cuoi}<br>"
           f"{so_qg} countries, {so_tt} markets<br>Sample data, fictional company"),
         nhom_muc())
+    gd.theo_doi_muc_dang_xem()
 
 
 # ===========================================================================
