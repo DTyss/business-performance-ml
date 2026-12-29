@@ -22,7 +22,9 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from src.config import DATA_PROCESSED, MODELS_DIR
+from src import csdl
+from src.config import MODELS_DIR
+from src.du_bao import CACH_DU_BAO, chenh_lech_bootstrap, danh_gia_cuon_chieu, ty_le_thang
 from src.features import (bien_goc_dong, bien_goc_ngoai_mau, du_doan_cong_thuc,
                           tao_bang_bien_goc, tao_dac_trung, tao_dac_trung_du_doan)
 
@@ -52,6 +54,19 @@ st.set_page_config(
     layout="wide",
 )
 gd.nap_css()
+
+
+# CSDL vua duoc cap nhat (tools/cap_nhat_du_lieu.py) thi dau vet tep doi: xoa bo nho dem de moi
+# phan cua trang tinh lai tu du lieu moi, khong can khoi dong lai ung dung.
+@st.cache_resource
+def _dau_vet_da_nap() -> dict:
+    return {}
+
+
+_dau_vet = csdl.dau_vet()
+if _dau_vet_da_nap().get("csdl") not in (None, _dau_vet):
+    st.cache_data.clear()
+_dau_vet_da_nap()["csdl"] = _dau_vet
 
 
 # ---------------------------------------------------------------------------
@@ -161,8 +176,18 @@ def _joblib_load(p):
 
 @st.cache_data(show_spinner=T("Đang nạp dữ liệu...", "Loading data..."))
 def nap_du_lieu() -> pd.DataFrame:
-    return pd.read_csv(DATA_PROCESSED / "superstore_clean.csv",
-                       parse_dates=["Order Date", "Ship Date"])
+    """Toan bo dong hang trong CSDL SQLite (data/processed/superstore.db)."""
+    return csdl.doc()
+
+
+@st.cache_data
+def thong_tin_csdl() -> dict:
+    """Lan nap du lieu gan nhat va so dong hien co, de ghi tren trang."""
+    ls = csdl.lich_su()
+    nap = ls[ls["loai"].isin(["khoi_tao", "cap_nhat"])]
+    return {"lan_cuoi": pd.Timestamp(nap["thoi_diem"].iloc[-1]),
+            "so_lan_cap_nhat": int((nap["loai"] == "cap_nhat").sum()),
+            "so_dong": int(nap["tong_so_dong"].iloc[-1])}
 
 
 @st.cache_resource(show_spinner=T("Đang nạp mô hình...", "Loading model..."))
@@ -182,18 +207,28 @@ def tao_explainer(_mo_hinh):
     return shap.TreeExplainer(_mo_hinh)
 
 
+def du_lieu_mo_hinh() -> pd.DataFrame:
+    """Cac dong hang hai mo hinh da hoc: so dong dau cua CSDL luc huan luyen.
+
+    Dong them vao sau (cap nhat du lieu) chua duoc hoc, nen khong dung de chia train/test hay
+    cham diem cho den khi huan luyen lai.
+    """
+    so_dong = nap_mo_hinh().get("so_dong_du_lieu") or csdl.so_dong_khoi_tao()
+    return nap_du_lieu().iloc[:int(so_dong)]
+
+
 def _chia_chi_so() -> tuple:
     """Chia train/test giong cac notebook (80/20, seed co dinh)."""
     from sklearn.model_selection import train_test_split
     from src.config import RANDOM_STATE, TEST_SIZE
-    return train_test_split(nap_du_lieu().index, test_size=TEST_SIZE,
+    return train_test_split(du_lieu_mo_hinh().index, test_size=TEST_SIZE,
                             random_state=RANDOM_STATE)
 
 
 @st.cache_data
 def bang_bien_goc_tap_train() -> dict:
     """Bien goc lich su cua san pham, chi tinh tu tap huan luyen."""
-    df = nap_du_lieu()
+    df = du_lieu_mo_hinh()
     idx_tr, _ = _chia_chi_so()
     return tao_bang_bien_goc(df.loc[idx_tr])
 
@@ -223,7 +258,7 @@ def tra_bien_goc_dh(san_pham: str, thi_truong: str, nhom: str, bang: dict,
 @st.cache_data
 def bang_bien_goc_ten_tt() -> dict:
     """Bang tra (ten, thi truong) dung cho muc 05, dung tu tap huan luyen."""
-    df = nap_du_lieu()
+    df = du_lieu_mo_hinh()
     idx_tr, _ = _chia_chi_so()
     return bang_ten_thi_truong(df.loc[idx_tr])
 
@@ -255,7 +290,7 @@ def chi_so_kiem_tra() -> dict:
     """Cac chi so tren tap kiem tra, tinh lai tu du lieu va hai mo hinh da luu."""
     from sklearn.metrics import mean_absolute_error, r2_score
 
-    df = nap_du_lieu()
+    df = du_lieu_mo_hinh()
     idx_tr, idx_te = _chia_chi_so()
     tr, te = df.loc[idx_tr], df.loc[idx_te]
     bang = bang_bien_goc_tap_train()
@@ -296,11 +331,14 @@ def chi_so_kiem_tra() -> dict:
                              "mh": np.abs(np.asarray(du_doan) - y.values),
                              "ct": np.abs(np.asarray(cong_thuc) - y.values)})
                .groupby("nhom", observed=True)
-               .agg(so=("mh", "size"), mh=("mh", "mean"), ct=("ct", "mean")))
+               .agg(so=("mh", "size"), mh=("mh", "mean"), ct=("ct", "mean"),
+                    p90=("mh", lambda v: v.quantile(0.9))))
 
     return {
         "sai_so_theo_ck": [(str(k), int(r["so"]), float(r["mh"]), float(r["ct"]))
                            for k, r in bang_ss.iterrows()],
+        # 90% dong kiem tra cua moi nhom chiet khau co sai so khong qua muc nay (dung o muc 05)
+        "sai_so_p90_theo_ck": {str(k): float(r["p90"]) for k, r in bang_ss.iterrows()},
         "so_dong_test": int(len(te)), "so_dong_train": int(len(tr)),
         "so_khong_lai": int(lo.sum()), "ty_le_khong_lai": float(lo.mean()),
         "r2_mo_hinh": float(r2_score(y, du_doan)), "mae_mo_hinh": float(mean_absolute_error(y, du_doan)),
@@ -329,7 +367,7 @@ def du_bao_hw() -> dict:
     from statsmodels.tsa.holtwinters import ExponentialSmoothing
 
     chuoi = nap_du_lieu().set_index("Order Date").resample("MS")["Sales"].sum()
-    train, test = chuoi[:"2013-12-01"], chuoi["2014-01-01":]
+    train, test = chuoi[:"2013-12-01"], chuoi["2014-01-01":"2014-12-01"]
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         # dang cong tren thang log, chon bang nam 2013 o notebook 09
@@ -353,6 +391,22 @@ def du_bao_hw() -> dict:
     }
 
 
+@st.cache_data(show_spinner=T("Đang đánh giá dự báo ở nhiều mốc...",
+                               "Evaluating forecasts at many origins..."))
+def danh_gia_cuon_chieu_hw() -> dict:
+    """Danh gia cuon chieu (src/du_bao.py): moc du bao o cuoi moi thang tu thang thu 24, moi moc hoc
+    lai roi du bao toi da 12 thang; so Holt-Winters voi hai cach don gian tren cung cac lan du bao."""
+    chuoi = nap_du_lieu().set_index("Order Date").resample("MS")["Sales"].sum()
+    bang = danh_gia_cuon_chieu(chuoi)
+    hw, ct, sn = list(CACH_DU_BAO)
+    return {"so_moc": int(bang["moc"].nunique()), "so_lan": int(len(bang) // len(CACH_DU_BAO)),
+            "mape": {k: float(v) for k, v in bang.groupby("cach")["sai_so_pt"].mean().items()},
+            "theo_tam": bang.groupby(["tam", "cach"])["sai_so_pt"].mean().unstack(),
+            "thang_ct": ty_le_thang(bang, hw, ct), "chenh_ct": chenh_lech_bootstrap(bang, hw, ct),
+            "chenh_sn": chenh_lech_bootstrap(bang, hw, sn), "ten": (hw, ct, sn),
+            "moc_dau": pd.Timestamp(bang["moc"].min())}
+
+
 def _dat_vi_du(ten: str) -> None:
     st.session_state.update(VI_DU[ten])
 
@@ -371,6 +425,8 @@ so_dong = so_viet(len(df), 0)
 thang_dau, thang_cuoi = f"{df['Order Date'].min():%m/%Y}", f"{df['Order Date'].max():%m/%Y}"
 nam_dau, nam_cuoi = df["Order Date"].min().year, df["Order Date"].max().year
 so_qg, so_tt = df["Country"].nunique(), df["Market"].nunique()
+tt_csdl = thong_tin_csdl()
+ngay_nap = f"{tt_csdl['lan_cuoi']:%d/%m/%Y}"
 
 # so lieu tinh truc tiep tu du lieu, khong go cung
 ln_quoc_gia = df.groupby("Country")["Profit"].sum()
@@ -389,7 +445,7 @@ def _doi_giao_dien() -> None:
 # ghi lai gia tri cua tung o qua st.session_state de o mang nhan moi nhan lai dung gia tri do.
 KHOA_DIEU_KHIEN = ["ngon_ngu", "giao_dien_toi", "chieu_phan_tich", "loc_nam", "nguong_chia",
                    "dh_danh_muc", "dh_nhom", "dh_san_pham", "dh_thi_truong", "dh_khu_vuc",
-                   "dh_so_luong", "dh_chiet_khau", "so_thang_du_bao"]
+                   "dh_so_luong", "dh_chiet_khau", "ban_them", "so_thang_du_bao"]
 
 
 def _doi_ngon_ngu() -> None:
@@ -409,9 +465,11 @@ with ranh:
     gd.ranh_muc_luc(
         cac_muc(),
         T(f"{so_dong} dòng hàng<br>{thang_dau} – {thang_cuoi}<br>"
-          f"{so_qg} quốc gia, {so_tt} thị trường<br>Dữ liệu mẫu, công ty hư cấu",
+          f"{so_qg} quốc gia, {so_tt} thị trường<br>Dữ liệu mẫu, công ty hư cấu<br>"
+          f"CSDL SQLite, nạp lần cuối {ngay_nap}",
           f"{so_dong} line items<br>{thang_dau} – {thang_cuoi}<br>"
-          f"{so_qg} countries, {so_tt} markets<br>Sample data, fictional company"),
+          f"{so_qg} countries, {so_tt} markets<br>Sample data, fictional company<br>"
+          f"SQLite database, last loaded {ngay_nap}"),
         nhom_muc())
     gd.theo_doi_muc_dang_xem()
 
@@ -1625,6 +1683,24 @@ with than:
          T("CẦN XEM LẠI", "NEEDS REVIEW") if canh_bao else T("TRONG NGƯỠNG", "WITHIN THRESHOLD"),
          T(f"mô hình {goi_pl['ten']}", f"model {goi_pl['ten']}"), "lo" if canh_bao else "lai"),
     ])
+    nhom_dh = str(nhom_chiet_khau(pd.Series([discount])).iloc[0])
+    p90 = kt["sai_so_p90_theo_ck"][nhom_dh]
+    thap_kc, cao_kc = du_doan - p90, du_doan + p90
+    cau_kc = (T("Khoảng này vượt qua mức 0, nên dòng hàng có thể lãi hoặc lỗ: xem như sát hòa vốn.",
+                "This range crosses 0, so the line item could make a profit or a loss: treat it "
+                "as close to break-even.") if thap_kc < 0 < cao_kc else
+              T(f"Cả khoảng nằm {'trên' if thap_kc >= 0 else 'dưới'} 0, nên kết luận "
+                f"{'có lãi' if thap_kc >= 0 else 'lỗ'} không đổi.",
+                f"The whole range is {'above' if thap_kc >= 0 else 'below'} 0, so the "
+                f"{'profit' if thap_kc >= 0 else 'loss'} verdict holds."))
+    gd.chu_thich(T(f"Ở nhóm chiết khấu {nhom_dh}, 90% dòng kiểm tra có biên dự đoán lệch biên thật "
+                   f"không quá {so_viet(p90 * 100)} {DIEM}, nên biên thật của dòng hàng này nhiều "
+                   f"khả năng nằm trong khoảng {so_dau(thap_kc * 100)}% đến "
+                   f"{so_dau(cao_kc * 100)}%. ",
+                   f"In the {nhom_dh} discount group, 90% of test line items have a predicted "
+                   f"margin within {so_viet(p90 * 100)} {DIEM} of the true margin, so this line "
+                   f"item's true margin most likely lies between {so_dau(thap_kc * 100)}% "
+                   f"and {so_dau(cao_kc * 100)}%. ") + cau_kc)
     if min(du_doan, cong_thuc) < -1:
         gd.chu_thich(T("Biên dưới -100% nghĩa là tiền lỗ lớn hơn cả doanh thu của dòng hàng: giá "
                        "bán sau khi giảm chưa bằng một nửa chi phí.",
@@ -1827,6 +1903,65 @@ with than:
                    "When the two numbers differ, trust the formula, because the sample data was "
                    "generated from it."))
 
+    # du lieu mau khong co phan ung cua nguoi mua theo gia, nen de nguoi dung tu dat gia dinh
+    st.write("")
+    gd.tieu_de_phu(
+        T("Giảm giá có đáng không?", "Is the discount worth it?"),
+        giai_thich=T("Dữ liệu mẫu không cho biết giảm giá làm người mua mua thêm bao nhiêu, nên mô "
+                     "hình không trả lời được câu này. Ở đây bạn tự nhập mức bán thêm dự kiến, theo "
+                     "kinh nghiệm hoặc một đợt bán thử; trang tính lợi nhuận theo biên gốc và mức "
+                     "chiết khấu. Tính trên giá niêm yết, mỗi món bán đúng giá lãi bằng biên gốc, "
+                     "còn khi giảm giá chỉ lãi biên gốc trừ chiết khấu.",
+                     "The sample data does not show how much more people buy when prices drop, so "
+                     "the model cannot answer this. Here you enter the expected sales increase, "
+                     "from experience or a trial sale; the page computes profit from the base "
+                     "margin and the discount. On the list price, each item sold at full price "
+                     "earns the base margin, and with a discount it earns the base margin minus "
+                     "the discount."))
+    ban_them = st.slider(T("Giả định: giảm giá giúp bán thêm (%)",
+                           "Assumption: the discount raises sales by (%)"), 0, 300, step=10,
+                         key="ban_them")
+    lai_giam = bien_goc_sp - discount   # lai moi mon khi giam gia, tinh tren gia niem yet
+    if discount == 0:
+        gd.chu_thich(T("Dòng hàng đang không giảm giá. Chọn mức chiết khấu lớn hơn 0 để xem phải bán "
+                       "thêm bao nhiêu thì giảm giá mới đáng.",
+                       "This line item has no discount. Choose a discount above 0 to see how much "
+                       "more must be sold for the discount to pay off."))
+    elif lai_giam <= 0:
+        gd.nhan_manh(
+            T(f"Giảm {round(discount * 100)}% thì giá bán đã thấp hơn giá vốn (biên gốc "
+              f"{so_viet(bien_goc_sp * 100, 1)}%), mỗi món bán thêm chỉ lỗ thêm. Bán thêm bao nhiêu "
+              f"cũng không bù được.",
+              f"At {round(discount * 100)}% off the price is already below cost (base margin "
+              f"{so_viet(bien_goc_sp * 100, 1)}%), so every extra item sold adds to the loss. No "
+              f"increase in sales can make up for it."),
+            de=T("Giảm giá này không thể có lời", "This discount cannot pay off"), loai="lo")
+    else:
+        can_ban_them = discount / lai_giam
+        so_voi_goc = (1 + ban_them / 100) * lai_giam / bien_goc_sp
+        gd.hang_so_lieu([
+            (T("Cần bán thêm ít nhất", "Sales must rise by at least"),
+             f"{so_viet(can_ban_them * 100, 0)}%",
+             T("để lợi nhuận bằng lúc không giảm giá", "to match the profit without a discount"), "",
+             T(f"Mỗi món còn lãi {so_viet(lai_giam * 100, 1)} thay vì {so_viet(bien_goc_sp * 100, 1)} "
+               f"trên 100 giá niêm yết, nên phải bán gấp {so_viet(bien_goc_sp / lai_giam)} lần.",
+               f"Each item now earns {so_viet(lai_giam * 100, 1)} instead of "
+               f"{so_viet(bien_goc_sp * 100, 1)} per 100 of list price, so sales must be "
+               f"{so_viet(bien_goc_sp / lai_giam)} times as high.")),
+            (T("Lợi nhuận so với không giảm giá", "Profit vs. no discount"),
+             f"{so_viet(so_voi_goc * 100, 0)}%",
+             T(f"nếu bán thêm {ban_them}% như giả định", f"if sales rise by {ban_them}% as assumed"),
+             "lai" if so_voi_goc >= 1 else "lo"),
+        ])
+        gd.chu_thich(T(f"Với giả định bán thêm {ban_them}%, giảm giá làm lợi nhuận "
+                       f"{'cao hơn' if so_voi_goc > 1 else 'bằng' if so_voi_goc == 1 else 'thấp hơn'} "
+                       f"lúc không giảm giá. Đây là phép tính theo giả định của người dùng, không phải "
+                       f"dự đoán của mô hình.",
+                       f"Assuming sales rise by {ban_them}%, the discount makes profit "
+                       f"{'higher than' if so_voi_goc > 1 else 'equal to' if so_voi_goc == 1 else 'lower than'} "
+                       f"without a discount. This is a calculation from the user's assumption, not a "
+                       f"model prediction."))
+
     with st.expander(T(f"Xem đóng góp của từng đặc trưng gốc ({len(cot)} cột)",
                        f"See the contribution of each original feature ({len(cot)} columns)")):
         gd.chu_thich(T("Thị trường, khu vực, danh mục và nhóm sản phẩm được mã hóa thành nhiều cột "
@@ -1849,13 +1984,21 @@ with than:
     # 06. Du bao doanh thu
     # =======================================================================
     gd.ke(dam=True)
+    cc = danh_gia_cuon_chieu_hw()
+    ten_hw, ten_ct, ten_sn = cc["ten"]
+    chenh_ct, thap_ct, cao_ct = cc["chenh_ct"]
+    chenh_sn, thap_sn, cao_sn = cc["chenh_sn"]
+    hon_chac = cao_ct < 0   # ca khoang tin cay cua muc chenh deu am: mo hinh hon chac chan
     gd.tieu_de_muc(
         "06", T("Dự báo doanh thu", "Revenue forecast"),
-        dan_de=T("Mô hình Holt-Winters bắt được xu hướng tăng và mùa vụ lặp lại mỗi năm, nhưng chưa "
-                 "đủ căn cứ nói nó dự báo tốt hơn một cách tính đơn giản.",
-                 "The Holt-Winters model captures the upward trend and the seasonal pattern that "
-                 "repeats each year, but there is not enough evidence that it forecasts better "
-                 "than a simple calculation."),
+        dan_de=(T("Mô hình Holt-Winters bắt được xu hướng tăng và mùa vụ lặp lại mỗi năm. Đánh giá "
+                  f"ở {cc['so_moc']} mốc cho thấy nó sai ít hơn các cách tính đơn giản",
+                  "The Holt-Winters model captures the upward trend and the seasonal pattern that "
+                  f"repeats each year. Evaluated at {cc['so_moc']} origins, it is off by less than "
+                  "the simple calculations")
+                + (T(".", ".") if hon_chac else
+                   T(", nhưng hơn cách có tính tăng trưởng chưa đủ chắc chắn.",
+                     ", but its edge over the growth-adjusted method is not yet certain."))),
         giai_thich=T("Để chấm điểm công bằng, mô hình chỉ được học dữ liệu 2011–2013, rồi dự báo "
                      "năm 2014 để so với số thật.",
                      "To score it fairly, the model only learns from 2011–2013 data, then "
@@ -1891,8 +2034,19 @@ with than:
            "mốc so sánh.",
            "Take revenue in the same month last year and multiply by the growth rate, no machine "
            "learning; used as the baseline.")),
-        (T("Số tháng kiểm tra", "Months tested"), f"{len(test)}",
-         T("chỉ một năm, nên kết luận còn yếu", "only one year, so the conclusion is weak")),
+        (T(f"Đánh giá ở {cc['so_moc']} mốc", f"Evaluated at {cc['so_moc']} origins"),
+         f"{so_viet(cc['mape'][ten_hw])}%",
+         T(f"so với {so_viet(cc['mape'][ten_ct])}% của cách đơn giản; {cc['so_lan']} lần dự báo",
+           f"vs {so_viet(cc['mape'][ten_ct])}% for the simple method; {cc['so_lan']} forecasts"), "",
+         T(f"Năm 2014 chỉ có {len(test)} tháng để chấm. Đánh giá cuốn chiếu đặt mốc dự báo lần lượt "
+           f"ở cuối từng tháng từ {cc['moc_dau']:%m/%Y} trở đi; mỗi mốc mô hình "
+           f"học lại phần dữ liệu đến mốc đó rồi dự báo tối đa 12 tháng tiếp theo còn số thật để "
+           f"so. Mỗi cách có {cc['so_lan']} lần dự báo; con số là MAPE trên tất cả các lần đó.",
+           f"2014 alone has only {len(test)} months to score. The rolling evaluation places the "
+           f"forecast origin at the end of each month from {cc['moc_dau']:%m/%Y} on; at each origin the model "
+           f"relearns the data up to that point and forecasts up to 12 months ahead that still "
+           f"have actual figures. Each method makes {cc['so_lan']} forecasts; the number is the "
+           f"MAPE over all of them.")),
     ])
 
     st.write("")
@@ -1996,28 +2150,85 @@ with than:
                    f"{so_viet(doanh_thu_thang[th_cao] / doanh_thu_thang[th_thap])} times month "
                    f"{th_thap}). ") + cau_lam_tron)
 
+    tt = cc["theo_tam"]
+    so_tam_tot = int((tt[ten_hw] < tt[[ten_ct, ten_sn]].min(axis=1)).sum())
+    st.write("")
+    gd.nhan(T("Sai số trung bình theo số tháng dự báo trước, đánh giá cuốn chiếu",
+              "Mean error by how many months ahead, rolling evaluation"),
+            ket=T(f"Holt-Winters sai ít nhất ở {so_tam_tot}/{len(tt)} tầm dự báo; lấy nguyên cùng "
+                  f"tháng năm trước sai gấp khoảng {so_viet(cc['mape'][ten_sn] / cc['mape'][ten_hw], 1)} lần",
+                  f"Holt-Winters has the smallest error at {so_tam_tot}/{len(tt)} horizons; copying "
+                  f"the same month last year is off about "
+                  f"{so_viet(cc['mape'][ten_sn] / cc['mape'][ten_hw], 1)} times as much"),
+            cach_doc=T(f"trục ngang là số tháng dự báo trước tính từ mốc (1 là tháng ngay sau mốc). "
+                       f"Mỗi điểm là MAPE trung bình của mọi lần dự báo ở tầm đó, qua "
+                       f"{cc['so_moc']} mốc. Đường càng thấp càng tốt.",
+                       f"the horizontal axis is how many months ahead of the origin (1 is the month "
+                       f"right after it). Each point is the mean MAPE of all forecasts at that "
+                       f"horizon across {cc['so_moc']} origins. Lower is better."),
+            them=T("Tầm càng xa thì càng ít mốc còn số thật để so (tầm 12 chỉ có 13 mốc), nên cuối "
+                   "đường dao động nhiều hơn.",
+                   "The further the horizon, the fewer origins still have actual figures (horizon "
+                   "12 has only 13), so the end of each line is noisier."))
+    fig = go.Figure()
+    for ten, mau, net, nhan_dg in [
+            (ten_hw, DU_BAO, "solid", T("Holt-Winters (mô hình)", "Holt-Winters (model)")),
+            (ten_ct, MUC, "dash", T("Cùng tháng năm trước × mức tăng", "Same month last year × growth")),
+            (ten_sn, MUC_MO, "dot", T("Cùng tháng năm trước", "Same month last year"))]:
+        fig.add_trace(go.Scatter(x=tt.index, y=tt[ten], name=nhan_dg, mode="lines+markers",
+                                 line=dict(color=mau, width=2, dash=net), marker=dict(size=6),
+                                 hovertemplate=T("dự báo trước %{x} tháng<br>MAPE %{y:.2f}%<extra></extra>",
+                                                 "%{x} months ahead<br>MAPE %{y:.2f}%<extra></extra>")))
+    fig.update_xaxes(dtick=1, title_text=T("số tháng dự báo trước", "months ahead"))
+    fig.update_yaxes(ticksuffix="%", rangemode="tozero", title_text="MAPE")
+    gd.dinh_dang_bieu_do(fig, 300)
+    fig.update_layout(legend=dict(y=1.02, yanchor="bottom"))
+    gd.ve(fig)
+
     gd.nhan_manh(
-        T(f"Chỉ có {len(test)} tháng để kiểm tra mỗi lần, và trên năm 2013 mô hình gần như "
-          f"ngang cách đơn giản. Nên hiểu sai số là khoảng <b>6% đến 11,5%</b> mỗi tháng, và xem dự "
-          f"báo là một khoảng ước chừng.",
-          f"There are only {len(test)} months to test each time, and in 2013 the model was about "
-          f"level with the simple method. Read the error as roughly <b>6% to 11.5%</b> per month, "
-          f"and treat the forecast as a rough range."),
-        de=T("Hạn chế phải nêu rõ", "A limitation to state clearly"), loai="lo",
-        chi_tiet=T(f"Năm 2014, mô hình lệch {so_viet(mape)}%, ít hơn cách đơn giản lấy cùng tháng "
-                   f"năm trước nhân với mức tăng trưởng "
-                   f"({so_viet(SO_CO_DINH['mape_don_gian_2014'])}%). Nhưng trên năm 2013, lúc chọn "
-                   f"dạng mô hình, hai cách gần như ngang nhau: mô hình "
-                   f"{so_viet(SO_CO_DINH['mape_2013_mo_hinh'])}%, cách đơn giản "
-                   f"{so_viet(SO_CO_DINH['mape_2013_don_gian'])}%. Chưa đủ căn cứ nói mô hình tốt "
-                   f"hơn cách đơn giản.",
-                   f"In 2014 the model was off by {so_viet(mape)}%, less than the simple method of "
-                   f"taking the same month last year times the growth rate "
-                   f"({so_viet(SO_CO_DINH['mape_don_gian_2014'])}%). But in 2013, when the model "
-                   f"form was chosen, the two were about level: model "
-                   f"{so_viet(SO_CO_DINH['mape_2013_mo_hinh'])}%, simple method "
-                   f"{so_viet(SO_CO_DINH['mape_2013_don_gian'])}%. There is not enough evidence "
-                   f"that the model beats the simple method."))
+        T(f"Đánh giá ở {cc['so_moc']} mốc, Holt-Winters sai ít hơn cách lấy cùng tháng năm trước nhân "
+          f"mức tăng ở {so_viet(cc['thang_ct'] * 100, 0)}% số lần dự báo, trung bình ít hơn "
+          f"{so_viet(-chenh_ct)} {DIEM}. "
+          + ("Khoảng tin cậy 95% của mức chênh nằm hẳn dưới 0, nên mô hình hơn thật." if hon_chac else
+             f"Nhưng khoảng tin cậy 95% của mức chênh là {so_dau(thap_ct)} đến {so_dau(cao_ct)} "
+             f"{DIEM}, vẫn chạm 0, nên chưa thể khẳng định mô hình hơn hẳn cách này."),
+          f"At {cc['so_moc']} origins, Holt-Winters is off by less than the same month last year "
+          f"times growth in {so_viet(cc['thang_ct'] * 100, 0)}% of the forecasts, by "
+          f"{so_viet(-chenh_ct)} {DIEM} on average. "
+          + ("The 95% confidence interval of the gap lies entirely below 0, so the model is truly "
+             "better." if hon_chac else
+             f"But the 95% confidence interval of the gap is {so_dau(thap_ct)} to "
+             f"{so_dau(cao_ct)} {DIEM}, which still touches 0, so the model cannot be said to "
+             f"clearly beat this method.")),
+        de=T("Mô hình có hơn cách tính đơn giản không", "Does the model beat a simple calculation"),
+        loai="" if hon_chac else "lo",
+        chi_tiet=T(f"So với cách lấy nguyên cùng tháng năm trước, mô hình hơn rõ: sai ít hơn "
+                   f"{so_viet(-chenh_sn)} {DIEM}, khoảng tin cậy 95% từ {so_dau(thap_sn)} đến "
+                   f"{so_dau(cao_sn)}. Khoảng tin cậy tính bằng cách lấy mẫu lại các mốc 2.000 lần. "
+                   f"Nếu chỉ nhìn một năm thì kết luận đổi theo năm: năm 2014 mô hình "
+                   f"{so_viet(SO_CO_DINH['mape_2014'])}% so với "
+                   f"{so_viet(SO_CO_DINH['mape_don_gian_2014'])}%, năm 2013 "
+                   f"{so_viet(SO_CO_DINH['mape_2013_mo_hinh'])}% so với "
+                   f"{so_viet(SO_CO_DINH['mape_2013_don_gian'])}%.",
+                   f"Against copying the same month last year, the model is clearly better: off "
+                   f"by {so_viet(-chenh_sn)} {DIEM} less, 95% confidence interval "
+                   f"{so_dau(thap_sn)} to {so_dau(cao_sn)}. The intervals come from resampling "
+                   f"the origins 2,000 times. Looking at a single year, the verdict changes with "
+                   f"the year: in 2014 the model scored {so_viet(SO_CO_DINH['mape_2014'])}% vs "
+                   f"{so_viet(SO_CO_DINH['mape_don_gian_2014'])}%, in 2013 "
+                   f"{so_viet(SO_CO_DINH['mape_2013_mo_hinh'])}% vs "
+                   f"{so_viet(SO_CO_DINH['mape_2013_don_gian'])}%."))
+
+    gd.nhan_manh(
+        T(f"Dữ liệu chỉ có {len(train) + len(test)} tháng, nên sai số còn đổi theo từng năm: năm "
+          f"2014 mô hình lệch {so_viet(mape)}%, năm 2013 lệch {so_viet(SO_CO_DINH['mape_2013_mo_hinh'])}%. "
+          f"Nên hiểu sai số là khoảng <b>6% đến 11,5%</b> mỗi tháng, và xem dự báo là một khoảng ước "
+          f"chừng.",
+          f"The data has only {len(train) + len(test)} months, so the error still changes from year "
+          f"to year: the model was off by {so_viet(mape)}% in 2014 and "
+          f"{so_viet(SO_CO_DINH['mape_2013_mo_hinh'])}% in 2013. Read the error as roughly "
+          f"<b>6% to 11.5%</b> per month, and treat the forecast as a rough range."),
+        de=T("Hạn chế phải nêu rõ", "A limitation to state clearly"), loai="lo")
 
     with st.expander(T("Xem sai số từng tháng", "See the error for each month")):
         gd.chu_thich(T(
@@ -2054,14 +2265,16 @@ with than:
         f'<div lang="{gd.ma_ngon_ngu()}" style="font-family:{gd.CHU_SO}; font-size:11.5px; '
         f'letter-spacing:.08em; color:{MUC_NHAN}; line-height:1.9; padding-bottom:1rem">'
         + T(f'DỮ LIỆU: Global Superstore (Kaggle, ODbL), dữ liệu mẫu của công ty hư cấu, lợi nhuận '
-            f'tính theo công thức, {so_dong} dòng, {nam_dau}–{nam_cuoi}<br>'
+            f'tính theo công thức, {so_dong} dòng, {nam_dau}–{nam_cuoi}; lưu trong CSDL SQLite, nạp '
+            f'lần cuối {ngay_nap}, dữ liệu mới thêm bằng tools/cap_nhat_du_lieu.py<br>'
             f'MÔ HÌNH: XGBoost (dự đoán biên lợi nhuận), LightGBM (cảnh báo), Holt-Winters (dự báo '
             f'doanh thu), {len(cot)} đặc trưng, đã bỏ các cột làm lộ đáp án<br>'
             f'TÁI TẠO: toàn bộ kết quả chạy lại được, xem README mục 6<br>'
             f'<a href="#m0" style="color:{MUC}">↑ Về phần mở đầu</a>'
             f'<a class="ve-dau" href="#ban-do">↑ Mục lục</a></div>',
             f'DATA: Global Superstore (Kaggle, ODbL), sample data from a fictional company, profit '
-            f'calculated by formula, {so_dong} line items, {nam_dau}–{nam_cuoi}<br>'
+            f'calculated by formula, {so_dong} line items, {nam_dau}–{nam_cuoi}; stored in a SQLite '
+            f'database, last loaded {ngay_nap}, new data added with tools/cap_nhat_du_lieu.py<br>'
             f'MODELS: XGBoost (profit margin prediction), LightGBM (alerts), Holt-Winters (revenue '
             f'forecast), {len(cot)} features, columns that leak the answer removed<br>'
             f'REPRODUCIBILITY: all results can be re-run, see README section 6<br>'

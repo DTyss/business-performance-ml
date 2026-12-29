@@ -2,6 +2,11 @@
 data/interim/*
 !data/interim/.gitkeep
 
+# Thư mục chờ dữ liệu mới và kết quả nhập (tệp đã nhập, dòng bị loại); bản mô hình cũ khi huấn luyện lại
+data/moi/*
+!data/moi/.gitkeep
+models/cu/
+
 # Kết quả chạy lại notebook, do tools/tai_tao.py tạo ra trên từng máy
 reports/tai_tao/
 

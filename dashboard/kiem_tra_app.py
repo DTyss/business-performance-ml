@@ -254,6 +254,14 @@ def main() -> None:
     cac_neo = re.findall(r'"(m\d)"\)', ma_app)
     rs.bat_bien("Mỗi mục trong rãnh mục lục đều có neo tương ứng",
                 {f"m{i}" for i in range(1, 7)} <= set(cac_neo))
+    from src import csdl
+    try:
+        pd.testing.assert_frame_equal(csdl.doc(), df)
+        csdl_giong = True
+    except AssertionError:
+        csdl_giong = False
+    rs.bat_bien("Dashboard đọc dữ liệu từ CSDL SQLite, và CSDL giống hệt tệp dữ liệu sạch",
+                "return csdl.doc()" in ma_app and "superstore_clean.csv" not in ma_app and csdl_giong)
     rs.bat_bien("Rãnh mục lục tô sáng mục đang xem khi cuộn trang",
                 "gd.theo_doi_muc_dang_xem()" in ma_app and ".ranh a.dang-xem" in css
                 and "aria-current" in css)
@@ -533,6 +541,25 @@ def kiem_tra_giao_dien_moi(rs, df, ma_app, gd, tuong_phan, goi, goi_pl, bang_goc
     ty_mua_vu = float(np.exp(hieu_thang.max() - hieu_thang.min()))
     theo_thang = chuoi.groupby(chuoi.index.month).sum()
     ty_tho = float(theo_thang[th_cao] / theo_thang[th_thap])
+    import warnings
+    from statsmodels.tsa.holtwinters import ExponentialSmoothing
+    loi_hw, loi_ct = [], []
+    for goc in range(24, len(chuoi)):
+        h = min(12, len(chuoi) - goc)
+        quakhu, thuc = chuoi.iloc[:goc], chuoi.iloc[goc:goc + h].values
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            m_hw = ExponentialSmoothing(np.log(quakhu.values), trend="add", seasonal="add",
+                                        seasonal_periods=12).fit()
+        loi_hw += list(np.abs(thuc - np.exp(m_hw.forecast(h))) / thuc * 100)
+        tang_nam = quakhu.values[-12:].sum() / quakhu.values[-24:-12].sum()
+        loi_ct += list(np.abs(thuc - quakhu.values[-12:][:h] * tang_nam) / thuc * 100)
+    so_moc_cc = len(chuoi) - 24
+    # sai so 90% theo nhom chiet khau 0% (Vi du 1), tinh lai doc lap
+    nhom_7 = pd.cut(te["Discount"], [-0.001, 0, 0.1, 0.2, 0.3, 0.4, 0.5, 1.0])
+    p90_0 = float(pd.Series(np.abs(du_doan - y_bien)).groupby(nhom_7.values, observed=True)
+                  .quantile(0.9).iloc[0])
+    bg_vd = tra("3M Organizer Strips", "US", "Binders", bang_goc, bang_tt)[0]
     try:
         from streamlit.testing.v1 import AppTest
         at = AppTest.from_file(str(GOC / "dashboard" / "app.py"), default_timeout=240)
@@ -605,6 +632,18 @@ def kiem_tra_giao_dien_moi(rs, df, ma_app, gd, tuong_phan, goi, goi_pl, bang_goc
                     and f"Hệ số tháng {th_cao} gấp khoảng {gd.so_viet(ty_mua_vu, 1)} lần tháng "
                         f"{th_thap}" in toan_bo
                     and f"gấp {gd.so_viet(ty_tho)} lần tháng {th_thap}" in toan_bo)
+        rs.bat_bien(f"Đánh giá cuốn chiếu ở mục 06 ({so_moc_cc} mốc, {len(loi_hw)} lần dự báo) khớp "
+                    f"tính lại độc lập",
+                    f"Đánh giá ở {so_moc_cc} mốc" in toan_bo
+                    and f"{gd.so_viet(np.mean(loi_hw))}%" in toan_bo
+                    and f"so với {gd.so_viet(np.mean(loi_ct))}% của cách đơn giản; {len(loi_hw)} lần "
+                        f"dự báo" in toan_bo)
+        rs.bat_bien("Mục 05 nêu khoảng sai số theo nhóm chiết khấu (khớp tính lại) và khung giảm giá "
+                    "có đáng không; trang ghi ngày nạp CSDL",
+                    f"Ở nhóm chiết khấu 0%, 90% dòng kiểm tra có biên dự đoán lệch biên thật không quá "
+                    f"{gd.so_viet(p90_0 * 100)} điểm" in toan_bo
+                    and "Dòng hàng đang không giảm giá" in toan_bo
+                    and "CSDL SQLite, nạp lần cuối" in toan_bo)
         rs.bat_bien("Trang không dùng lời khen quá mức cho học máy",
                     not any(c in toan_bo for c in ("giúp rõ", "rõ nhất", "thông minh")))
         # nut ? : moi nut tro (aria-describedby) toi dung mot bong giai thich co that tren trang
@@ -618,7 +657,17 @@ def kiem_tra_giao_dien_moi(rs, df, ma_app, gd, tuong_phan, goi, goi_pl, bang_goc
                     and len(set(ma_nut)) == len(ma_nut))
         rs.bat_bien("Nút ví dụ đang áp dụng được tô đậm",
                     [b.proto.type for b in at.button] == ["primary", "secondary", "secondary"])
+        at.button(key="vd_2").click().run()
+        can_vd2 = 0.45 / (bg_vd - 0.45) * 100
+        rs.bat_bien(f"Ví dụ 2 (giảm 45%, biên gốc {gd.so_viet(bg_vd * 100, 1)}%): khung giảm giá báo cần "
+                    f"bán thêm ít nhất {gd.so_viet(can_vd2, 0)}%",
+                    not at.exception and any("Cần bán thêm ít nhất" in m.value
+                                             and f">{gd.so_viet(can_vd2, 0)}%<" in m.value
+                                             for m in at.markdown))
         at.button(key="vd_3").click().run()
+        rs.bat_bien("Ví dụ 3 (giảm 60%, quá biên gốc): khung giảm giá báo không thể có lời",
+                    not at.exception and any("Giảm giá này không thể có lời" in m.value
+                                             for m in at.markdown))
         rs.bat_bien("Bấm Ví dụ 3 thì trang báo CẦN XEM LẠI",
                     not at.exception and any("CẦN XEM LẠI" in m.value for m in at.markdown)
                     and [b.proto.type for b in at.button] == ["secondary", "secondary", "primary"])

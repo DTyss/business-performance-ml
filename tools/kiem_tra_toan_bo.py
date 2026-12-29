@@ -3,6 +3,7 @@
     1. tools/doi_chieu_so_lieu.py : so lieu trong README va DATASET so voi du lieu goc
     2. dashboard/kiem_tra_app.py  : logic cua dashboard
     3. kiem tra cac tep ket qua (trong tep nay)
+    4. tools/thu_cap_nhat.py      : kich ban thu cong cu cap nhat du lieu vao CSDL
 
 Viec chay lai notebook lam rieng bang tools/tai_tao.py.
 
@@ -21,7 +22,7 @@ GOC = Path(__file__).resolve().parent.parent
 PYTHON = sys.executable
 
 MD5_DU_LIEU_THO = "62CA5333AC0D45318433C72C2469C783"
-SO_HINH_TOI_THIEU = 43        # bieu do do cac notebook 00 den 10 tao ra
+SO_HINH_TOI_THIEU = 45        # bieu do do cac notebook 00 den 10 tao ra
 SO_NOTEBOOK = 11
 
 
@@ -46,6 +47,7 @@ def kiem_tra_hien_vat() -> bool:
 
     for duong_dan, mo_ta in [
         (GOC / "data" / "processed" / "superstore_clean.csv", "du lieu da lam sach"),
+        (GOC / "data" / "processed" / "superstore.db", "co so du lieu SQLite"),
         (GOC / "models" / "07_mo_hinh_cuoi_cung.joblib", "mo hinh hoi quy"),
         (GOC / "models" / "10_mo_hinh_phan_loai.joblib", "mo hinh phan loai"),
         (GOC / "requirements.txt", "danh sach thu vien da ghim phien ban"),
@@ -88,6 +90,10 @@ def main() -> None:
 
     _tieu_de("3. KIEM TRA HIEN VAT (tep ket qua co day du khong)")
     ket_qua["3. Kiem tra hien vat"] = kiem_tra_hien_vat()
+
+    ket_qua["4. Thu cong cu cap nhat du lieu"] = chay(
+        "4. THU CONG CU CAP NHAT DU LIEU (kich ban 2011-2013 roi nhap 2014)",
+        GOC / "tools" / "thu_cap_nhat.py")
 
     _tieu_de("TONG KET KIEM TRA TICH HOP")
     for ten, dat in ket_qua.items():
